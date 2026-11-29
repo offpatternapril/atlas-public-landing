@@ -25,7 +25,7 @@ write("demo/katya.vcf", readFileSync(new URL("pages/katya.vcf", here), "utf8"));
 
 // ATLAS Cards service page at the root (its fonts are referenced as ../fonts/ → /fonts/)
 write("index.html", readFileSync(new URL("cards/index.html", repo), "utf8"));
-for (const f of ["katya-card-ru.webp", "katya-card-pl.webp"]) copy("cards/" + f, f);
+for (const f of ["card-ru.webp", "card-uk.webp", "card-pl.webp", "card-be.webp", "card-en.webp"]) copy("cards/" + f, f);
 copy("fonts/", "fonts/");
 
 // ATLAS Smart Library landing at /atlas/
