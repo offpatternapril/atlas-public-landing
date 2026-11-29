@@ -15,7 +15,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-dire
 .lang{display:flex;gap:5px}
 .lang button{border:1px solid rgba(232,201,223,.4);background:transparent;color:var(--cream);border-radius:999px;padding:7px 10px;font:500 12px/1 Inter,sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:#e8c9df;border-color:#e8c9df;color:#2a1e2e}
-.stage{display:flex;flex-direction:column;padding:34px 0 0}footer{margin-top:auto!important;padding-top:34px}
+.stage{flex:1;display:flex;flex-direction:column;padding:34px 0 0}footer{margin-top:0!important;padding-top:10px}
 /* notebook */
 .nb{position:relative;width:calc(100% - 10px);aspect-ratio:1;perspective:2200px;touch-action:pan-y;margin-left:10px}
 .pg{position:absolute;inset:0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 8% 9% 11%;transform-origin:0 50%;backface-visibility:hidden}
@@ -53,7 +53,8 @@ dialog.viewer::backdrop{background:rgba(12,8,14,.78);backdrop-filter:blur(4px)}
 .vnew{margin-top:10px;font-size:13px;color:#cdbfc6}
 dialog.viewer[open] .vframe{animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
 .yours .yt{font-family:"Lora",var(--serif);font-style:italic;font-size:clamp(17px,5vw,24px);line-height:1.35;margin:0 0 22px;max-width:12em;color:var(--brown)}
-.quote{font-family:"Lora",Georgia,serif;font-style:italic;font-size:clamp(13px,3.6vw,15px);line-height:1.6;color:#cdbfc6;text-align:center;max-width:24em;margin:30px auto 0;text-wrap:balance}
+.qwrap{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:24px 0}
+.quote{font-family:"Lora",Georgia,serif;font-style:italic;font-size:clamp(13px,3.6vw,15px);line-height:1.6;color:#cdbfc6;text-align:right;max-width:19em;margin:0;text-wrap:balance}
 .turn{z-index:4;pointer-events:none}
 .turn.fwd{animation:fwd .7s cubic-bezier(.45,.05,.35,1) forwards}
 .turn.back{animation:bk .7s cubic-bezier(.45,.05,.35,1) forwards}
@@ -74,7 +75,7 @@ footer a{color:#cdbfc6}
 <div class="stage">
 <div class="nb" id="nb" aria-live="polite"><div class="rings back" aria-hidden="true" id="ringsB"></div><div id="pages"></div><div class="rings" aria-hidden="true" id="rings"></div></div>
 <div class="pager"><button class="navb" id="prev" type="button"></button><span class="count" id="count"></span><button class="navb" id="next" type="button"></button></div>
-<p class="quote" id="quote"></p>
+<div class="qwrap"><p class="quote" id="quote"></p></div>
 </div>
 <dialog class="viewer" id="viewer"><div class="vwrap" tabindex="-1" autofocus style="outline:none"><button class="vclose" id="vclose" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="vframe"><iframe id="vif" title="" loading="lazy" referrerpolicy="no-referrer"></iframe></div><a class="vnew" id="vnew" href="#" target="_blank" rel="noopener"></a></div></dialog>
 <footer>© 2026 ATLAS Cards · <a href="https://t.me/offpattern_april" rel="noopener" id="ftg"></a></footer>
