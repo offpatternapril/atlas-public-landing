@@ -52,7 +52,8 @@ dialog.viewer::backdrop{background:rgba(12,8,14,.78);backdrop-filter:blur(4px)}
 .vclose:hover,.vclose:focus-visible{background:rgba(243,233,218,.28)}
 .vnew{margin-top:10px;font-size:13px;color:#cdbfc6}
 dialog.viewer[open] .vframe{animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
-.yours .yt{font-family:"Lora",var(--serif);font-style:italic;font-size:clamp(17px,5vw,24px);line-height:1.35;margin:0 0 22px;max-width:12em;color:var(--brown)}
+.yours .yt{font-family:"Lora",var(--serif);font-style:normal;font-weight:400;font-size:clamp(13px,4.1vw,19px);line-height:1.3;margin:0;white-space:nowrap;color:var(--brown)}
+.sketch{position:absolute;right:5%;bottom:5%;width:40%;height:auto;pointer-events:none}
 .qwrap{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:24px 0}
 .quote{font-family:"Lora",Georgia,serif;font-style:italic;font-size:clamp(13px,3.6vw,15px);line-height:1.6;color:#cdbfc6;text-align:right;max-width:19em;margin:0;text-wrap:balance}
 .turn{z-index:4;pointer-events:none}
@@ -97,7 +98,7 @@ const PAGES=[
  t=>({cls:"paper",html:`<span class="tag">${esc(t.client)}</span><h2>Tvorcha Polska</h2><p class="sub">${esc(t.tvSub)}</p>`+foot("tvorcha","https://tvorcha-polska.atlascards.workers.dev/",t.view,true)}),
  t=>({cls:"paper",html:`<span class="tag">${esc(t.client)}</span><p class="role">${esc(t.role.toUpperCase())}</p><img class="sign name" src="./sign-daniil.webp" width="800" height="152" alt="Daniil Laznevyi">`+foot("daniil","https://danil-leuki15.atlascards.workers.dev/danil_leuki15",t.view,true)}),
  t=>({cls:"paper",html:`<p class="line1">${esc(t.l1.toUpperCase())}</p><p class="line2">${esc(t.l2.toUpperCase())}</p>`+foot("tg",TG,t.write,false)}),
- ...Array.from({length:5},()=>t=>({cls:"paper yours",html:`<p class="yt">${esc(t.yours)}</p><a class="pill" href="/${lang==="ru"?"":"?lang="+lang}#order">${esc(t.order)}</a>`})),
+ ...Array.from({length:5},()=>t=>({cls:"paper yours",html:`<p class="yt">${esc(t.yours)}</p><svg class="sketch" viewBox="0 0 200 150" aria-hidden="true"><defs><filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs><g filter="url(#pen)" fill="none" stroke="#5d524b" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-8 90 70)"><path d="M28 34 L150 31 L152 108 L30 111 Z" stroke-width="1.2" opacity=".75"/><path d="M27 36 L149 29 M151 33 L153 110 M150 109 L29 112 M31 109 L26 35" stroke-width=".6" opacity=".45"/><path d="M44 52h48M44 60h34" stroke-width="1.1" opacity=".7"/><path d="M44 76h30M44 83h40M44 90h24" stroke-width=".7" opacity=".55"/><rect x="112" y="72" width="26" height="26" stroke-width=".9" opacity=".6"/><path d="M116 76h6v6h-6zM128 76h6v6h-6zM116 88h6v6h-6zM127 88l4 4M131 87l3 0" stroke-width=".7" opacity=".55"/><path d="M36 118c30 2 70 0 110-4" stroke-width=".5" opacity=".35"/><path d="M34 122l100-3M40 126l84-3" stroke-width=".4" opacity=".25"/></g><g transform="rotate(32 150 110)"><path d="M118 104h58l10 5-10 5h-58z" stroke-width="1" opacity=".75"/><path d="M118 104v10M124 104v10" stroke-width=".7" opacity=".55"/><path d="M176 104l0 10M186 109l-4-1.6v3.2z" stroke-width=".8" opacity=".7"/><path d="M122 107h50M122 111h50" stroke-width=".35" opacity=".35"/></g><path d="M60 138c18-4 36-3 52 1" stroke-width=".5" opacity=".3"/></g></svg>`})),
  ()=>({cls:"dark",html:""})];
 const $=id=>document.getElementById(id);
 const nb=$("nb"),pages=$("pages"),prev=$("prev"),next=$("next"),nav=$("lang");
