@@ -1,6 +1,6 @@
 # ATLAS Cards — Cloudflare Worker
 
-Исходники воркера `atlascards` (визитка https://atlascards.atlascards.workers.dev/demo/).
+Исходники воркера `atlascards` (визитка https://atlascards.org/demo/ (and the old workers.dev address)).
 
 - `pages/` — страницы (`demo.html`, `bip-boltalka.html`, `index.html`) и контакт `katya.vcf`.
 - `assets/` — картинки и шрифты; при сборке вставляются в страницы как `data:` URI (`{{asset:имя}}`).
