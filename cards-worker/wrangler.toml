@@ -1,0 +1,6 @@
+# Cloudflare Worker that serves the ATLAS Cards demo: https://atlascards.atlascards.workers.dev/demo/
+# Built from pages/ and assets/ by build.mjs; deployed by .github/workflows/deploy-cards-worker.yml.
+name = "atlascards"
+main = "dist/worker.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
