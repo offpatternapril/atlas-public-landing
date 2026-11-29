@@ -17,7 +17,7 @@ h1 em{font-family:"Marck Script",cursive;font-style:normal;color:var(--accent);f
 .sub{text-align:center;font-size:clamp(14px,3.8vw,17px);color:var(--muted);line-height:1.6;margin:0 auto 18px;max-width:26em}
 .exlabel{text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin:22px 0 0}
 .stage{display:flex;justify-content:center;margin:14px 0 4px;perspective:1000px}
-.mycard{width:min(72vw,300px);height:auto;border-radius:16px;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(5,2,10,.6),0 0 0 1px rgba(243,233,218,.12);transition:transform .4s}
+.mycard{width:min(64vw,280px);height:auto;border-radius:22px;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(5,2,10,.6),0 0 0 1px rgba(243,233,218,.12);transition:transform .4s}
 .mycard:hover{transform:rotate(-1deg) translateY(-4px)}
 @media(prefers-reduced-motion:reduce){.mycard{transition:none}}
 .cta{display:flex;justify-content:center;margin:10px 0 0}
@@ -54,7 +54,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="sub" id="sub"></p>
 <div class="cta"><a class="btn dark" href="#order" id="ctaTop"></a></div>
 <p class="exlabel" id="exlabel"></p>
-<div class="stage"><img class="mycard" id="mycard" src="./katya-card.webp" width="600" height="826" alt="" decoding="async"></div>
+<div class="stage"><img class="mycard" id="mycard" src="./katya-card-ru.webp" width="600" height="1027" alt="" decoding="async"></div>
 <section aria-labelledby="inc"><h2 id="inc"></h2><ul class="feat" id="features"></ul></section>
 <section aria-labelledby="how"><h2 id="how"></h2><ol class="steps" id="steps"></ol></section>
 <section id="order" class="order" aria-labelledby="orderTitle"><h2 id="orderTitle"></h2><p id="time"></p>
@@ -70,7 +70,7 @@ for(const l of Object.keys(NAMES)){const b=document.createElement("button");b.ty
 const $=id=>document.getElementById(id);
 function setLang(l){const t=T[l];if(!t)return;document.documentElement.lang=l;document.title=t.title;
  const em=document.createElement("em");em.textContent=t.h[1];$("h").replaceChildren(t.h[0],em,t.h[2]);
- $("eye").textContent=t.eye;$("sub").textContent=t.sub.replace(/QR-/g,"QR\u2011");$("ctaTop").textContent=t.order;$("exlabel").textContent=t.mine;$("mycard").alt=t.mineAlt;
+ $("eye").textContent=t.eye;$("sub").textContent=t.sub.replace(/QR-/g,"QR\u2011");$("ctaTop").textContent=t.order;$("exlabel").textContent=t.mine;$("mycard").alt=t.mineAlt;$("mycard").src="./katya-card-"+(l==="pl"||l==="en"?"pl":"ru")+".webp";
  $("inc").textContent=t.inc;$("how").textContent=t.how;$("orderTitle").textContent=t.order;$("time").textContent=t.time;
  $("tg").textContent=t.tg;$("wa").textContent=t.wa;$("ex").textContent=t.ex+" →";
  nav.setAttribute("aria-label",t.nav);
