@@ -1,10 +1,14 @@
-# ATLAS Cards — Cloudflare Worker
+# atlascards.org — Cloudflare Worker (static assets)
 
-Исходники воркера `atlascards` (визитка https://atlascards.org/demo/ (and the old workers.dev address)).
+Что где открывается:
+- `https://atlascards.org/` — страница услуги ATLAS Cards (исходник: `cards/index.html`)
+- `https://atlascards.org/atlas/` — лендинг ATLAS Smart Library (исходник: `index.html` в корне)
+- `https://atlascards.org/demo/` — визитка Кати (`pages/demo.html`, контакт `pages/katya.vcf`)
+- `https://atlascards.org/<имя>/` — визитки клиентов (добавляются в `pages/` и `build.mjs`)
 
-- `pages/` — страницы (`demo.html`, `bip-boltalka.html`, `index.html`) и контакт `katya.vcf`.
-- `assets/` — картинки и шрифты; при сборке вставляются в страницы как `data:` URI (`{{asset:имя}}`).
-- `node build.mjs` собирает `dist/worker.js`.
+Старый адрес https://atlascards.atlascards.workers.dev работает так же. Копии на GitHub Pages перенаправляют на новый домен.
 
-Публикация: после слияния в `main` workflow «Deploy ATLAS Cards worker» собирает и выкладывает воркер через Wrangler.
+`node build.mjs` собирает сайт в `dist/public`; картинки из `assets/` вставляются в визитки как `data:` URI (`{{asset:имя}}`).
+
+Публикация: после слияния в `main` workflow «Deploy ATLAS Cards worker» собирает и выкладывает сайт через Wrangler.
 Нужны секреты репозитория `CLOUDFLARE_API_TOKEN` (шаблон «Edit Cloudflare Workers») и `CLOUDFLARE_ACCOUNT_ID`.
