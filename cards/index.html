@@ -41,6 +41,7 @@ h1 em{font-family:"Marck Script",cursive;font-style:normal;color:var(--accent);f
 .back::before,.back::after{content:"";position:absolute;left:10%;right:10%;height:1px;background:rgba(42,30,46,.18)}.back::before{top:9%}.back::after{bottom:9%}
 .glare{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:radial-gradient(260px 200px at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.22),transparent 60%);opacity:var(--go,0);transition:opacity .3s;mix-blend-mode:screen}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.feat.rv .ic{transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s;transition-delay:calc(.25s + var(--i,0)*.08s)}.feat.rv.in .ic{transform:none;opacity:1}
 .hero>*{animation:up .8s cubic-bezier(.2,.75,.2,1) both}.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(16px)}}
 .dark{position:relative;overflow:hidden}.dark::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);pointer-events:none;transform:translateX(-120%);animation:shine 5s ease-in-out 2.5s infinite}@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after,.hero>*,.dark::after{animation:none}.rv{opacity:1;transform:none;transition:none}.float,.float::after{animation:none}.flip{transition:none;transform:none}.tilt{transition:none}}
@@ -105,15 +106,15 @@ function setLang(l){const t=T[l];if(!t)return;document.documentElement.lang=l;do
  $("inc").textContent=t.inc;$("how").textContent=t.how;$("orderTitle").textContent=t.order;$("time").textContent=t.time.replace(/\.$/,"");
  $("tg").textContent=t.tg;$("wa").textContent=t.wa;
  nav.setAttribute("aria-label",t.nav);
- $("features").replaceChildren(...t.f.map(([a,b],i)=>{const li=document.createElement("li"),s=document.createElement("b"),ic=document.createElement("span");ic.className="ic";ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+"</svg>";s.textContent=a;li.append(ic,s,b.charAt(0).toUpperCase()+b.slice(1).replace(/\.$/,""));return li}));
+ $("features").replaceChildren(...t.f.map(([a,b],i)=>{const li=document.createElement("li"),s=document.createElement("b"),ic=document.createElement("span");ic.className="ic";ic.style.setProperty("--i",i);ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+"</svg>";s.textContent=a;li.append(ic,s,b.charAt(0).toUpperCase()+b.slice(1).replace(/\.$/,""));return li}));
  $("steps").replaceChildren(...t.steps.map(s=>{const li=document.createElement("li");li.textContent=s;return li}));
  nav.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.lang===l)))}
 (function(){let l="ru";try{const q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"").slice(0,2).toLowerCase();l=T[q]?q:T[n]?n:"ru"}catch(e){}setLang(l)})();
-function reveal(){const els=[...document.querySelectorAll("section h2,.feat li,.steps li,.faq details,.order")];
+function reveal(){const els=[...document.querySelectorAll("section h2,.feat,.steps li,.faq details,.order")];
  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  els.forEach(el=>{if(el.classList.contains("in"))return;const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty("--d",(el.matches("li,details")?Math.min(sib,5)*.08:0)+"s");el.classList.add("rv");io.observe(el)})}
-reveal();const _set=setLang;setLang=function(l){_set(l);document.querySelectorAll(".feat li,.steps li,.faq details").forEach(x=>x.classList.add("in"))};
+reveal();const _set=setLang;setLang=function(l){_set(l);document.querySelectorAll(".steps li,.faq details").forEach(x=>x.classList.add("in"))};
 (function(){const flip=$("flip"),tilt=$("tilt"),glare=$("glare"),stage=$("stage");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const toggle=()=>{flip.classList.add("ready");flip.classList.toggle("turned")};
