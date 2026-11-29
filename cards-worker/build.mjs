@@ -1,16 +1,49 @@
-// Builds worker.js for the atlascards Cloudflare Worker from pages/*.html and assets/*.
-// Assets are inlined as data: URIs so the worker stays a single self-contained script.
-import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
+// Builds the static site for the atlascards Cloudflare Worker (Workers Static Assets) into dist/public/.
+//   /            ← ../cards/          (ATLAS Cards service page)
+//   /atlas/      ← ../ (repo root)    (ATLAS Smart Library landing)
+//   /demo/, /bip-boltalka/            ← pages/*.html with assets/* inlined as data: URIs
+//   /<client>/                        ← client cards, added later the same way
+// The landing and the cards page stay editable in their usual places; GitHub Pages keeps serving them too.
+import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync} from "node:fs";
 const here = new URL(".", import.meta.url);
+const repo = new URL("../", here);
+const out = new URL("dist/public/", here);
 const mime = {woff: "font/woff", webp: "image/webp", png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml"};
 const inline = html => html.replace(/\{\{asset:([\w.-]+)\}\}/g, (_, name) => {
   const ext = name.split(".").pop();
   return `data:${mime[ext]};base64,` + readFileSync(new URL("assets/" + name, here)).toString("base64");
 });
-const routes = {"/": "index.html", "/demo/": "demo.html", "/bip-boltalka/": "bip-boltalka.html"};
-const pages = Object.fromEntries(Object.entries(routes).map(([path, file]) => [path, inline(readFileSync(new URL("pages/" + file, here), "utf8"))]));
-const files = {"/demo/katya.vcf": readFileSync(new URL("pages/katya.vcf", here), "utf8")};
-const worker = `const pages=${JSON.stringify(pages)};const files=${JSON.stringify(files)};export default{async fetch(request){let path=new URL(request.url).pathname;if(path==='/demo')path='/demo/';if(path==='/bip-boltalka')path='/bip-boltalka/';if(files[path])return new Response(files[path],{headers:{'content-type':'text/vcard; charset=utf-8','content-disposition':'attachment; filename="katya-atlas.vcf"','cache-control':'no-store'}});const html=pages[path];return html?new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}}):new Response('Not found',{status:404})}}`;
-mkdirSync(new URL("dist/", here), {recursive: true});
-writeFileSync(new URL("dist/worker.js", here), worker);
-console.log("dist/worker.js", worker.length, "bytes");
+const write = (path, text) => { const url = new URL(path, out); mkdirSync(new URL("./", url), {recursive: true}); writeFileSync(url, text); };
+const copy = (from, to) => cpSync(new URL(from, repo), new URL(to, out), {recursive: true});
+
+rmSync(new URL("dist/", here), {recursive: true, force: true});
+
+// Card pages
+write("demo/index.html", inline(readFileSync(new URL("pages/demo.html", here), "utf8")));
+write("bip-boltalka/index.html", inline(readFileSync(new URL("pages/bip-boltalka.html", here), "utf8")));
+write("demo/katya.vcf", readFileSync(new URL("pages/katya.vcf", here), "utf8"));
+
+// ATLAS Cards service page at the root (its fonts are referenced as ../fonts/ → /fonts/)
+write("index.html", readFileSync(new URL("cards/index.html", repo), "utf8"));
+for (const f of ["katya-card-ru.webp", "katya-card-pl.webp"]) copy("cards/" + f, f);
+copy("fonts/", "fonts/");
+
+// ATLAS Smart Library landing at /atlas/
+write("atlas/index.html", readFileSync(new URL("index.html", repo), "utf8"));
+for (const l of ["ru", "uk", "be", "pl", "en"]) copy(`phone-catalog-${l}.webp`, `atlas/phone-catalog-${l}.webp`);
+for (const f of ["poland-map.svg", "poland-map-LICENSE.txt"]) copy(f, "atlas/" + f);
+copy("fonts/", "atlas/fonts/");
+
+write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://atlascards.org/sitemap.xml\n");
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://atlascards.org/</loc></url>
+  <url><loc>https://atlascards.org/atlas/</loc></url>
+</urlset>
+`);
+write("_headers", `/demo/katya.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="katya-atlas.vcf"
+  Cache-Control: no-store
+`);
+console.log("built dist/public");

@@ -4,4 +4,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://offpatternapril.github.io/atlas-public-landing/sitemap.xml
+Sitemap: https://atlascards.org/sitemap.xml
