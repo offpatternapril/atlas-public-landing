@@ -30,7 +30,7 @@ copy("fonts/", "fonts/");
 
 // Portfolio album at /portfolio/
 write("portfolio/index.html", readFileSync(new URL("portfolio/index.html", repo), "utf8"));
-copy("portfolio/atlas-promo.webp", "portfolio/atlas-promo.webp");
+for (const f of ["sign-katya.webp", "sign-daniil.webp"]) copy("portfolio/" + f, "portfolio/" + f);
 
 // ATLAS Smart Library landing at /atlas/
 write("atlas/index.html", readFileSync(new URL("index.html", repo), "utf8"));
