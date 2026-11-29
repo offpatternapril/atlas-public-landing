@@ -28,6 +28,10 @@ write("index.html", readFileSync(new URL("cards/index.html", repo), "utf8"));
 for (const f of ["card-ru.webp", "card-uk.webp", "card-pl.webp", "card-be.webp", "card-en.webp"]) copy("cards/" + f, f);
 copy("fonts/", "fonts/");
 
+// Portfolio album at /portfolio/
+write("portfolio/index.html", readFileSync(new URL("portfolio/index.html", repo), "utf8"));
+copy("portfolio/atlas-promo.webp", "portfolio/atlas-promo.webp");
+
 // ATLAS Smart Library landing at /atlas/
 write("atlas/index.html", readFileSync(new URL("index.html", repo), "utf8"));
 for (const l of ["ru", "uk", "be", "pl", "en"]) copy(`phone-catalog-${l}.webp`, `atlas/phone-catalog-${l}.webp`);
@@ -38,6 +42,7 @@ write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://atlascards.org/
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://atlascards.org/</loc></url>
+  <url><loc>https://atlascards.org/portfolio/</loc></url>
   <url><loc>https://atlascards.org/atlas/</loc></url>
 </urlset>
 `);
