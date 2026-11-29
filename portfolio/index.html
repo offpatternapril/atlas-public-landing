@@ -30,6 +30,8 @@ h1 em{font-family:"Marck Script",cursive;font-style:normal;color:var(--accent);f
 .spread .page:first-child:not(:only-child){background:linear-gradient(90deg,transparent 92%,rgba(82,61,52,.14)),linear-gradient(160deg,#f6ede0,#eadcc9)}
 .spread .page:nth-child(2){background:linear-gradient(90deg,rgba(82,61,52,.14),transparent 8%),linear-gradient(160deg,#f6ede0,#eadcc9)}
 .page h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,6vw,32px);line-height:1.1}
+.page .role{margin:-8px 0 2px;font-size:14px;color:#5e4a57;line-height:1.4}
+.yours h2{font-family:"Marck Script",cursive;color:#8a5a7e;font-size:clamp(30px,4vw,40px);max-width:8em}
 .page small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#7a6470}
 .cover{grid-column:1/-1;position:relative;background:radial-gradient(ellipse at 50% 0,#7a5574,#3a2440 75%);color:var(--ink)}
 .cover::before{content:"";position:absolute;inset:12px;border:1px solid rgba(232,201,223,.35);border-radius:10px;pointer-events:none}
@@ -78,15 +80,17 @@ footer a{color:var(--soft)}
 </main>
 <script>
 const T={
-ru:{title:"Портфолио — ATLAS Cards",nav:"Выбор языка",eye:"ПОРТФОЛИО",h:["Альбом ","работ"],sub:"Если любишь то, что делаешь, покажи это. Возможно, именно твою работу кто-то давно ищет",coverEye:"Портфолио цифровых визиток",coverSub:"альбом работ",open:"Открыть альбом →",client:"Клиентская работа",demo:"Демонстрационная страница",openCard:"Открыть визитку ↗",openDemo:"Открыть пример ↗",prev:"← Назад",next:"Далее →",swipe:"Листайте страницы свайпом или кнопками",page:"Страница",ot:"Хотите такую же визитку?",op:"Срок изготовления: до 24 часов после согласования дизайна",order:"Заказать визитку",back:"Об услуге",promoAlt:"Промо ATLAS с примером цифровой визитки"},
-uk:{title:"Портфоліо — ATLAS Cards",nav:"Вибір мови",eye:"ПОРТФОЛІО",h:["Альбом ","робіт"],sub:"Якщо любиш те, що робиш, покажи це. Можливо, саме твою роботу хтось давно шукає",coverEye:"Портфоліо цифрових візиток",coverSub:"альбом робіт",open:"Відкрити альбом →",client:"Робота для клієнта",demo:"Демонстраційна сторінка",openCard:"Відкрити візитку ↗",openDemo:"Відкрити приклад ↗",prev:"← Назад",next:"Далі →",swipe:"Гортайте сторінки свайпом або кнопками",page:"Сторінка",ot:"Хочете таку саму візитку?",op:"Термін виготовлення: до 24 годин після узгодження дизайну",order:"Замовити візитку",back:"Про послугу",promoAlt:"Промо ATLAS із прикладом цифрової візитки"},
-pl:{title:"Portfolio — ATLAS Cards",nav:"Wybór języka",eye:"PORTFOLIO",h:["Album ","prac"],sub:"Jeśli kochasz to, co robisz, pokaż to. Może ktoś od dawna szuka właśnie Twojej pracy",coverEye:"Portfolio cyfrowych wizytówek",coverSub:"album prac",open:"Otwórz album →",client:"Projekt dla klienta",demo:"Strona demonstracyjna",openCard:"Otwórz wizytówkę ↗",openDemo:"Otwórz przykład ↗",prev:"← Wstecz",next:"Dalej →",swipe:"Przewijaj strony gestem lub przyciskami",page:"Strona",ot:"Chcesz taką wizytówkę?",op:"Czas realizacji: do 24 godzin od akceptacji projektu",order:"Zamów wizytówkę",back:"O usłudze",promoAlt:"Promo ATLAS z przykładem cyfrowej wizytówki"},
-be:{title:"Партфоліа — ATLAS Cards",nav:"Выбар мовы",eye:"ПАРТФОЛІА",h:["Альбом ","прац"],sub:"Калі любіш тое, што робіш, пакажы гэта. Магчыма, менавіта тваю працу нехта даўно шукае",coverEye:"Партфоліа лічбавых візітовак",coverSub:"альбом прац",open:"Адкрыць альбом →",client:"Праца для кліента",demo:"Дэманстрацыйная старонка",openCard:"Адкрыць візітоўку ↗",openDemo:"Адкрыць прыклад ↗",prev:"← Назад",next:"Далей →",swipe:"Гартайце старонкі свайпам або кнопкамі",page:"Старонка",ot:"Хочаце такую ж візітоўку?",op:"Тэрмін вырабу: да 24 гадзін пасля ўзгаднення дызайну",order:"Замовіць візітоўку",back:"Пра паслугу",promoAlt:"Прома ATLAS з прыкладам лічбавай візітоўкі"},
-en:{title:"Portfolio — ATLAS Cards",nav:"Choose language",eye:"PORTFOLIO",h:["Album ","of work"],sub:"If you love what you do, show it. Someone may have been looking for exactly your work",coverEye:"Digital business card portfolio",coverSub:"album of work",open:"Open the album →",client:"Client work",demo:"Demo page",openCard:"Open the card ↗",openDemo:"Open the example ↗",prev:"← Back",next:"Next →",swipe:"Swipe or use the buttons to turn pages",page:"Page",ot:"Want a card like this?",op:"Turnaround: up to 24 hours after the design is approved",order:"Order a card",back:"About the service",promoAlt:"ATLAS promo with a digital business card example"}};
+ru:{title:"Портфолио — ATLAS Cards",nav:"Выбор языка",eye:"ПОРТФОЛИО",h:["Альбом ","работ"],sub:"Если любишь то, что делаешь, покажи это. Возможно, именно твою работу кто-то давно ищет",coverEye:"Портфолио цифровых визиток",coverSub:"альбом работ",open:"Открыть альбом →",client:"Клиентская работа",demo:"Демонстрационная страница",openCard:"Открыть визитку ↗",openDemo:"Открыть пример ↗",prev:"← Назад",next:"Далее →",swipe:"Листайте страницы свайпом или кнопками",page:"Страница",ot:"Хотите такую же визитку?",op:"Срок изготовления: до 24 часов после согласования дизайна",order:"Заказать визитку",back:"Об услуге",yours:"Здесь может быть ваша визитка",promoAlt:"Промо ATLAS с примером цифровой визитки"},
+uk:{title:"Портфоліо — ATLAS Cards",nav:"Вибір мови",eye:"ПОРТФОЛІО",h:["Альбом ","робіт"],sub:"Якщо любиш те, що робиш, покажи це. Можливо, саме твою роботу хтось давно шукає",coverEye:"Портфоліо цифрових візиток",coverSub:"альбом робіт",open:"Відкрити альбом →",client:"Робота для клієнта",demo:"Демонстраційна сторінка",openCard:"Відкрити візитку ↗",openDemo:"Відкрити приклад ↗",prev:"← Назад",next:"Далі →",swipe:"Гортайте сторінки свайпом або кнопками",page:"Сторінка",ot:"Хочете таку саму візитку?",op:"Термін виготовлення: до 24 годин після узгодження дизайну",order:"Замовити візитку",back:"Про послугу",yours:"Тут може бути ваша візитка",promoAlt:"Промо ATLAS із прикладом цифрової візитки"},
+pl:{title:"Portfolio — ATLAS Cards",nav:"Wybór języka",eye:"PORTFOLIO",h:["Album ","prac"],sub:"Jeśli kochasz to, co robisz, pokaż to. Może ktoś od dawna szuka właśnie Twojej pracy",coverEye:"Portfolio cyfrowych wizytówek",coverSub:"album prac",open:"Otwórz album →",client:"Projekt dla klienta",demo:"Strona demonstracyjna",openCard:"Otwórz wizytówkę ↗",openDemo:"Otwórz przykład ↗",prev:"← Wstecz",next:"Dalej →",swipe:"Przewijaj strony gestem lub przyciskami",page:"Strona",ot:"Chcesz taką wizytówkę?",op:"Czas realizacji: do 24 godzin od akceptacji projektu",order:"Zamów wizytówkę",back:"O usłudze",yours:"Tu może być Twoja wizytówka",promoAlt:"Promo ATLAS z przykładem cyfrowej wizytówki"},
+be:{title:"Партфоліа — ATLAS Cards",nav:"Выбар мовы",eye:"ПАРТФОЛІА",h:["Альбом ","прац"],sub:"Калі любіш тое, што робіш, пакажы гэта. Магчыма, менавіта тваю працу нехта даўно шукае",coverEye:"Партфоліа лічбавых візітовак",coverSub:"альбом прац",open:"Адкрыць альбом →",client:"Праца для кліента",demo:"Дэманстрацыйная старонка",openCard:"Адкрыць візітоўку ↗",openDemo:"Адкрыць прыклад ↗",prev:"← Назад",next:"Далей →",swipe:"Гартайце старонкі свайпам або кнопкамі",page:"Старонка",ot:"Хочаце такую ж візітоўку?",op:"Тэрмін вырабу: да 24 гадзін пасля ўзгаднення дызайну",order:"Замовіць візітоўку",back:"Пра паслугу",yours:"Тут можа быць ваша візітоўка",promoAlt:"Прома ATLAS з прыкладам лічбавай візітоўкі"},
+en:{title:"Portfolio — ATLAS Cards",nav:"Choose language",eye:"PORTFOLIO",h:["Album ","of work"],sub:"If you love what you do, show it. Someone may have been looking for exactly your work",coverEye:"Digital business card portfolio",coverSub:"album of work",open:"Open the album →",client:"Client work",demo:"Demo page",openCard:"Open the card ↗",openDemo:"Open the example ↗",prev:"← Back",next:"Next →",swipe:"Swipe or use the buttons to turn pages",page:"Page",ot:"Want a card like this?",op:"Turnaround: up to 24 hours after the design is approved",order:"Order a card",back:"About the service",yours:"Your card could be here",promoAlt:"ATLAS promo with a digital business card example"}};
 const NAMES={ru:"RU",uk:"UA",pl:"PL",be:"BY",en:"EN"};
 const WORKS=[
- {name:"Tvorcha Polska",kind:"client",url:"https://tvorcha-polska.atlascards.workers.dev/",link:"openCard",mock:"Tvorcha<br>Polska"},
- {name:"ATLAS Cards",kind:"demo",url:"/demo/",link:"openDemo",img:"./atlas-promo.webp"}];
+ {name:"Tvorcha Polska",kind:"client",url:"https://tvorcha-polska.atlascards.workers.dev/",link:"openCard",mock:"Tvorcha<br>Polska",role:{ru:"Разговорный клуб польского языка",uk:"Розмовний клуб польської мови",pl:"Klub konwersacyjny języka polskiego",be:"Размоўны клуб польскай мовы",en:"Polish conversation club"}},
+ {name:"Daniil Laznevyi",kind:"client",url:"https://danil-leuki15.atlascards.workers.dev/danil_leuki15",link:"openCard",mock:"Daniil<br>Laznevyi",role:{ru:"Фотограф-портретист",uk:"Фотограф-портретист",pl:"Fotograf portretowy",be:"Фатограф-партрэтыст",en:"Portrait photographer"}},
+ {name:"ATLAS Cards",kind:"demo",url:"/demo/",link:"openDemo",img:"./atlas-promo.webp",role:{ru:"Пример цифровой визитки",uk:"Приклад цифрової візитки",pl:"Przykład cyfrowej wizytówki",be:"Прыклад лічбавай візітоўкі",en:"Digital business card example"}}];
+let lang="ru";
 const $=id=>document.getElementById(id);
 const book=$("book"),spread=$("spread"),prev=$("prev"),next=$("next"),dots=$("dots"),nav=$("lang");
 const mobile=matchMedia("(max-width: 660px)"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -95,14 +99,15 @@ function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className
 function pageEl(i){
  if(i===0){const a=el("article","page cover");const s=el("small");s.textContent=t.coverEye;const b=el("strong",null,"ATLAS Cards");const m=el("em");m.textContent=t.coverSub;
   const o=el("button","btn light");o.type="button";o.textContent=t.open;o.onclick=()=>go(1);a.append(s,b,m,o);return a}
+ if(i<0){const a=el("article","page yours");const h=el("h2");h.textContent=t.yours;const l=el("a","btn dark");l.href=$("orderBtn").href;l.textContent=t.order;a.append(h,l);return a}
  const w=WORKS[i-1],a=el("article","page"),art=el("div","art"+(w.img?"":" mockbg"));
  if(w.img){const im=el("img");im.src=w.img;im.alt=t.promoAlt;im.loading="lazy";im.width=800;im.height=800;art.append(im)}else{art.setAttribute("aria-hidden","true");art.append(el("div","mock",w.mock))}
- const s=el("small");s.textContent=t[w.kind];const h=el("h2");h.textContent=w.name;
+ const s=el("small");s.textContent=t[w.kind];const h=el("h2");h.textContent=w.name;const r=el("p","role");r.textContent=w.role[lang];
  const l=el("a","btn dark");l.href=w.url;l.textContent=t[w.link];if(/^https?:/.test(w.url)){l.target="_blank";l.rel="noopener"}
- a.append(art,s,h,l);return a}
-const last=()=>mobile.matches?WORKS.length:1;
+ a.append(art,s,h,r,l);return a}
+const last=()=>mobile.matches?WORKS.length:Math.ceil(WORKS.length/2);
 function render(){
- const vis=!mobile.matches&&current?WORKS.map((_,i)=>i+1):[current];
+ const vis=!current?[0]:mobile.matches?[current]:[current*2-1,current*2].map(i=>i<=WORKS.length?i:-1);
  spread.replaceChildren(...vis.map(pageEl));
  prev.disabled=current===0;next.disabled=current===last();
  dots.replaceChildren(...Array.from({length:last()+1},(_,i)=>{const d=el("button");d.type="button";d.setAttribute("aria-label",t.page+" "+(i+1));d.setAttribute("aria-current",String(i===current));d.onclick=()=>go(i);return d}))}
@@ -119,7 +124,7 @@ book.addEventListener("touchstart",e=>{const p=e.changedTouches[0];sw=e.touches.
 book.addEventListener("touchend",e=>{if(!sw)return;const p=e.changedTouches[0],dx=p.clientX-sw[0],dy=p.clientY-sw[1];sw=null;if(Math.abs(dx)>48&&Math.abs(dx)>1.3*Math.abs(dy))go(current+(dx<0?1:-1))},{passive:true});
 mobile.addEventListener("change",()=>{current=Math.min(current,last());render()});
 for(const l of Object.keys(NAMES)){const b=el("button");b.type="button";b.dataset.lang=l;b.textContent=NAMES[l];b.onclick=()=>setLang(l);nav.append(b)}
-function setLang(l){t=T[l];if(!t)return;document.documentElement.lang=l;document.title=t.title;nav.setAttribute("aria-label",t.nav);
+function setLang(l){t=T[l];if(!t)return;lang=l;document.documentElement.lang=l;document.title=t.title;nav.setAttribute("aria-label",t.nav);
  $("eye").textContent=t.eye;const em=el("em");em.textContent=t.h[1];$("h").replaceChildren(t.h[0],em);$("sub").textContent=t.sub;
  prev.textContent=t.prev;next.textContent=t.next;$("swipe").textContent=t.swipe;$("ot").textContent=t.ot;$("op").textContent=t.op;
  $("orderBtn").textContent=t.order;$("backBtn").textContent=t.back;
