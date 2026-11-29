@@ -34,9 +34,9 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-dire
 .pg .sign.name{width:80%}
 .line1{font-family:var(--serif);font-size:clamp(12px,3.6vw,17px);letter-spacing:.02em;margin:0 0 10px}
 .line2{font-family:var(--serif);font-size:clamp(9px,2.8vw,13px);letter-spacing:.03em;margin:0;color:#4a3a30}
-.qr{position:absolute;left:6%;bottom:6%;width:20%;aspect-ratio:1;background:#fbf6ec;border-radius:6px;padding:2.4%;border:1px solid rgba(61,47,39,.12)}
+.qr{position:absolute;left:6%;bottom:6%;width:20%;height:20%;display:block;box-sizing:border-box;background:#fbf6ec;border-radius:6px;padding:2.2%;border:1px solid rgba(61,47,39,.12)}
 .act{position:absolute;left:26%;right:0;bottom:6%;height:20%;display:flex;align-items:center;justify-content:center}
-.qr svg{display:block;width:100%;height:100%}
+.qr svg{display:block;width:100%;height:100%}.qr svg rect{fill:#fbf6ec}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(34px,9.6vw,48px);padding:0 1.5em;border:1.5px solid #8a7666;border-radius:999px;background:transparent;color:var(--brown);text-decoration:none;font-family:var(--serif);font-size:clamp(13px,3.6vw,17px);cursor:pointer;white-space:nowrap}
 .pill:hover{background:rgba(61,47,39,.06)}
 .pill:focus-visible,.navb:focus-visible,.lang button:focus-visible{outline:3px solid #e8c9df;outline-offset:3px}
@@ -46,8 +46,9 @@ dialog.viewer::backdrop{background:rgba(12,8,14,.78);backdrop-filter:blur(4px)}
 .vwrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 14px 16px}
 .vframe{width:min(100%,430px);height:min(100%,860px);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .vframe iframe{width:100%;height:100%;border:0;display:block}
-.vclose{position:fixed;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,233,218,.45);background:rgba(28,21,32,.7);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.vclose:focus-visible{outline:3px solid #e8c9df;outline-offset:3px}
+.vclose{position:fixed;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(243,233,218,.16);color:var(--cream);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;outline:none;transition:background .2s}
+.vclose svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vclose:hover,.vclose:focus-visible{background:rgba(243,233,218,.28)}
 .vnew{margin-top:10px;font-size:13px;color:#cdbfc6}
 dialog.viewer[open] .vframe{animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
 .turn{z-index:4;pointer-events:none}
@@ -71,7 +72,7 @@ footer a{color:#cdbfc6}
 <div class="nb" id="nb" aria-live="polite"><div class="rings back" aria-hidden="true" id="ringsB"></div><div id="pages"></div><div class="rings" aria-hidden="true" id="rings"></div></div>
 <div class="pager"><button class="navb" id="prev" type="button"></button><span class="count" id="count"></span><button class="navb" id="next" type="button"></button></div>
 </div>
-<dialog class="viewer" id="viewer"><div class="vwrap"><button class="vclose" id="vclose" type="button">✕</button><div class="vframe"><iframe id="vif" title="" loading="lazy" referrerpolicy="no-referrer"></iframe></div><a class="vnew" id="vnew" href="#" target="_blank" rel="noopener"></a></div></dialog>
+<dialog class="viewer" id="viewer"><div class="vwrap" tabindex="-1" autofocus style="outline:none"><button class="vclose" id="vclose" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="vframe"><iframe id="vif" title="" loading="lazy" referrerpolicy="no-referrer"></iframe></div><a class="vnew" id="vnew" href="#" target="_blank" rel="noopener"></a></div></dialog>
 <footer>© 2026 ATLAS Cards · <a href="https://t.me/offpattern_april" rel="noopener" id="ftg"></a></footer>
 </main>
 <script>
