@@ -64,7 +64,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6vw,30px);margi
 .steps li{counter-increment:s;display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
 .steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Inter,-apple-system,sans-serif;font-size:15px;font-weight:500;line-height:1;font-variant-numeric:lining-nums tabular-nums;border:1px solid var(--accent);color:var(--accent)}
 .order{background:linear-gradient(135deg,rgba(243,233,218,.07),rgba(243,233,218,.03));border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center}
-.order p{margin:0 0 18px;color:var(--muted)}.order .price{font-family:var(--serif);font-size:clamp(18px,5vw,22px);color:var(--ink);margin:0 0 6px}
+.order p{margin:0 0 18px;color:var(--muted)}
 .actions{display:grid;gap:10px}
 .tg,.wa{background:transparent;color:var(--ink);border:1px solid rgba(232,201,223,.55)}.tg:hover,.wa:hover{background:rgba(232,201,223,.1)}
 .link{display:inline-block;margin-top:18px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(232,201,223,.35)}
@@ -87,7 +87,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-si
 <section aria-labelledby="inc"><h2 id="inc"></h2><ul class="feat" id="features"></ul></section>
 <section aria-labelledby="how"><h2 id="how"></h2><ol class="steps" id="steps"></ol></section>
 <section aria-labelledby="faqT"><h2 id="faqT"></h2><div class="faq" id="faq"></div></section>
-<section id="order" class="order" aria-labelledby="orderTitle"><h2 id="orderTitle"></h2><p class="price" id="price"></p><p id="time"></p>
+<section id="order" class="order" aria-labelledby="orderTitle"><h2 id="orderTitle"></h2><p id="time"></p>
 <div class="actions"><a class="btn tg" href="https://t.me/offpattern_april" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg><span id="tg"></span></a><a class="btn wa" href="https://wa.me/48572600574" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span id="wa"></span></a></div></section>
 <footer>© 2026 ATLAS Cards</footer>
 </main>
@@ -104,7 +104,7 @@ function setLang(l){const t=T[l];if(!t)return;document.documentElement.lang=l;do
  $("eye").textContent=t.eye;$("sub").textContent=t.sub.replace(/QR-/g,"QR\u2011");$("ctaTop").textContent=t.order;$("mycard").alt=t.mineAlt;$("pfTop").textContent=t.pfShort;$("pfTop").href="/portfolio/"+(l==="ru"?"":"?lang="+l);$("hint").textContent=t.flipHint;$("scan").textContent=t.scan;$("stage").setAttribute("aria-label",t.flipAria);$("faqT").textContent=t.faqT;
  $("faq").replaceChildren(...t.faq.map(([q,a])=>{const d=document.createElement("details"),sm=document.createElement("summary"),p=document.createElement("p");sm.textContent=q;p.textContent=a;d.append(sm,p);return d}));
  $("mycard").src="./card-"+l+".webp";$("flip").style.setProperty("--ar","640/"+CARD_H[l]);
- $("inc").textContent=t.inc;$("how").textContent=t.how;$("orderTitle").textContent=t.order;$("price").textContent=t.price;$("time").textContent=t.time.replace(/\.$/,"");
+ $("inc").textContent=t.inc;$("how").textContent=t.how;$("orderTitle").textContent=t.order;$("time").textContent=t.time.replace(/\.$/,"");
  $("tg").textContent=t.tg;$("wa").textContent=t.wa;
  nav.setAttribute("aria-label",t.nav);
  $("features").replaceChildren(...t.f.map(([a,b],i)=>{const li=document.createElement("li"),s=document.createElement("b"),ic=document.createElement("span");ic.className="ic";ic.style.setProperty("--i",i);ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+"</svg>";s.textContent=a;li.append(ic,s,b.charAt(0).toUpperCase()+b.slice(1).replace(/\.$/,""));return li}));
