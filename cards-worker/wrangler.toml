@@ -1,6 +1,13 @@
-# Cloudflare Worker that serves the ATLAS Cards demo: https://atlascards.atlascards.workers.dev/demo/
+# Cloudflare Worker that serves ATLAS Cards: https://atlascards.org/demo/
+# (the old address https://atlascards.atlascards.workers.dev/demo/ keeps working)
 # Built from pages/ and assets/ by build.mjs; deployed by .github/workflows/deploy-cards-worker.yml.
 name = "atlascards"
 main = "dist/worker.js"
 compatibility_date = "2024-11-01"
 workers_dev = true
+
+# Own domain, bought in the same Cloudflare account (Registrar). Wrangler creates the DNS records.
+routes = [
+  { pattern = "atlascards.org", custom_domain = true },
+  { pattern = "www.atlascards.org", custom_domain = true },
+]
