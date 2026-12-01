@@ -20,6 +20,24 @@ const SECTIONS = [
   ["ИИ и приложения", "ii-i-prilozheniya"],
   ["Другое", "drugoe"],
 ];
+// A few cards carry the section name in another interface language; they belong to the same section.
+const ALIASES = (() => {
+  const names = [
+    ["Здоров’я та медицина", "Здароўе і медыцына", "Zdrowie i medycyna", "Health and medicine"],
+    ["Документи та процедури", "Дакументы і працэдуры", "Dokumenty i procedury", "Documents and procedures"],
+    ["Освіта та курси", "Адукацыя і курсы", "Edukacja i kursy", "Education and courses"],
+    ["Покупки та магазини", "Пакупкі і крамы", "Zakupy i sklepy", "Shopping and stores"],
+    ["Подорожі", "Падарожжы", "Podróże", "Travel"],
+    ["Послуги та фахівці", "Паслугі і спецыялісты", "Usługi i specjaliści", "Services and specialists"],
+    ["ШІ та застосунки", "ШІ і праграмы", "AI i aplikacje", "AI and apps"],
+    ["Інше", "Іншае", "Inne", "Other"],
+  ];
+  const map = new Map();
+  names.forEach((list, index) => list.forEach(name => map.set(name.toLowerCase(), SECTIONS[index][0])));
+  return map;
+})();
+const sectionName = name => ALIASES.get(String(name || "").trim().toLowerCase()) || String(name || "").trim() || "Другое";
+SECTIONS.push(["Группы и сообщества", "gruppy-i-soobschestva"]);
 const LANGS = {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"};
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -172,7 +190,7 @@ export function buildCatalog(data, write, today = new Date()) {
   const items = (Array.isArray(data?.items) ? data.items : [])
     .filter(item => Number.isInteger(item?.id) && item.id > 0 && String(item.title || "").trim() && safeUrl(item.url))
     .map(item => ({...item, title: String(item.title).trim(), description: String(item.description || "").trim(),
-      category: String(item.category || "").trim() || "Другое", city: String(item.city || "").trim(), address: String(item.address || "").trim()}));
+      category: sectionName(item.category), city: String(item.city || "").trim(), address: String(item.address || "").trim()}));
   if (!items.length) throw new Error("The catalog export has no cards");
   const sections = sectionsOf(items);
   const weekAgo = new Date(today.getTime() - 7 * 864e5).toISOString().slice(0, 10);
