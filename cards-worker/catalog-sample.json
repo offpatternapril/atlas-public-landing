@@ -1,6 +1,70 @@
-{"generated_at": "2026-12-01T00:00:00+00:00", "items": [
- {"id": 1, "url": "https://www.gov.pl/", "title": "Государственные услуги", "description": "Информация о документах и государственных услугах в Польше.", "category": "Документы и процедуры", "address": "", "city": "Польша", "service_languages": ["pl", "en"], "added": "2026-11-28"},
- {"id": 2, "url": "https://www.nfz.gov.pl/", "title": "Медицинская помощь NFZ", "description": "Система медицинского страхования и медицинской помощи в Польше.", "category": "Здоровье и медицина", "address": "", "city": "Польша", "service_languages": ["pl"], "added": "2026-10-01"},
- {"id": 3, "url": "https://www.poznan.pl/", "title": "Городские услуги Познани", "description": "Полезная информация о жизни и услугах города Познань.", "category": "Услуги и специалисты", "address": "pl. Kolegiacki 17", "city": "Poznań", "service_languages": ["pl", "en"], "added": "2026-11-30"},
- {"id": 4, "url": "javascript:alert(1)", "title": "<script>bad</script>", "description": "Небезопасная ссылка не попадает на сайт.", "category": "Другое", "address": "", "city": "", "service_languages": [], "added": ""}
-]}
+{
+ "generated_at": "2026-12-01T00:00:00+00:00",
+ "items": [
+  {
+   "id": 1,
+   "url": "https://www.gov.pl/",
+   "title": "Государственные услуги",
+   "description": "Информация о документах и государственных услугах в Польше.",
+   "category": "Документы и процедуры",
+   "address": "",
+   "city": "Польша",
+   "service_languages": [
+    "pl",
+    "en"
+   ],
+   "added": "2026-11-28"
+  },
+  {
+   "id": 2,
+   "url": "https://www.nfz.gov.pl/",
+   "title": "Медицинская помощь NFZ",
+   "description": "Система медицинского страхования и медицинской помощи в Польше.",
+   "category": "Здоровье и медицина",
+   "address": "",
+   "city": "Польша",
+   "service_languages": [
+    "pl"
+   ],
+   "added": "2026-10-01"
+  },
+  {
+   "id": 3,
+   "url": "https://www.poznan.pl/",
+   "title": "Городские услуги Познани",
+   "description": "Полезная информация о жизни и услугах города Познань.",
+   "category": "Услуги и специалисты",
+   "address": "pl. Kolegiacki 17",
+   "city": "Poznań",
+   "service_languages": [
+    "pl",
+    "en"
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": 4,
+   "url": "javascript:alert(1)",
+   "title": "<script>bad</script>",
+   "description": "Небезопасная ссылка не попадает на сайт.",
+   "category": "Другое",
+   "address": "",
+   "city": "",
+   "service_languages": [],
+   "added": ""
+  },
+  {
+   "id": 5,
+   "url": "https://pacjent.gov.pl/",
+   "title": "Pacjent.gov.pl",
+   "description": "Portal pacjenta.",
+   "category": "Zdrowie i medycyna",
+   "address": "",
+   "city": "Польша",
+   "service_languages": [
+    "pl"
+   ],
+   "added": "2026-11-01"
+  }
+ ]
+}
