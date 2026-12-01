@@ -4,7 +4,8 @@
 //   /demo/, /bip-boltalka/            ← pages/*.html with assets/* inlined as data: URIs
 //   /<client>/                        ← client cards, added later the same way
 // The landing and the cards page stay editable in their usual places; GitHub Pages keeps serving them too.
-import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync} from "node:fs";
+import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync} from "node:fs";
+import {buildCatalog} from "./catalog.mjs";
 const here = new URL(".", import.meta.url);
 const repo = new URL("../", here);
 const out = new URL("dist/public/", here);
@@ -38,14 +39,25 @@ for (const l of ["ru", "uk", "be", "pl", "en"]) copy(`phone-catalog-${l}.webp`, 
 for (const f of ["poland-map.svg", "poland-map-LICENSE.txt"]) copy(f, "atlas/" + f);
 copy("fonts/", "atlas/fonts/");
 
+// Public web catalog at /atlas/catalog/ from the export saved by the deploy workflow.
+// ATLAS_CATALOG_JSON points to the file; without it the site is built without the catalog.
+let catalogUrls = [];
+const catalogFile = process.env.ATLAS_CATALOG_JSON;
+if (catalogFile) {
+  if (!existsSync(catalogFile)) throw new Error("Catalog export not found: " + catalogFile);
+  catalogUrls = buildCatalog(JSON.parse(readFileSync(catalogFile, "utf8")), write);
+  console.log(`catalog: ${catalogUrls.length} pages`);
+}
+
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://atlascards.org/sitemap.xml\n");
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://atlascards.org/</loc></url>
   <url><loc>https://atlascards.org/portfolio/</loc></url>
   <url><loc>https://atlascards.org/atlas/</loc></url>
+${catalogUrls.map(url => `  <url><loc>${url}</loc></url>`).join("\n")}
 </urlset>
-`);
+`.replace(/\n\n<\/urlset>/, "\n</urlset>"));
 write("_headers", `/demo/katya.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="katya-atlas.vcf"
