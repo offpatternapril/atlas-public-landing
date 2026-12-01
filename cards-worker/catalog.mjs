@@ -87,6 +87,8 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .promo{margin:34px 0;padding:22px;border-radius:18px;border:1px solid rgba(158,230,200,.35);background:rgba(158,230,200,.06)}.promo p{margin:0 0 14px;color:var(--muted)}
+.lead,.card span,.promo p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media(min-width:700px){.card span{text-align:left}}
 [hidden]{display:none!important}
 footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:30px 0 40px;margin-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}`;
