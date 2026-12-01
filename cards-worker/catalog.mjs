@@ -37,7 +37,8 @@ const ALIASES = (() => {
   return map;
 })();
 const sectionName = name => ALIASES.get(String(name || "").trim().toLowerCase()) || String(name || "").trim() || "Другое";
-SECTIONS.push(["Группы и сообщества", "gruppy-i-soobschestva"]);
+// Groups and chats from the "Community" tab stay in Telegram only.
+const HIDDEN_SECTIONS = new Set(["Группы и сообщества"]);
 const LANGS = {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"};
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -191,6 +192,7 @@ export function buildCatalog(data, write, today = new Date()) {
     .filter(item => Number.isInteger(item?.id) && item.id > 0 && String(item.title || "").trim() && safeUrl(item.url))
     .map(item => ({...item, title: String(item.title).trim(), description: String(item.description || "").trim(),
       category: sectionName(item.category), city: String(item.city || "").trim(), address: String(item.address || "").trim()}));
+  for (let i = items.length - 1; i >= 0; i--) if (HIDDEN_SECTIONS.has(items[i].category)) items.splice(i, 1);
   if (!items.length) throw new Error("The catalog export has no cards");
   const sections = sectionsOf(items);
   const weekAgo = new Date(today.getTime() - 7 * 864e5).toISOString().slice(0, 10);
