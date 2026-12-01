@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths: ['cards-worker/**', 'cards/**', 'index.html', 'fonts/**', 'portfolio/**', 'phone-catalog-*.webp', 'poland-map*', '.github/workflows/deploy-cards-worker.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'   # daily: refresh the public catalog at /atlas/catalog/
 permissions:
   contents: read
 concurrency:
@@ -19,7 +21,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node cards-worker/build.mjs && test -f cards-worker/dist/public/index.html && test -f cards-worker/dist/public/atlas/index.html && test -f cards-worker/dist/public/demo/index.html && test -f cards-worker/dist/public/portfolio/index.html
+      - name: Fetch the catalog export
+        env:
+          EXPORT_URL: ${{ vars.ATLAS_CATALOG_EXPORT_URL || 'https://natural-trust-production-c416.up.railway.app/public/catalog.json' }}
+        run: |
+          if curl -fsS --retry 3 --retry-delay 10 --max-time 60 "$EXPORT_URL" -o /tmp/catalog.json \
+             && node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/catalog.json","utf8"));if(!Array.isArray(d.items)||!d.items.length)process.exit(1);console.log("cards:",d.items.length)'; then
+            echo "ATLAS_CATALOG_JSON=/tmp/catalog.json" >> "$GITHUB_ENV"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "Export unavailable: building the pull request with the sample catalog"
+            echo "ATLAS_CATALOG_JSON=$PWD/cards-worker/catalog-sample.json" >> "$GITHUB_ENV"
+          else
+            echo "::error::The catalog export is unavailable; the live site is left as it is."
+            exit 1
+          fi
+      - run: node cards-worker/build.mjs && test -f cards-worker/dist/public/atlas/catalog/index.html && test -f cards-worker/dist/public/index.html && test -f cards-worker/dist/public/atlas/index.html && test -f cards-worker/dist/public/demo/index.html && test -f cards-worker/dist/public/portfolio/index.html
       - if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
         with:
