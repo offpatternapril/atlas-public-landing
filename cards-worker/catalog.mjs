@@ -97,6 +97,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .promo{margin:34px 0;padding:22px;border-radius:18px;border:1px solid rgba(158,230,200,.35);background:rgba(158,230,200,.06)}.promo p{margin:0 0 14px;color:var(--muted)}
 .lead,.card span,.promo p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media(min-width:700px){.card span{text-align:left}}
+.more{display:block;width:100%;min-height:46px;margin:12px 0 0;padding:10px 16px;border-radius:14px;border:1px solid rgba(196,188,255,.35);background:rgba(74,67,166,.22);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.more:hover{border-color:var(--lilac)}
 [hidden]{display:none!important}
 footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:30px 0 40px;margin-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}`;
@@ -126,7 +127,24 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 </div>
 <script>
 // "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
-document.querySelector("[data-back]").addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+var back=document.querySelector("[data-back]");if(back)back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+// Every card list shows 3 cards and a "Show more" button (6 more per tap); search filters each list the same way.
+(function(){var FIRST=3,STEP=6,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
+  var btn=document.createElement("button");btn.type="button";btn.className="more";ul.parentNode.insertBefore(btn,ul.nextSibling);
+  var list={ul:ul,btn:btn,limit:FIRST,items:[].slice.call(ul.querySelectorAll(":scope > li"))};
+  btn.addEventListener("click",function(){list.limit+=STEP;render(list);});return list;});
+function matches(li){return words.every(function(w){return (li.dataset.search||"").indexOf(w)>=0;});}
+function render(list){var found=list.items.filter(matches);list.items.forEach(function(li){li.hidden=true;});
+  found.slice(0,list.limit).forEach(function(li){li.hidden=false;});var rest=found.length-list.limit;
+  list.btn.hidden=rest<=0;list.btn.textContent="Показать ещё ("+Math.max(rest,0)+")";
+  var block=list.ul.closest("[data-block]");if(block)block.hidden=!found.length;return found.length;}
+lists.forEach(render);
+var q=document.getElementById("q");if(!q)return;var none=document.getElementById("none"),timer;
+function jump(){var first=document.querySelector("[data-block]:not([hidden]) ul.cards > li:not([hidden])");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
+q.addEventListener("input",function(){words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);var any=0;
+  lists.forEach(function(list){list.limit=FIRST;any+=render(list);});none.hidden=!!any||!words.length;
+  clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
 </script>
 </body></html>
 `;
@@ -193,14 +211,7 @@ function indexPage(sections, total, recent) {
 ${recent.length ? `<section data-block><h2>Новое за неделю</h2><ul class="cards">${recent.map(cardTile).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block><h2><a href="${ROOT}${s.slug}/" style="text-decoration:none">${esc(s.name)}</a></h2><ul class="cards">${s.items.map(cardTile).join("")}</ul></section>`).join("\n")}
 ${promo}
-<script>
-(function(){var q=document.getElementById("q"),none=document.getElementById("none"),blocks=[].slice.call(document.querySelectorAll("[data-block]"));
-q.addEventListener("input",function(){var words=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),any=false;
-blocks.forEach(function(b){var shown=0;[].forEach.call(b.querySelectorAll("li[data-search]"),function(li){var ok=words.every(function(w){return li.dataset.search.indexOf(w)>=0});li.hidden=!ok;if(ok)shown++});b.hidden=!shown;if(shown)any=true});
-none.hidden=any||!words.length;clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
-var timer;function jump(){var first=document.querySelector("[data-block]:not([hidden]) li[data-search]:not([hidden])");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
-q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
-</script>`;
+`;
   return page({path: ROOT, title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше", description: `Открытый каталог ATLAS Smart Library: ${total} полезных ресурсов для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.`, body,
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: "Каталог ATLAS", url: SITE + ROOT, inLanguage: "ru",
       hasPart: sections.map(s => ({"@type": "CollectionPage", name: s.name, url: `${SITE}${ROOT}${s.slug}/`}))}]});
