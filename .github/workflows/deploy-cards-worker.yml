@@ -7,7 +7,7 @@ on:
     paths: ['cards-worker/**', 'cards/**', 'index.html', 'fonts/**', 'portfolio/**', 'phone-catalog-*.webp', 'poland-map*', '.github/workflows/deploy-cards-worker.yml']
   workflow_dispatch:
   schedule:
-    - cron: '23 2 * * *'   # daily: refresh the public catalog at /atlas/catalog/
+    - cron: '23 * * * *'   # hourly: new catalog cards appear on /atlas/catalog/ within an hour
 permissions:
   contents: read
 concurrency:
