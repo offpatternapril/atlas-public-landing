@@ -77,7 +77,11 @@ a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .wordmark{display:flex;flex-direction:column;line-height:1;text-decoration:none}.wm-a{font-family:var(--serif);font-size:30px;letter-spacing:.32em}.wm-s{font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:.24em;color:var(--lilac);margin-top:6px}
 .tg{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#6a5cff,#8a5cf0);color:#fff;font-weight:700;text-decoration:none}
 .tg.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.crumbs{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}.crumbs li+li::before{content:"›";margin-right:6px}
+.crumbs{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}.crumbs li+li::before{content:"›";margin-right:6px}.crumbs a{color:var(--lilac);text-decoration:none}.crumbs a:hover{color:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:14px 0 0;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}.back:hover{border-color:var(--lilac)}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--lilac);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.link:hover{color:#fff}.link svg{flex:none}
+.actions.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions.two .tg{width:100%;padding:10px 12px;text-align:center}
+@media(max-width:420px){.actions.two{grid-template-columns:1fr}}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
 h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .lead{color:var(--muted);font-size:17px;max-width:680px}
@@ -97,6 +101,8 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:30px 0 40px;margin-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}`;
 
+const PIN_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
+const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>`;
 const TG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`;
 
 function page({path, title, description, body, crumbs = [], ld = []}) {
@@ -113,34 +119,41 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 <style>${CSS}</style></head>
 <body><div class="wrap">
 <header class="top"><a class="wordmark" href="/atlas/" aria-label="ATLAS Smart Library"><span class="wm-a">ATLAS</span><span class="wm-s">smart library</span></a><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть в Telegram</a></header>
+<a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</a>
 <nav aria-label="Навигация"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
 <main>${body}</main>
 <footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · каталог обновляется ежедневно</span><a href="${PRIVACY}" rel="noopener">Политика конфиденциальности</a></footer>
-</div></body></html>
+</div>
+<script>
+// "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
+document.querySelector("[data-back]").addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+</script>
+</body></html>
 `;
 }
 
 const promo = `<section class="promo" aria-label="ATLAS в Telegram"><h2 style="margin-top:0">В Telegram — ещё больше</h2><p>Избранное, напоминания, умный поиск «Спроси ATLAS», маршрут «Польша с нуля», «Свои люди в Познани» и ваш читательский билет — в каталоге ATLAS в Telegram. Бесплатно, на 5 языках.</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть ATLAS в Telegram</a></section>`;
 
 function cardTile(item) {
-  return `<li data-search="${esc((item.title + " " + item.description + " " + item.category + " " + item.city).toLowerCase())}"><div class="card"><a href="${ROOT}card/${item.id}/"><strong>${esc(item.title)}</strong></a><span>${esc(clip(item.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${esc(item.url)}" target="_blank" rel="noopener" aria-label="Перейти на сайт: ${esc(item.title)}">Перейти</a></div></div></li>`;
+  return `<li data-search="${esc((item.title + " " + item.description + " " + item.category + " " + item.city).toLowerCase())}"><div class="card"><a href="${ROOT}card/${item.id}/"><strong>${esc(item.title)}</strong></a><span>${esc(clip(item.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${ROOT}card/${item.id}/" aria-label="Подробнее: ${esc(item.title)}">Перейти</a></div></div></li>`;
 }
 
 function cardPage(item, section) {
   const languages = (item.service_languages || []).map(code => LANGS[code]).filter(Boolean);
   const facts = [
-    ["Раздел", `<a href="${ROOT}${section.slug}/">${esc(section.name)}</a>`],
+    ["Раздел", `<a class="link" href="${ROOT}${section.slug}/">${esc(section.name)}<span aria-hidden="true">›</span></a>`],
     item.city && ["Город", esc(item.city)],
-    item.address && ["Адрес", esc(item.address)],
+    item.address && ["Адрес", /^https?:\/\//i.test(item.address)
+      ? `<a class="link" href="${esc(item.address)}" target="_blank" rel="noopener">${PIN_ICON}Открыть на карте<span aria-hidden="true">›</span></a>`
+      : `<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent([item.address, item.city].filter(Boolean).join(", "))}" target="_blank" rel="noopener">${PIN_ICON}${esc(item.address)}<span aria-hidden="true">›</span></a>`],
     languages.length && ["Язык обслуживания", esc(languages.join(", "))],
-    ["Сайт", esc(host(item.url))],
   ].filter(Boolean);
   const path = `${ROOT}card/${item.id}/`;
   const others = section.items.filter(other => other.id !== item.id).slice(0, 6);
   const body = `<h1>${esc(item.title)}</h1>
 <p class="lead">${esc(item.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
-<div class="actions"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">Перейти на сайт</a><a class="tg ghost" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}Открыть карточку в Telegram</a></div>
+<div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}Перейти на сайт</a><a class="tg" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}Открыть в Telegram</a></div>
 ${others.length ? `<h2>Ещё в разделе «${esc(section.name)}»</h2><ul class="cards">${others.map(cardTile).join("")}</ul>` : ""}
 ${promo}`;
   return page({
