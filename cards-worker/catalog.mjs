@@ -3,6 +3,9 @@
 // Output: /atlas/catalog/ (all sections + search), one page per section and one page per card.
 // Only public card fields are used; reader data and "local people" are not part of the export.
 // Favorites, reminders, AI search and reader tickets stay in Telegram: every page leads there.
+// Five languages: Russian at /atlas/catalog/, the others at /atlas/catalog/<uk|be|pl|en>/.
+// Card texts come translated in the export (item.i18n, from the bot's translation cache);
+// a card without a ready translation is shown in the original language.
 
 const SITE = "https://atlascards.org";
 const ROOT = "/atlas/catalog/";
@@ -26,13 +29,13 @@ const ICONS = {"Здоровье и медицина": {"svg": "<svg viewBox=\"0
 // A few cards carry the section name in another interface language; they belong to the same section.
 const ALIASES = (() => {
   const names = [
-    ["Здоров’я та медицина", "Здароўе і медыцына", "Zdrowie i medycyna", "Health and medicine"],
-    ["Документи та процедури", "Дакументы і працэдуры", "Dokumenty i procedury", "Documents and procedures"],
-    ["Освіта та курси", "Адукацыя і курсы", "Edukacja i kursy", "Education and courses"],
-    ["Покупки та магазини", "Пакупкі і крамы", "Zakupy i sklepy", "Shopping and stores"],
+    ["Здоров’я та медицина", "Здароўе і медыцына", "Zdrowie i medycyna", "Health and medicine", "Health & medicine"],
+    ["Документи та процедури", "Дакументы і працэдуры", "Dokumenty i procedury", "Documents and procedures", "Documents & procedures"],
+    ["Освіта та курси", "Адукацыя і курсы", "Edukacja i kursy", "Education and courses", "Education & courses"],
+    ["Покупки та магазини", "Пакупкі і крамы", "Zakupy i sklepy", "Shopping and stores", "Shopping & stores"],
     ["Подорожі", "Падарожжы", "Podróże", "Travel"],
-    ["Послуги та фахівці", "Паслугі і спецыялісты", "Usługi i specjaliści", "Services and specialists"],
-    ["ШІ та застосунки", "ШІ і праграмы", "AI i aplikacje", "AI and apps"],
+    ["Послуги та фахівці", "Паслугі і спецыялісты", "Usługi i specjaliści", "Services and specialists", "Services & specialists"],
+    ["ШІ та застосунки", "ШІ і праграмы", "AI i aplikacje", "AI and apps", "AI & apps"],
     ["Інше", "Іншае", "Inne", "Other"],
   ];
   const map = new Map();
@@ -42,7 +45,107 @@ const ALIASES = (() => {
 const sectionName = name => ALIASES.get(String(name || "").trim().toLowerCase()) || String(name || "").trim() || "Другое";
 // Groups and chats from the "Community" tab stay in Telegram only.
 const HIDDEN_SECTIONS = new Set(["Группы и сообщества"]);
-const LANGS = {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"};
+
+// Interface languages of the web catalog. "export" is the key of the translation in item.i18n.
+const LOCALES = ["ru", "uk", "be", "pl", "en"];
+const L = {
+  ru: {code: "RU", export: "RU", locale: "ru_RU", sort: "ru", catalog: "Каталог", openTg: "Открыть в Telegram", back: "Назад", nav: "Навигация", language: "Язык",
+    barTitle: "Больше — в Telegram", barText: "Избранное, напоминания, ИИ", barOpen: "Открыть", updated: "каталог обновляется ежедневно", privacy: "Политика конфиденциальности",
+    more: "Показать ещё", go: "Перейти", details: "Подробнее", section: "Раздел", city: "Город", address: "Адрес", map: "Открыть на карте", serviceLang: "Язык обслуживания",
+    site: "Перейти на сайт", full: "Полная версия карточки — в Telegram ›", moreIn: n => `Ещё в разделе «${n}»`,
+    sectionLead: (n, r, name) => `${n} ${r} в разделе «${name}» каталога ATLAS — полезные сайты, сервисы и специалисты для жизни в Польше.`,
+    sectionTitle: name => `${name} — каталог ATLAS для жизни в Польше`, sectionDesc: (name, list) => `${name}: ${list} и другие ресурсы каталога ATLAS.`,
+    cardDesc: t => `${t} в каталоге ATLAS Smart Library`, res: ["ресурс", "ресурса", "ресурсов"],
+    h1: "Каталог ATLAS: полезное для жизни в Польше",
+    lead: (n, r) => `${n} ${r}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь — открытая версия каталога для просмотра; в Telegram — поиск с ИИ, избранное, напоминания и ваш читательский билет.`,
+    searchLabel: "Поиск по каталогу", placeholder: "Например: стоматолог, NFZ, курсы польского",
+    ask: ["Нужен точный ответ?", "Спросите ATLAS в Telegram — ИИ подберёт ресурсы из каталога ›"],
+    none: ["Ничего не нашлось. Попробуйте другие слова или", "спросите ATLAS в Telegram"], sections: "Разделы", recent: "Новое за неделю",
+    title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше",
+    desc: "Открытый каталог ATLAS Smart Library: полезные ресурсы для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.",
+    langs: {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"},
+    names: null},
+  uk: {code: "UA", export: "UK", locale: "uk_UA", sort: "uk", catalog: "Каталог", openTg: "Відкрити в Telegram", back: "Назад", nav: "Навігація", language: "Мова",
+    barTitle: "Більше — у Telegram", barText: "Обране, нагадування, ШІ", barOpen: "Відкрити", updated: "каталог оновлюється щодня", privacy: "Політика конфіденційності",
+    more: "Показати ще", go: "Перейти", details: "Детальніше", section: "Розділ", city: "Місто", address: "Адреса", map: "Відкрити на карті", serviceLang: "Мова обслуговування",
+    site: "Перейти на сайт", full: "Повна версія картки — у Telegram ›", moreIn: n => `Ще в розділі «${n}»`,
+    sectionLead: (n, r, name) => `${n} ${r} у розділі «${name}» каталогу ATLAS — корисні сайти, сервіси та фахівці для життя в Польщі.`,
+    sectionTitle: name => `${name} — каталог ATLAS для життя в Польщі`, sectionDesc: (name, list) => `${name}: ${list} та інші ресурси каталогу ATLAS.`,
+    cardDesc: t => `${t} у каталозі ATLAS Smart Library`, res: ["ресурс", "ресурси", "ресурсів"],
+    h1: "Каталог ATLAS: корисне для життя в Польщі",
+    lead: (n, r) => `${n} ${r}: медицина, документи, навчання, покупки, послуги та фахівці. Тут — відкрита версія каталогу для перегляду; у Telegram — пошук із ШІ, обране, нагадування та ваш читацький квиток.`,
+    searchLabel: "Пошук у каталозі", placeholder: "Наприклад: стоматолог, NFZ, курси польської",
+    ask: ["Потрібна точна відповідь?", "Запитайте ATLAS у Telegram — ШІ підбере ресурси з каталогу ›"],
+    none: ["Нічого не знайшлося. Спробуйте інші слова або", "запитайте ATLAS у Telegram"], sections: "Розділи", recent: "Нове за тиждень",
+    title: "Каталог ATLAS — корисні ресурси та фахівці для життя в Польщі",
+    desc: "Відкритий каталог ATLAS Smart Library: корисні ресурси для життя в Польщі — медицина, документи, навчання, покупки, послуги та фахівці.",
+    langs: {ru: "російська", uk: "українська", be: "білоруська", pl: "польська", en: "англійська"},
+    names: ["Здоров’я та медицина", "Документи та процедури", "Освіта та курси", "Покупки та магазини", "Подорожі", "Послуги та фахівці", "ШІ та застосунки", "Інше"]},
+  be: {code: "BY", export: "BE", locale: "be_BY", sort: "be", catalog: "Каталог", openTg: "Адкрыць у Telegram", back: "Назад", nav: "Навігацыя", language: "Мова",
+    barTitle: "Больш — у Telegram", barText: "Абранае, напаміны, ШІ", barOpen: "Адкрыць", updated: "каталог абнаўляецца штодня", privacy: "Палітыка прыватнасці",
+    more: "Паказаць яшчэ", go: "Перайсці", details: "Падрабязней", section: "Раздзел", city: "Горад", address: "Адрас", map: "Адкрыць на карце", serviceLang: "Мова абслугоўвання",
+    site: "Перайсці на сайт", full: "Поўная версія карткі — у Telegram ›", moreIn: n => `Яшчэ ў раздзеле «${n}»`,
+    sectionLead: (n, r, name) => `${n} ${r} у раздзеле «${name}» каталога ATLAS — карысныя сайты, сэрвісы і спецыялісты для жыцця ў Польшчы.`,
+    sectionTitle: name => `${name} — каталог ATLAS для жыцця ў Польшчы`, sectionDesc: (name, list) => `${name}: ${list} і іншыя рэсурсы каталога ATLAS.`,
+    cardDesc: t => `${t} у каталозе ATLAS Smart Library`, res: ["рэсурс", "рэсурсы", "рэсурсаў"],
+    h1: "Каталог ATLAS: карыснае для жыцця ў Польшчы",
+    lead: (n, r) => `${n} ${r}: медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты. Тут — адкрытая версія каталога для прагляду; у Telegram — пошук з ШІ, абранае, напаміны і ваш чытацкі білет.`,
+    searchLabel: "Пошук па каталозе", placeholder: "Напрыклад: стаматолаг, NFZ, курсы польскай",
+    ask: ["Патрэбны дакладны адказ?", "Спытайце ATLAS у Telegram — ШІ падбярэ рэсурсы з каталога ›"],
+    none: ["Нічога не знайшлося. Паспрабуйце іншыя словы або", "спытайце ATLAS у Telegram"], sections: "Раздзелы", recent: "Новае за тыдзень",
+    title: "Каталог ATLAS — карысныя рэсурсы і спецыялісты для жыцця ў Польшчы",
+    desc: "Адкрыты каталог ATLAS Smart Library: карысныя рэсурсы для жыцця ў Польшчы — медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты.",
+    langs: {ru: "руская", uk: "украінская", be: "беларуская", pl: "польская", en: "англійская"},
+    names: ["Здароўе і медыцына", "Дакументы і працэдуры", "Адукацыя і курсы", "Пакупкі і крамы", "Падарожжы", "Паслугі і спецыялісты", "ШІ і праграмы", "Іншае"]},
+  pl: {code: "PL", export: "PL", locale: "pl_PL", sort: "pl", catalog: "Katalog", openTg: "Otwórz w Telegramie", back: "Wstecz", nav: "Nawigacja", language: "Język",
+    barTitle: "Więcej — w Telegramie", barText: "Ulubione, przypomnienia, AI", barOpen: "Otwórz", updated: "katalog aktualizowany codziennie", privacy: "Polityka prywatności",
+    more: "Pokaż więcej", go: "Przejdź", details: "Szczegóły", section: "Kategoria", city: "Miasto", address: "Adres", map: "Otwórz na mapie", serviceLang: "Język obsługi",
+    site: "Przejdź na stronę", full: "Pełna wersja karty — w Telegramie ›", moreIn: n => `Więcej w kategorii „${n}”`,
+    sectionLead: (n, r, name) => `${n} ${r} w kategorii „${name}” katalogu ATLAS — przydatne strony, serwisy i specjaliści do życia w Polsce.`,
+    sectionTitle: name => `${name} — katalog ATLAS do życia w Polsce`, sectionDesc: (name, list) => `${name}: ${list} i inne zasoby katalogu ATLAS.`,
+    cardDesc: t => `${t} w katalogu ATLAS Smart Library`, res: ["zasób", "zasoby", "zasobów"],
+    h1: "Katalog ATLAS: przydatne do życia w Polsce",
+    lead: (n, r) => `${n} ${r}: medycyna, dokumenty, nauka, zakupy, usługi i specjaliści. Tutaj — otwarta wersja katalogu do przeglądania; w Telegramie — wyszukiwanie z AI, ulubione, przypomnienia i Twoja karta czytelnika.`,
+    searchLabel: "Szukaj w katalogu", placeholder: "Na przykład: dentysta, NFZ, kurs polskiego",
+    ask: ["Potrzebujesz dokładnej odpowiedzi?", "Zapytaj ATLAS w Telegramie — AI dobierze zasoby z katalogu ›"],
+    none: ["Nic nie znaleziono. Spróbuj innych słów lub", "zapytaj ATLAS w Telegramie"], sections: "Kategorie", recent: "Nowe w tym tygodniu",
+    title: "Katalog ATLAS — przydatne zasoby i specjaliści do życia w Polsce",
+    desc: "Otwarty katalog ATLAS Smart Library: przydatne zasoby do życia w Polsce — medycyna, dokumenty, nauka, zakupy, usługi i specjaliści.",
+    langs: {ru: "rosyjski", uk: "ukraiński", be: "białoruski", pl: "polski", en: "angielski"},
+    names: ["Zdrowie i medycyna", "Dokumenty i procedury", "Edukacja i kursy", "Zakupy i sklepy", "Podróże", "Usługi i specjaliści", "AI i aplikacje", "Inne"]},
+  en: {code: "EN", export: "EN", locale: "en_US", sort: "en", catalog: "Catalog", openTg: "Open in Telegram", back: "Back", nav: "Navigation", language: "Language",
+    barTitle: "More in Telegram", barText: "Favorites, reminders, AI", barOpen: "Open", updated: "updated daily", privacy: "Privacy policy",
+    more: "Show more", go: "Open", details: "Details", section: "Section", city: "City", address: "Address", map: "Open on map", serviceLang: "Service language",
+    site: "Visit website", full: "Full card in Telegram ›", moreIn: n => `More in “${n}”`,
+    sectionLead: (n, r, name) => `${n} ${r} in “${name}” in the ATLAS catalog — useful websites, services and specialists for life in Poland.`,
+    sectionTitle: name => `${name} — ATLAS catalog for life in Poland`, sectionDesc: (name, list) => `${name}: ${list} and other resources in the ATLAS catalog.`,
+    cardDesc: t => `${t} in the ATLAS Smart Library catalog`, res: ["resource", "resources", "resources"],
+    h1: "ATLAS catalog: useful resources for life in Poland",
+    lead: (n, r) => `${n} ${r}: healthcare, documents, education, shopping, services and specialists. This is the open version of the catalog for browsing; in Telegram you get AI search, favorites, reminders and your reader ticket.`,
+    searchLabel: "Search the catalog", placeholder: "For example: dentist, NFZ, Polish course",
+    ask: ["Need an exact answer?", "Ask ATLAS in Telegram — AI will pick resources from the catalog ›"],
+    none: ["Nothing found. Try other words or", "ask ATLAS in Telegram"], sections: "Sections", recent: "New this week",
+    title: "ATLAS catalog — useful resources and specialists for life in Poland",
+    desc: "The open ATLAS Smart Library catalog: useful resources for life in Poland — healthcare, documents, education, shopping, services and specialists.",
+    langs: {ru: "Russian", uk: "Ukrainian", be: "Belarusian", pl: "Polish", en: "English"},
+    names: ["Health & medicine", "Documents & procedures", "Education & courses", "Shopping & stores", "Travel", "Services & specialists", "AI & apps", "Other"]},
+};
+// Russian lives at the catalog root; the other languages in a folder with their code.
+const base = lang => lang === "ru" ? ROOT : `${ROOT}${lang}/`;
+const sectionLabel = (lang, name) => { const i = SECTIONS.findIndex(([n]) => n === name); return i >= 0 && L[lang].names ? L[lang].names[i] : name; };
+const plural = (lang, n) => {
+  const [one, few, many] = L[lang].res;
+  if (lang === "en") return n === 1 ? one : few;
+  if (lang === "pl") { const a = n % 10, b = n % 100; return n === 1 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; }
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+};
+// Card text in the page language; falls back to the original when the translation is not ready yet.
+const textOf = (item, lang) => {
+  const t = lang === "ru" ? null : item.i18n?.[L[lang].export];
+  return t && String(t.title || "").trim() ? {title: String(t.title).trim(), description: String(t.description || "").trim(), own: true}
+    : {title: item.title, description: item.description, own: lang === "ru"};
+};
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const jsonLd = value => JSON.stringify(value).replace(/</g, "\\u003c");
@@ -81,6 +184,7 @@ a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .tg svg,.back svg,.go svg{flex:none}
 .crumbs{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}.crumbs li+li::before{content:"›";margin-right:6px}.crumbs a{color:var(--lilac);text-decoration:none}.crumbs a:hover{color:#fff}
 .back{margin:14px 0 0;padding-left:12px}
+.langs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;font-size:14px;font-weight:600;letter-spacing:.04em}.langs a,.langs span{padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--muted)}.langs a:hover{color:#fff}.langs span{color:#fff;background:rgba(106,92,255,.35)}
 .link{display:inline-flex;align-items:center;gap:6px;color:var(--lilac);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.link:hover{color:#fff}.link svg{flex:none}
 .actions.two{display:flex;flex-wrap:wrap;gap:10px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
@@ -110,38 +214,41 @@ const PIN_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
 const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>`;
 const TG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`;
 
-function page({path, title, description, body, crumbs = [], ld = []}) {
-  const url = SITE + path;
-  const trail = [{name: "ATLAS", path: "/atlas/"}, {name: "Каталог", path: ROOT}, ...crumbs];
+function page({lang, path, alt, title, description, body, crumbs = [], ld = []}) {
+  const t = L[lang], url = SITE + path;
+  const trail = [{name: "ATLAS", path: "/atlas/"}, {name: t.catalog, path: base(lang)}, ...crumbs];
   const breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((c, i) => ({"@type": "ListItem", position: i + 1, name: c.name, item: SITE + c.path}))};
+  const hreflang = LOCALES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${alt(l)}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}${alt("ru")}">`;
+  const switcher = LOCALES.map(l => l === lang ? `<span aria-current="true">${L[l].code}</span>` : `<a href="${alt(l)}" hreflang="${l}" lang="${l}">${L[l].code}</a>`).join("");
   return `<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${lang}" data-more="${esc(t.more)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(clip(description, 160))}">
-<meta name="robots" content="index,follow"><link rel="canonical" href="${esc(url)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(clip(description, 200))}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(url)}"><meta property="og:site_name" content="ATLAS Smart Library"><meta property="og:locale" content="ru_RU">
+<meta name="robots" content="index,follow"><link rel="canonical" href="${esc(url)}">${hreflang}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(clip(description, 200))}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(url)}"><meta property="og:site_name" content="ATLAS Smart Library"><meta property="og:locale" content="${t.locale}">
 ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(item)}</script>`).join("\n")}
 <style>${CSS}</style></head>
 <body><div class="wrap">
-<header class="top"><a class="wordmark" href="/atlas/" aria-label="ATLAS Smart Library"><span class="wm-a">ATLAS</span><span class="wm-s">smart library</span></a><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть в Telegram</a></header>
-<a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</a>
-<nav aria-label="Навигация"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
+<header class="top"><a class="wordmark" href="/atlas/" aria-label="ATLAS Smart Library"><span class="wm-a">ATLAS</span><span class="wm-s">smart library</span></a><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}${esc(t.openTg)}</a></header>
+<nav class="langs" aria-label="${esc(t.language)}">${switcher}</nav>
+<a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${esc(t.back)}</a>
+<nav aria-label="${esc(t.nav)}"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
 <main>${body}</main>
-<aside class="tgbar" id="tgbar" aria-label="ATLAS в Telegram"><p><b>Больше — в Telegram</b>Избранное, напоминания, ИИ</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть</a></aside>
-<footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · каталог обновляется ежедневно</span><a href="${PRIVACY}" rel="noopener">Политика конфиденциальности</a></footer>
+<aside class="tgbar" id="tgbar" aria-label="ATLAS — Telegram"><p><b>${esc(t.barTitle)}</b>${esc(t.barText)}</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}${esc(t.barOpen)}</a></aside>
+<footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · ${esc(t.updated)}</span><a href="${PRIVACY}" rel="noopener">${esc(t.privacy)}</a></footer>
 </div>
 <script>
 // "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
 var back=document.querySelector("[data-back]");if(back)back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
 // Every card list shows 3 cards and a "Show more" button (6 more per tap); search filters each list the same way.
-(function(){var FIRST=3,STEP=6,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
+(function(){var FIRST=3,STEP=6,MORE=document.documentElement.dataset.more,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
   var btn=document.createElement("button");btn.type="button";btn.className="more";ul.parentNode.insertBefore(btn,ul.nextSibling);
   var list={ul:ul,btn:btn,limit:FIRST,items:[].slice.call(ul.querySelectorAll(":scope > li"))};
   btn.addEventListener("click",function(){list.limit+=STEP;render(list);});return list;});
 function matches(li){return words.every(function(w){return (li.dataset.search||"").indexOf(w)>=0;});}
 function render(list){var found=list.items.filter(matches);list.items.forEach(function(li){li.hidden=true;});
   found.slice(0,list.limit).forEach(function(li){li.hidden=false;});var rest=found.length-list.limit;
-  list.btn.hidden=rest<=0;list.btn.textContent="Показать ещё ("+Math.max(rest,0)+")";
+  list.btn.hidden=rest<=0;list.btn.textContent=MORE+" ("+Math.max(rest,0)+")";
   var block=list.ul.closest("[data-block]");if(block)block.hidden=!found.length;return found.length;}
 lists.forEach(render);
 var q=document.getElementById("q");if(!q)return;var none=document.getElementById("none"),timer;
@@ -155,68 +262,75 @@ q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();
 `;
 }
 
-function cardTile(item) {
-  return `<li data-search="${esc((item.title + " " + item.description + " " + item.category + " " + item.city).toLowerCase())}"><div class="card"><a href="${ROOT}card/${item.id}/"><strong>${esc(item.title)}</strong></a><span>${esc(clip(item.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${ROOT}card/${item.id}/" aria-label="Подробнее: ${esc(item.title)}">Перейти</a></div></div></li>`;
+// lang="ru" on texts shown in the original while the page is in another language.
+const langAttr = (text, lang) => text.own ? "" : ` lang="ru"`;
+
+function cardTile(item, lang) {
+  const t = L[lang], text = textOf(item, lang), href = `${base(lang)}card/${item.id}/`;
+  // Search finds a card by its translated and its original words.
+  const words = [text.title, text.description, sectionLabel(lang, item.category), item.city, ...(text.own && lang !== "ru" ? [item.title, item.description] : [])].join(" ").toLowerCase();
+  return `<li data-search="${esc(words)}"><div class="card"><a href="${href}"${langAttr(text, lang)}><strong>${esc(text.title)}</strong></a><span${langAttr(text, lang)}>${esc(clip(text.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${href}" aria-label="${esc(t.details)}: ${esc(text.title)}">${esc(t.go)}</a></div></div></li>`;
 }
 
-function cardPage(item, section) {
-  const languages = (item.service_languages || []).map(code => LANGS[code]).filter(Boolean);
+function cardPage(item, section, lang) {
+  const t = L[lang], text = textOf(item, lang), name = sectionLabel(lang, section.name);
+  const languages = (item.service_languages || []).map(code => t.langs[code]).filter(Boolean);
   const facts = [
-    ["Раздел", `<a class="link" href="${ROOT}${section.slug}/">${esc(section.name)}<span aria-hidden="true">›</span></a>`],
-    item.city && ["Город", esc(item.city)],
-    item.address && ["Адрес", /^https?:\/\//i.test(item.address)
-      ? `<a class="link" href="${esc(item.address)}" target="_blank" rel="noopener">${PIN_ICON}Открыть на карте<span aria-hidden="true">›</span></a>`
+    [t.section, `<a class="link" href="${base(lang)}${section.slug}/">${esc(name)}<span aria-hidden="true">›</span></a>`],
+    item.city && [t.city, esc(item.city)],
+    item.address && [t.address, /^https?:\/\//i.test(item.address)
+      ? `<a class="link" href="${esc(item.address)}" target="_blank" rel="noopener">${PIN_ICON}${esc(t.map)}<span aria-hidden="true">›</span></a>`
       : `<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent([item.address, item.city].filter(Boolean).join(", "))}" target="_blank" rel="noopener">${PIN_ICON}${esc(item.address)}<span aria-hidden="true">›</span></a>`],
-    languages.length && ["Язык обслуживания", esc(languages.join(", "))],
+    languages.length && [t.serviceLang, esc(languages.join(", "))],
   ].filter(Boolean);
-  const path = `${ROOT}card/${item.id}/`;
+  const path = `${base(lang)}card/${item.id}/`;
   const others = section.items.filter(other => other.id !== item.id).slice(0, 6);
-  const body = `<h1>${esc(item.title)}</h1>
-<p class="lead">${esc(item.description)}</p>
-<div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
-<div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}Перейти на сайт</a><a class="tg" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}Открыть в Telegram</a></div>
-<p class="hint"><a href="${tgCard(item.id)}" rel="noopener">Полная версия карточки — в Telegram ›</a></p>
-${others.length ? `<h2>Ещё в разделе «${esc(section.name)}»</h2><ul class="cards">${others.map(cardTile).join("")}</ul>` : ""}`;
+  const body = `<h1${langAttr(text, lang)}>${esc(text.title)}</h1>
+<p class="lead"${langAttr(text, lang)}>${esc(text.description)}</p>
+<div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
+<div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}${esc(t.site)}</a><a class="tg" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}${esc(t.openTg)}</a></div>
+<p class="hint"><a href="${tgCard(item.id)}" rel="noopener">${esc(t.full)}</a></p>
+${others.length ? `<h2>${esc(t.moreIn(name))}</h2><ul class="cards">${others.map(other => cardTile(other, lang)).join("")}</ul>` : ""}`;
   return page({
-    path, title: `${item.title} — ${section.name} | ATLAS`, description: item.description || `${item.title} в каталоге ATLAS Smart Library`, body,
-    crumbs: [{name: section.name, path: `${ROOT}${section.slug}/`}, {name: item.title, path}],
-    ld: [{"@context": "https://schema.org", "@type": "WebPage", name: item.title, url: SITE + path, inLanguage: "ru",
+    lang, path, alt: l => `${base(l)}card/${item.id}/`, title: `${text.title} — ${name} | ATLAS`, description: text.description || t.cardDesc(text.title), body,
+    crumbs: [{name, path: `${base(lang)}${section.slug}/`}, {name: text.title, path}],
+    ld: [{"@context": "https://schema.org", "@type": "WebPage", name: text.title, url: SITE + path, inLanguage: lang,
       isPartOf: {"@type": "WebSite", name: "ATLAS Smart Library", url: SITE + "/atlas/"},
-      mainEntity: {"@type": "Thing", name: item.title, description: clip(item.description, 500), url: item.url,
+      mainEntity: {"@type": "Thing", name: text.title, description: clip(text.description, 500), url: item.url,
         ...(item.address || item.city ? {address: [item.address, item.city].filter(Boolean).join(", ")} : {})}}],
   });
 }
 
-function sectionPage(section) {
-  const path = `${ROOT}${section.slug}/`;
-  const body = `<h1>${esc(section.name)}</h1>
-<p class="lead">${section.items.length} ${plural(section.items.length)} в разделе «${esc(section.name)}» каталога ATLAS — полезные сайты, сервисы и специалисты для жизни в Польше.</p>
-<ul class="cards">${section.items.map(cardTile).join("")}</ul>`;
-  return page({path, title: `${section.name} — каталог ATLAS для жизни в Польше`, description: `${section.name}: ${section.items.slice(0, 5).map(i => i.title).join(", ")} и другие ресурсы каталога ATLAS.`, body,
-    crumbs: [{name: section.name, path}],
-    ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: section.name, url: SITE + path, inLanguage: "ru",
-      mainEntity: {"@type": "ItemList", numberOfItems: section.items.length, itemListElement: section.items.map((item, i) => ({"@type": "ListItem", position: i + 1, url: `${SITE}${ROOT}card/${item.id}/`, name: item.title}))}}]});
+function sortedFor(list, lang) {
+  return [...list].sort((a, b) => textOf(a, lang).title.localeCompare(textOf(b, lang).title, L[lang].sort));
 }
 
-function plural(n) {
-  const a = n % 10, b = n % 100;
-  return a === 1 && b !== 11 ? "ресурс" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "ресурса" : "ресурсов";
+function sectionPage(section, lang) {
+  const t = L[lang], name = sectionLabel(lang, section.name), path = `${base(lang)}${section.slug}/`, items = sortedFor(section.items, lang);
+  const body = `<h1>${esc(name)}</h1>
+<p class="lead">${esc(t.sectionLead(items.length, plural(lang, items.length), name))}</p>
+<ul class="cards">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
+  return page({lang, path, alt: l => `${base(l)}${section.slug}/`, title: t.sectionTitle(name), description: t.sectionDesc(name, items.slice(0, 5).map(i => textOf(i, lang).title).join(", ")), body,
+    crumbs: [{name, path}],
+    ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name, url: SITE + path, inLanguage: lang,
+      mainEntity: {"@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((item, i) => ({"@type": "ListItem", position: i + 1, url: `${SITE}${base(lang)}card/${item.id}/`, name: textOf(item, lang).title}))}}]});
 }
 
-function indexPage(sections, total, recent) {
-  const body = `<h1>Каталог ATLAS: полезное для жизни в Польше</h1>
-<p class="lead">${total} ${plural(total)}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь — открытая версия каталога для просмотра; в Telegram — поиск с ИИ, избранное, напоминания и ваш читательский билет.</p>
-<label for="q" class="search-label">Поиск по каталогу</label>
-<input id="q" class="search" type="search" enterkeyhint="search" placeholder="Например: стоматолог, NFZ, курсы польского" autocomplete="off">
-<p id="askhint" class="hint" hidden>Нужен точный ответ? <a href="${BOT}" rel="noopener">Спросите ATLAS в Telegram — ИИ подберёт ресурсы из каталога ›</a></p>
-<p id="none" class="lead" hidden>Ничего не нашлось. Попробуйте другие слова или <a href="${BOT}" rel="noopener">спросите ATLAS в Telegram</a>.</p>
-<ul class="sections" aria-label="Разделы">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${ROOT}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(s.name)}</span><span class="visually-hidden">, ${s.items.length} ${plural(s.items.length)}</span></a></li>`; }).join("")}</ul>
-${recent.length ? `<section data-block><h2>Новое за неделю</h2><ul class="cards">${recent.map(cardTile).join("")}</ul></section>` : ""}
-${sections.map(s => `<section data-block><h2><a href="${ROOT}${s.slug}/" style="text-decoration:none">${esc(s.name)}</a></h2><ul class="cards">${s.items.map(cardTile).join("")}</ul></section>`).join("\n")}
+function indexPage(sections, total, recent, lang) {
+  const t = L[lang], root = base(lang);
+  const body = `<h1>${esc(t.h1)}</h1>
+<p class="lead">${esc(t.lead(total, plural(lang, total)))}</p>
+<label for="q" class="search-label">${esc(t.searchLabel)}</label>
+<input id="q" class="search" type="search" enterkeyhint="search" placeholder="${esc(t.placeholder)}" autocomplete="off">
+<p id="askhint" class="hint" hidden>${esc(t.ask[0])} <a href="${BOT}" rel="noopener">${esc(t.ask[1])}</a></p>
+<p id="none" class="lead" hidden>${esc(t.none[0])} <a href="${BOT}" rel="noopener">${esc(t.none[1])}</a>.</p>
+<ul class="sections" aria-label="${esc(t.sections)}">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${root}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(sectionLabel(lang, s.name))}</span><span class="visually-hidden">, ${s.items.length} ${plural(lang, s.items.length)}</span></a></li>`; }).join("")}</ul>
+${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang)).join("")}</ul></section>` : ""}
+${sections.map(s => `<section data-block><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}
 `;
-  return page({path: ROOT, title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше", description: `Открытый каталог ATLAS Smart Library: ${total} полезных ресурсов для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.`, body,
-    ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: "Каталог ATLAS", url: SITE + ROOT, inLanguage: "ru",
-      hasPart: sections.map(s => ({"@type": "CollectionPage", name: s.name, url: `${SITE}${ROOT}${s.slug}/`}))}]});
+  return page({lang, path: root, alt: base, title: t.title, description: t.desc, body,
+    ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: `${t.catalog} ATLAS`, url: SITE + root, inLanguage: lang,
+      hasPart: sections.map(s => ({"@type": "CollectionPage", name: sectionLabel(lang, s.name), url: `${SITE}${root}${s.slug}/`}))}]});
 }
 
 /** Writes all catalog pages with write(path, html) and returns their absolute URLs for the sitemap. */
@@ -224,20 +338,25 @@ export function buildCatalog(data, write, today = new Date()) {
   const items = (Array.isArray(data?.items) ? data.items : [])
     .filter(item => Number.isInteger(item?.id) && item.id > 0 && String(item.title || "").trim() && safeUrl(item.url))
     .map(item => ({...item, title: String(item.title).trim(), description: String(item.description || "").trim(),
-      category: sectionName(item.category), city: String(item.city || "").trim(), address: String(item.address || "").trim()}));
+      category: sectionName(item.category), city: String(item.city || "").trim(), address: String(item.address || "").trim(),
+      i18n: item.i18n && typeof item.i18n === "object" ? item.i18n : {}}));
   for (let i = items.length - 1; i >= 0; i--) if (HIDDEN_SECTIONS.has(items[i].category)) items.splice(i, 1);
   if (!items.length) throw new Error("The catalog export has no cards");
   const sections = sectionsOf(items);
   const weekAgo = new Date(today.getTime() - 7 * 864e5).toISOString().slice(0, 10);
   const recent = items.filter(item => item.added && item.added >= weekAgo).sort((a, b) => b.added.localeCompare(a.added) || b.id - a.id).slice(0, 9);
-  const urls = [SITE + ROOT];
-  write("atlas/catalog/index.html", indexPage(sections, items.length, recent));
-  for (const section of sections) {
-    write(`atlas/catalog/${section.slug}/index.html`, sectionPage(section));
-    urls.push(`${SITE}${ROOT}${section.slug}/`);
-    for (const item of section.items) {
-      write(`atlas/catalog/card/${item.id}/index.html`, cardPage(item, section));
-      urls.push(`${SITE}${ROOT}card/${item.id}/`);
+  const urls = [];
+  for (const lang of LOCALES) {
+    const root = base(lang), dir = root.slice(1);
+    write(`${dir}index.html`, indexPage(sections, items.length, recent, lang));
+    urls.push(SITE + root);
+    for (const section of sections) {
+      write(`${dir}${section.slug}/index.html`, sectionPage(section, lang));
+      urls.push(`${SITE}${root}${section.slug}/`);
+      for (const item of section.items) {
+        write(`${dir}card/${item.id}/index.html`, cardPage(item, section, lang));
+        urls.push(`${SITE}${root}card/${item.id}/`);
+      }
     }
   }
   return urls;

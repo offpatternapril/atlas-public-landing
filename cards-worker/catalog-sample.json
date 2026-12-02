@@ -13,7 +13,17 @@
     "pl",
     "en"
    ],
-   "added": "2026-11-28"
+   "added": "2026-11-28",
+   "i18n": {
+    "PL": {
+     "title": "[PL] Государственные услуги",
+     "description": "[PL] opis"
+    },
+    "EN": {
+     "title": "[EN] Государственные услуги",
+     "description": "[EN] description"
+    }
+   }
   },
   {
    "id": 2,
