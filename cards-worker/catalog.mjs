@@ -210,10 +210,10 @@ body{padding-bottom:96px}
 footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:30px 0 40px;margin-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
 /* Blocks appear smoothly while scrolling, as on the landing (off when the system asks for reduced motion). */
-@keyframes lpUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-html.motion .top,html.motion .langs,html.motion .back,html.motion .crumbs{animation:lpUp .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lpUp{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
+html.motion .top,html.motion .langs,html.motion .back,html.motion .crumbs{animation:lpUp .8s cubic-bezier(.2,.8,.2,1) both}html.motion .langs{animation-delay:.1s}html.motion .back{animation-delay:.2s}html.motion .crumbs{animation-delay:.25s}
 html.motion .reveal{opacity:0}
-html.motion .reveal.in{animation:lpUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*70ms)}`;
+html.motion .reveal.in{animation:lpUp .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*110ms)}`;
 
 const PIN_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
 const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>`;
@@ -251,7 +251,7 @@ var back=document.querySelector("[data-back]");if(back)back.addEventListener("cl
   document.documentElement.classList.add("motion");
   var els=[].slice.call(document.querySelectorAll("main h1,main h2,main .lead,main .search-label,main .search,.panel,.actions,.share,main .hint,.sections > li,ul.cards > li,footer"));
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,list=el.parentElement,shown=[].slice.call(list.children).filter(function(c){return c.classList.contains("reveal")&&!c.classList.contains("in")&&c.offsetParent;});
-    if(el.tagName==="LI")el.style.setProperty("--n",Math.min(Math.max(shown.indexOf(el),0),7));el.classList.add("in");io.unobserve(el);});},{rootMargin:"0px 0px -8% 0px"});
+    if(el.tagName==="LI")el.style.setProperty("--n",Math.min(Math.max(shown.indexOf(el),0),7));el.classList.add("in");io.unobserve(el);});},{rootMargin:"0px 0px -12% 0px"});
   els.forEach(function(el){el.classList.add("reveal");io.observe(el);});})();
 // "Share" sends the link to this page: the phone's share menu, otherwise the link is copied.
 var share=document.querySelector("[data-share]");if(share)share.addEventListener("click",function(){var url=location.origin+location.pathname,label=share.querySelector("span"),text=label.textContent;
