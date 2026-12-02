@@ -20,6 +20,9 @@ const SECTIONS = [
   ["ИИ и приложения", "ii-i-prilozheniya"],
   ["Другое", "drugoe"],
 ];
+// Section icons and colours, the same as in the Telegram catalog.
+const ICONS = {"Здоровье и медицина": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3H5v5a4 4 0 0 0 8 0V3h-1\"/><path d=\"M9 12v2a5 5 0 0 0 10 0v-1.5\"/><circle cx=\"19\" cy=\"10.5\" r=\"2\"/></svg>", "bg": "#FCEBEB", "fg": "#A32D2D"}, "Документы и процедуры": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg>", "bg": "#FAEEDA", "fg": "#854F0B"}, "Образование и курсы": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-5 9 5-9 5z\"/><path d=\"M7 11v5c3 2 7 2 10 0v-5\"/></svg>", "bg": "#E6F1FB", "fg": "#185FA5"}, "Покупки и магазины": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8h12l-1 12H7z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/></svg>", "bg": "#FBEAF0", "fg": "#993556"}, "Путешествия": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 20l1.5-6-5-1-2 2-2-1 2-3-1-3 2-1 2 2 5-1-1-6 2-1 3 7 4-1a1.5 1.5 0 0 1 .5 3l-4 1-1 8z\"/></svg>", "bg": "#E1F5EE", "fg": "#0F6E56"}, "Услуги и специалисты": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", "bg": "#EEEDFE", "fg": "#534AB7"}, "ИИ и приложения": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg>", "bg": "#EAF3DE", "fg": "#3B6D11"}, "Другое": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"12\" r=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\"/></svg>", "bg": "#F1EFE8", "fg": "#5F5E5A"}};
+
 // A few cards carry the section name in another interface language; they belong to the same section.
 const ALIASES = (() => {
   const names = [
@@ -78,11 +81,12 @@ a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
 h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .lead{color:var(--muted);font-size:17px;max-width:680px}
-.search{display:block;width:100%;max-width:560px;min-height:48px;margin:18px 0 6px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font:inherit}
-.sections{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}.sections a{display:inline-flex;min-height:40px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--card)}.sections small{margin-left:6px;color:var(--muted)}
+.search{display:block;width:100%;max-width:560px;min-height:48px;margin:0 0 6px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font:inherit}
+.search-label{display:block;margin:20px 0 6px;color:var(--muted);font-size:15px}
+.sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none;max-width:720px}.sections a{display:flex;align-items:center;gap:10px;height:100%;min-height:64px;padding:10px 10px 10px 12px;border-radius:14px;border:1px solid rgba(196,188,255,.28);text-decoration:none;background:rgba(74,67,166,.22);font-size:14.5px;line-height:1.3}.sections a:hover{border-color:var(--lilac)}.sections .ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px}.sections .ico svg{width:20px;height:20px}.sections .name{flex:1;min-width:0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.card{display:block;height:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none}.card:hover{border-color:var(--lilac)}
-.card strong{display:block;font-size:17px;margin-bottom:6px}.card span{display:block;color:var(--muted);font-size:14px}.card em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mint)}
+.card{position:relative;display:flex;flex-direction:column;height:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card)}.card:hover{border-color:var(--lilac)}.card>a{text-decoration:none}.card>a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.card strong{display:block;font-size:17px;margin-bottom:6px}.card span{display:block;color:var(--muted);font-size:14px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}.card em{font-style:normal;font-size:13px;color:var(--mint)}.go{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-left:auto;padding:6px 14px;border-radius:999px;background:rgba(106,92,255,.85);color:#fff;font-size:14px;font-weight:600;text-decoration:none}.go:hover{background:#6a5cff}
 .panel{margin:18px 0;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
@@ -119,8 +123,7 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 const promo = `<section class="promo" aria-label="ATLAS в Telegram"><h2 style="margin-top:0">В Telegram — ещё больше</h2><p>Избранное, напоминания, умный поиск «Спроси ATLAS», маршрут «Польша с нуля», «Свои люди в Познани» и ваш читательский билет — в каталоге ATLAS в Telegram. Бесплатно, на 5 языках.</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть ATLAS в Telegram</a></section>`;
 
 function cardTile(item) {
-  const meta = [item.city, host(item.url)].filter(Boolean).join(" · ");
-  return `<li data-search="${esc((item.title + " " + item.description + " " + item.category + " " + item.city).toLowerCase())}"><a class="card" href="${ROOT}card/${item.id}/"><strong>${esc(item.title)}</strong><span>${esc(clip(item.description, 140))}</span>${meta ? `<em>${esc(meta)}</em>` : ""}</a></li>`;
+  return `<li data-search="${esc((item.title + " " + item.description + " " + item.category + " " + item.city).toLowerCase())}"><div class="card"><a href="${ROOT}card/${item.id}/"><strong>${esc(item.title)}</strong></a><span>${esc(clip(item.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${esc(item.url)}" target="_blank" rel="noopener" aria-label="Перейти на сайт: ${esc(item.title)}">Перейти</a></div></div></li>`;
 }
 
 function cardPage(item, section) {
@@ -170,10 +173,10 @@ function plural(n) {
 function indexPage(sections, total, recent) {
   const body = `<h1>Каталог ATLAS: полезное для жизни в Польше</h1>
 <p class="lead">${total} ${plural(total)}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь — открытая версия каталога для просмотра; в Telegram — поиск с ИИ, избранное, напоминания и ваш читательский билет.</p>
-<label for="q" class="lead" style="display:block;margin-top:18px">Поиск по каталогу</label>
-<input id="q" class="search" type="search" placeholder="Например: стоматолог, NFZ, курсы польского" autocomplete="off">
+<label for="q" class="search-label">Поиск по каталогу</label>
+<input id="q" class="search" type="search" enterkeyhint="search" placeholder="Например: стоматолог, NFZ, курсы польского" autocomplete="off">
 <p id="none" class="lead" hidden>Ничего не нашлось. Попробуйте другие слова или <a href="${BOT}" rel="noopener">спросите ATLAS в Telegram</a>.</p>
-<ul class="sections" aria-label="Разделы">${sections.map(s => `<li><a href="${ROOT}${s.slug}/">${esc(s.name)}<small>${s.items.length}</small></a></li>`).join("")}</ul>
+<ul class="sections" aria-label="Разделы">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${ROOT}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(s.name)}</span><span class="visually-hidden">, ${s.items.length} ${plural(s.items.length)}</span></a></li>`; }).join("")}</ul>
 ${recent.length ? `<section data-block><h2>Новое за неделю</h2><ul class="cards">${recent.map(cardTile).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block><h2><a href="${ROOT}${s.slug}/" style="text-decoration:none">${esc(s.name)}</a></h2><ul class="cards">${s.items.map(cardTile).join("")}</ul></section>`).join("\n")}
 ${promo}
@@ -181,7 +184,9 @@ ${promo}
 (function(){var q=document.getElementById("q"),none=document.getElementById("none"),blocks=[].slice.call(document.querySelectorAll("[data-block]"));
 q.addEventListener("input",function(){var words=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),any=false;
 blocks.forEach(function(b){var shown=0;[].forEach.call(b.querySelectorAll("li[data-search]"),function(li){var ok=words.every(function(w){return li.dataset.search.indexOf(w)>=0});li.hidden=!ok;if(ok)shown++});b.hidden=!shown;if(shown)any=true});
-none.hidden=any||!words.length;});})();
+none.hidden=any||!words.length;clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
+var timer;function jump(){var first=document.querySelector("[data-block]:not([hidden]) li[data-search]:not([hidden])");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
 </script>`;
   return page({path: ROOT, title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше", description: `Открытый каталог ATLAS Smart Library: ${total} полезных ресурсов для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.`, body,
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: "Каталог ATLAS", url: SITE + ROOT, inLanguage: "ru",
