@@ -75,13 +75,14 @@ const CSS = `@font-face{font-family:"Lora";src:url("/atlas/fonts/lora.woff") for
 a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 8px}
 .wordmark{display:flex;flex-direction:column;line-height:1;text-decoration:none}.wm-a{font-family:var(--serif);font-size:30px;letter-spacing:.32em}.wm-s{font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:.24em;color:var(--lilac);margin-top:6px}
-.tg{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#6a5cff,#8a5cf0);color:#fff;font-weight:700;text-decoration:none}
-.tg.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+/* One button style everywhere: same height, shape, colour and text size. */
+.tg,.back,.more,.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#6a5cff,#8a5cf0);color:#fff;font:inherit;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+.tg:hover,.back:hover,.more:hover,.go:hover{filter:brightness(1.12)}
+.tg svg,.back svg,.go svg{flex:none}
 .crumbs{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}.crumbs li+li::before{content:"›";margin-right:6px}.crumbs a{color:var(--lilac);text-decoration:none}.crumbs a:hover{color:#fff}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:14px 0 0;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}.back:hover{border-color:var(--lilac)}
+.back{margin:14px 0 0;padding-left:12px}
 .link{display:inline-flex;align-items:center;gap:6px;color:var(--lilac);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.link:hover{color:#fff}.link svg{flex:none}
-.actions.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions.two .tg{width:100%;padding:10px 12px;text-align:center}
-@media(max-width:420px){.actions.two{grid-template-columns:1fr}}
+.actions.two{display:flex;flex-wrap:wrap;gap:10px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
 h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .lead{color:var(--muted);font-size:17px;max-width:680px}
@@ -90,18 +91,15 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none;max-width:720px}.sections a{display:flex;align-items:center;gap:10px;height:100%;min-height:64px;padding:10px 10px 10px 12px;border-radius:14px;border:1px solid rgba(196,188,255,.28);text-decoration:none;background:rgba(74,67,166,.22);font-size:14.5px;line-height:1.3}.sections a:hover{border-color:var(--lilac)}.sections .ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px}.sections .ico svg{width:20px;height:20px}.sections .name{flex:1;min-width:0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .card{position:relative;display:flex;flex-direction:column;height:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card)}.card:hover{border-color:var(--lilac)}.card>a{text-decoration:none}.card>a::after{content:"";position:absolute;inset:0;border-radius:16px}
-.card strong{display:block;font-size:17px;margin-bottom:6px}.card span{display:block;color:var(--muted);font-size:14px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}.card em{font-style:normal;font-size:13px;color:var(--mint)}.go{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-left:auto;padding:6px 14px;border-radius:999px;background:rgba(106,92,255,.85);color:#fff;font-size:14px;font-weight:600;text-decoration:none}.go:hover{background:#6a5cff}
+.card strong{display:block;font-size:17px;margin-bottom:6px}.card span{display:block;color:var(--muted);font-size:14px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}.card em{font-style:normal;font-size:13px;color:var(--mint)}.go{position:relative;z-index:1;flex:none;margin-left:auto}
 .panel{margin:18px 0;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.promo{margin:34px 0;padding:22px;border-radius:18px;border:1px solid rgba(158,230,200,.35);background:rgba(158,230,200,.06)}.promo p{margin:0 0 14px;color:var(--muted)}
-.lead,.card span,.promo p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.lead,.card span{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media(min-width:700px){.card span{text-align:left}}
-.more{display:block;width:100%;min-height:46px;margin:12px 0 0;padding:10px 16px;border-radius:14px;border:1px solid rgba(196,188,255,.35);background:rgba(74,67,166,.22);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.more:hover{border-color:var(--lilac)}
-.tgbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:10px 10px 10px 16px;border-radius:18px;border:1px solid rgba(196,188,255,.4);background:rgba(36,26,54,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s ease}
-.tgbar.on{transform:none}.tgbar p{flex:1;margin:0;font-size:14px;line-height:1.35}.tgbar p b{display:block;font-size:15px}.tgbar .tg{flex:none;min-height:40px;padding:8px 14px;font-size:14px}
-.tgbar .x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.tgbar{transition:none}}
+.more{display:flex;width:fit-content;margin:14px auto 0}
+.tgbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:10px 10px 10px 16px;border-radius:18px;border:1px solid rgba(196,188,255,.4);background:rgba(36,26,54,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.tgbar p{flex:1;margin:0;font-size:14px;line-height:1.35}.tgbar p b{display:block;font-size:15px}.tgbar .tg{flex:none}
 body{padding-bottom:96px}
 .hint{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px dashed rgba(158,230,200,.45);color:var(--muted);font-size:14px}.hint a{color:var(--mint);font-weight:600;text-decoration:none}
 [hidden]{display:none!important}
@@ -129,15 +127,12 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 <a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</a>
 <nav aria-label="Навигация"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
 <main>${body}</main>
-<aside class="tgbar" id="tgbar" aria-label="ATLAS в Telegram"><p><b>Больше — в Telegram</b>Избранное, напоминания, ИИ</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть</a><button type="button" class="x" aria-label="Скрыть">×</button></aside>
+<aside class="tgbar" id="tgbar" aria-label="ATLAS в Telegram"><p><b>Больше — в Telegram</b>Избранное, напоминания, ИИ</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть</a></aside>
 <footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · каталог обновляется ежедневно</span><a href="${PRIVACY}" rel="noopener">Политика конфиденциальности</a></footer>
 </div>
 <script>
 // "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
 var back=document.querySelector("[data-back]");if(back)back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
-(function(){var bar=document.getElementById("tgbar"),closed=false;try{closed=sessionStorage.getItem("atlas_tgbar")==="0";}catch(_){}
-if(closed){bar.remove();return;}bar.querySelector(".x").addEventListener("click",function(){bar.remove();try{sessionStorage.setItem("atlas_tgbar","0");}catch(_){}});
-function check(){bar.classList.toggle("on",window.scrollY>240);}addEventListener("scroll",check,{passive:true});check();})();
 // Every card list shows 3 cards and a "Show more" button (6 more per tap); search filters each list the same way.
 (function(){var FIRST=3,STEP=6,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
   var btn=document.createElement("button");btn.type="button";btn.className="more";ul.parentNode.insertBefore(btn,ul.nextSibling);
@@ -160,8 +155,6 @@ q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();
 `;
 }
 
-const promo = `<section class="promo" aria-label="ATLAS в Telegram"><h2 style="margin-top:0">В Telegram — ещё больше</h2><p>Избранное, напоминания, умный поиск «Спроси ATLAS», маршрут «Польша с нуля», «Свои люди в Познани» и ваш читательский билет — в каталоге ATLAS в Telegram. Бесплатно, на 5 языках.</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть ATLAS в Telegram</a></section>`;
-
 function cardTile(item) {
   return `<li data-search="${esc((item.title + " " + item.description + " " + item.category + " " + item.city).toLowerCase())}"><div class="card"><a href="${ROOT}card/${item.id}/"><strong>${esc(item.title)}</strong></a><span>${esc(clip(item.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${ROOT}card/${item.id}/" aria-label="Подробнее: ${esc(item.title)}">Перейти</a></div></div></li>`;
 }
@@ -182,9 +175,8 @@ function cardPage(item, section) {
 <p class="lead">${esc(item.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}Перейти на сайт</a><a class="tg" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}Открыть в Telegram</a></div>
-<p class="hint">В каталоге в Telegram эту карточку можно <a href="${tgCard(item.id)}" rel="noopener">добавить в избранное, поставить напоминание и поделиться с друзьями ›</a></p>
-${others.length ? `<h2>Ещё в разделе «${esc(section.name)}»</h2><ul class="cards">${others.map(cardTile).join("")}</ul>` : ""}
-${promo}`;
+<p class="hint"><a href="${tgCard(item.id)}" rel="noopener">Полная версия карточки — в Telegram ›</a></p>
+${others.length ? `<h2>Ещё в разделе «${esc(section.name)}»</h2><ul class="cards">${others.map(cardTile).join("")}</ul>` : ""}`;
   return page({
     path, title: `${item.title} — ${section.name} | ATLAS`, description: item.description || `${item.title} в каталоге ATLAS Smart Library`, body,
     crumbs: [{name: section.name, path: `${ROOT}${section.slug}/`}, {name: item.title, path}],
@@ -199,8 +191,7 @@ function sectionPage(section) {
   const path = `${ROOT}${section.slug}/`;
   const body = `<h1>${esc(section.name)}</h1>
 <p class="lead">${section.items.length} ${plural(section.items.length)} в разделе «${esc(section.name)}» каталога ATLAS — полезные сайты, сервисы и специалисты для жизни в Польше.</p>
-<ul class="cards">${section.items.map(cardTile).join("")}</ul>
-${promo}`;
+<ul class="cards">${section.items.map(cardTile).join("")}</ul>`;
   return page({path, title: `${section.name} — каталог ATLAS для жизни в Польше`, description: `${section.name}: ${section.items.slice(0, 5).map(i => i.title).join(", ")} и другие ресурсы каталога ATLAS.`, body,
     crumbs: [{name: section.name, path}],
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: section.name, url: SITE + path, inLanguage: "ru",
@@ -222,7 +213,6 @@ function indexPage(sections, total, recent) {
 <ul class="sections" aria-label="Разделы">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${ROOT}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(s.name)}</span><span class="visually-hidden">, ${s.items.length} ${plural(s.items.length)}</span></a></li>`; }).join("")}</ul>
 ${recent.length ? `<section data-block><h2>Новое за неделю</h2><ul class="cards">${recent.map(cardTile).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block><h2><a href="${ROOT}${s.slug}/" style="text-decoration:none">${esc(s.name)}</a></h2><ul class="cards">${s.items.map(cardTile).join("")}</ul></section>`).join("\n")}
-${promo}
 `;
   return page({path: ROOT, title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше", description: `Открытый каталог ATLAS Smart Library: ${total} полезных ресурсов для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.`, body,
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: "Каталог ATLAS", url: SITE + ROOT, inLanguage: "ru",
