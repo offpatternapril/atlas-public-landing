@@ -98,6 +98,12 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .lead,.card span,.promo p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media(min-width:700px){.card span{text-align:left}}
 .more{display:block;width:100%;min-height:46px;margin:12px 0 0;padding:10px 16px;border-radius:14px;border:1px solid rgba(196,188,255,.35);background:rgba(74,67,166,.22);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.more:hover{border-color:var(--lilac)}
+.tgbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:10px 10px 10px 16px;border-radius:18px;border:1px solid rgba(196,188,255,.4);background:rgba(36,26,54,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s ease}
+.tgbar.on{transform:none}.tgbar p{flex:1;margin:0;font-size:14px;line-height:1.35}.tgbar p b{display:block;font-size:15px}.tgbar .tg{flex:none;min-height:40px;padding:8px 14px;font-size:14px}
+.tgbar .x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tgbar{transition:none}}
+body{padding-bottom:96px}
+.hint{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px dashed rgba(158,230,200,.45);color:var(--muted);font-size:14px}.hint a{color:var(--mint);font-weight:600;text-decoration:none}
 [hidden]{display:none!important}
 footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:30px 0 40px;margin-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}`;
@@ -123,11 +129,15 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 <a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</a>
 <nav aria-label="Навигация"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
 <main>${body}</main>
+<aside class="tgbar" id="tgbar" aria-label="ATLAS в Telegram"><p><b>Больше — в Telegram</b>Избранное, напоминания, ИИ</p><a class="tg" href="${BOT}" rel="noopener">${TG_ICON}Открыть</a><button type="button" class="x" aria-label="Скрыть">×</button></aside>
 <footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · каталог обновляется ежедневно</span><a href="${PRIVACY}" rel="noopener">Политика конфиденциальности</a></footer>
 </div>
 <script>
 // "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
 var back=document.querySelector("[data-back]");if(back)back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+(function(){var bar=document.getElementById("tgbar"),closed=false;try{closed=sessionStorage.getItem("atlas_tgbar")==="0";}catch(_){}
+if(closed){bar.remove();return;}bar.querySelector(".x").addEventListener("click",function(){bar.remove();try{sessionStorage.setItem("atlas_tgbar","0");}catch(_){}});
+function check(){bar.classList.toggle("on",window.scrollY>240);}addEventListener("scroll",check,{passive:true});check();})();
 // Every card list shows 3 cards and a "Show more" button (6 more per tap); search filters each list the same way.
 (function(){var FIRST=3,STEP=6,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
   var btn=document.createElement("button");btn.type="button";btn.className="more";ul.parentNode.insertBefore(btn,ul.nextSibling);
@@ -142,7 +152,7 @@ lists.forEach(render);
 var q=document.getElementById("q");if(!q)return;var none=document.getElementById("none"),timer;
 function jump(){var first=document.querySelector("[data-block]:not([hidden]) ul.cards > li:not([hidden])");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
 q.addEventListener("input",function(){words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);var any=0;
-  lists.forEach(function(list){list.limit=FIRST;any+=render(list);});none.hidden=!!any||!words.length;
+  lists.forEach(function(list){list.limit=FIRST;any+=render(list);});none.hidden=!!any||!words.length;var ask=document.getElementById("askhint");if(ask)ask.hidden=!words.length||!any;
   clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
 q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
 </script>
@@ -172,6 +182,7 @@ function cardPage(item, section) {
 <p class="lead">${esc(item.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}Перейти на сайт</a><a class="tg" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}Открыть в Telegram</a></div>
+<p class="hint">В каталоге в Telegram эту карточку можно <a href="${tgCard(item.id)}" rel="noopener">добавить в избранное, поставить напоминание и поделиться с друзьями ›</a></p>
 ${others.length ? `<h2>Ещё в разделе «${esc(section.name)}»</h2><ul class="cards">${others.map(cardTile).join("")}</ul>` : ""}
 ${promo}`;
   return page({
@@ -206,6 +217,7 @@ function indexPage(sections, total, recent) {
 <p class="lead">${total} ${plural(total)}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь — открытая версия каталога для просмотра; в Telegram — поиск с ИИ, избранное, напоминания и ваш читательский билет.</p>
 <label for="q" class="search-label">Поиск по каталогу</label>
 <input id="q" class="search" type="search" enterkeyhint="search" placeholder="Например: стоматолог, NFZ, курсы польского" autocomplete="off">
+<p id="askhint" class="hint" hidden>Нужен точный ответ? <a href="${BOT}" rel="noopener">Спросите ATLAS в Telegram — ИИ подберёт ресурсы из каталога ›</a></p>
 <p id="none" class="lead" hidden>Ничего не нашлось. Попробуйте другие слова или <a href="${BOT}" rel="noopener">спросите ATLAS в Telegram</a>.</p>
 <ul class="sections" aria-label="Разделы">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${ROOT}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(s.name)}</span><span class="visually-hidden">, ${s.items.length} ${plural(s.items.length)}</span></a></li>`; }).join("")}</ul>
 ${recent.length ? `<section data-block><h2>Новое за неделю</h2><ul class="cards">${recent.map(cardTile).join("")}</ul></section>` : ""}
