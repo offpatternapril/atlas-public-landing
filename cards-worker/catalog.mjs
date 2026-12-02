@@ -175,7 +175,7 @@ function cardPage(item, section) {
 <p class="lead">${esc(item.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}Перейти на сайт</a><a class="tg" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}Открыть в Telegram</a></div>
-<p class="hint">Здесь — краткая версия. <a href="${tgCard(item.id)}" rel="noopener">В Telegram эта карточка полностью: на 5 языках, с избранным, напоминаниями, кнопкой «Поделиться» и помощником «Спроси ATLAS», который подберёт похожие ресурсы ›</a></p>
+<p class="hint"><a href="${tgCard(item.id)}" rel="noopener">Полная версия и больше функций — в Telegram ›</a></p>
 ${others.length ? `<h2>Ещё в разделе «${esc(section.name)}»</h2><ul class="cards">${others.map(cardTile).join("")}</ul>` : ""}`;
   return page({
     path, title: `${item.title} — ${section.name} | ATLAS`, description: item.description || `${item.title} в каталоге ATLAS Smart Library`, body,
