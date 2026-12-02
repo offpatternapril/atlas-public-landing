@@ -38,6 +38,7 @@ write("atlas/index.html", readFileSync(new URL("index.html", repo), "utf8"));
 for (const l of ["ru", "uk", "be", "pl", "en"]) copy(`phone-catalog-${l}.webp`, `atlas/phone-catalog-${l}.webp`);
 for (const f of ["poland-map.svg", "poland-map-LICENSE.txt"]) copy(f, "atlas/" + f);
 copy("fonts/", "atlas/fonts/");
+for (const l of ["ru", "uk", "be", "pl", "en"]) copy(`cards-worker/assets/catalog-og-${l}.jpg`, `atlas/catalog-og-${l}.jpg`);
 
 // Public web catalog at /atlas/catalog/ from the export saved by the deploy workflow.
 // ATLAS_CATALOG_JSON points to the file; without it the site is built without the catalog.

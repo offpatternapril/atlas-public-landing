@@ -52,7 +52,7 @@ const L = {
   ru: {code: "RU", export: "RU", locale: "ru_RU", sort: "ru", catalog: "Каталог", openTg: "Открыть в Telegram", back: "Назад", nav: "Навигация", language: "Язык",
     barTitle: "Больше — в Telegram", barText: "Избранное, напоминания, ИИ", barOpen: "Открыть", updated: "каталог обновляется ежедневно", privacy: "Политика конфиденциальности",
     more: "Показать ещё", go: "Перейти", details: "Подробнее", section: "Раздел", city: "Город", address: "Адрес", map: "Открыть на карте", serviceLang: "Язык обслуживания",
-    site: "Перейти на сайт", siteShort: "На сайт", tgShort: "В Telegram", full: "Полная версия карточки — в Telegram ›", moreIn: n => `Ещё в разделе «${n}»`,
+    site: "Перейти на сайт", siteShort: "На сайт", tgShort: "В Telegram", share: "Поделиться", copied: "Ссылка скопирована", full: "Полная версия карточки — в Telegram ›", moreIn: n => `Ещё в разделе «${n}»`,
     sectionLead: (n, r, name) => `${n} ${r} в разделе «${name}» каталога ATLAS — полезные сайты, сервисы и специалисты для жизни в Польше.`,
     sectionTitle: name => `${name} — каталог ATLAS для жизни в Польше`, sectionDesc: (name, list) => `${name}: ${list} и другие ресурсы каталога ATLAS.`,
     cardDesc: t => `${t} в каталоге ATLAS Smart Library`, res: ["ресурс", "ресурса", "ресурсов"],
@@ -68,7 +68,7 @@ const L = {
   uk: {code: "UA", export: "UK", locale: "uk_UA", sort: "uk", catalog: "Каталог", openTg: "Відкрити в Telegram", back: "Назад", nav: "Навігація", language: "Мова",
     barTitle: "Більше — у Telegram", barText: "Обране, нагадування, ШІ", barOpen: "Відкрити", updated: "каталог оновлюється щодня", privacy: "Політика конфіденційності",
     more: "Показати ще", go: "Перейти", details: "Детальніше", section: "Розділ", city: "Місто", address: "Адреса", map: "Відкрити на карті", serviceLang: "Мова обслуговування",
-    site: "Перейти на сайт", siteShort: "На сайт", tgShort: "У Telegram", full: "Повна версія картки — у Telegram ›", moreIn: n => `Ще в розділі «${n}»`,
+    site: "Перейти на сайт", siteShort: "На сайт", tgShort: "У Telegram", share: "Поділитися", copied: "Посилання скопійовано", full: "Повна версія картки — у Telegram ›", moreIn: n => `Ще в розділі «${n}»`,
     sectionLead: (n, r, name) => `${n} ${r} у розділі «${name}» каталогу ATLAS — корисні сайти, сервіси та фахівці для життя в Польщі.`,
     sectionTitle: name => `${name} — каталог ATLAS для життя в Польщі`, sectionDesc: (name, list) => `${name}: ${list} та інші ресурси каталогу ATLAS.`,
     cardDesc: t => `${t} у каталозі ATLAS Smart Library`, res: ["ресурс", "ресурси", "ресурсів"],
@@ -84,7 +84,7 @@ const L = {
   be: {code: "BY", export: "BE", locale: "be_BY", sort: "be", catalog: "Каталог", openTg: "Адкрыць у Telegram", back: "Назад", nav: "Навігацыя", language: "Мова",
     barTitle: "Больш — у Telegram", barText: "Абранае, напаміны, ШІ", barOpen: "Адкрыць", updated: "каталог абнаўляецца штодня", privacy: "Палітыка прыватнасці",
     more: "Паказаць яшчэ", go: "Перайсці", details: "Падрабязней", section: "Раздзел", city: "Горад", address: "Адрас", map: "Адкрыць на карце", serviceLang: "Мова абслугоўвання",
-    site: "Перайсці на сайт", siteShort: "На сайт", tgShort: "У Telegram", full: "Поўная версія карткі — у Telegram ›", moreIn: n => `Яшчэ ў раздзеле «${n}»`,
+    site: "Перайсці на сайт", siteShort: "На сайт", tgShort: "У Telegram", share: "Падзяліцца", copied: "Спасылка скапіявана", full: "Поўная версія карткі — у Telegram ›", moreIn: n => `Яшчэ ў раздзеле «${n}»`,
     sectionLead: (n, r, name) => `${n} ${r} у раздзеле «${name}» каталога ATLAS — карысныя сайты, сэрвісы і спецыялісты для жыцця ў Польшчы.`,
     sectionTitle: name => `${name} — каталог ATLAS для жыцця ў Польшчы`, sectionDesc: (name, list) => `${name}: ${list} і іншыя рэсурсы каталога ATLAS.`,
     cardDesc: t => `${t} у каталозе ATLAS Smart Library`, res: ["рэсурс", "рэсурсы", "рэсурсаў"],
@@ -100,7 +100,7 @@ const L = {
   pl: {code: "PL", export: "PL", locale: "pl_PL", sort: "pl", catalog: "Katalog", openTg: "Otwórz w Telegramie", back: "Wstecz", nav: "Nawigacja", language: "Język",
     barTitle: "Więcej — w Telegramie", barText: "Ulubione, przypomnienia, AI", barOpen: "Otwórz", updated: "katalog aktualizowany codziennie", privacy: "Polityka prywatności",
     more: "Pokaż więcej", go: "Przejdź", details: "Szczegóły", section: "Kategoria", city: "Miasto", address: "Adres", map: "Otwórz na mapie", serviceLang: "Język obsługi",
-    site: "Przejdź na stronę", siteShort: "Na stronę", tgShort: "W Telegramie", full: "Pełna wersja karty — w Telegramie ›", moreIn: n => `Więcej w kategorii „${n}”`,
+    site: "Przejdź na stronę", siteShort: "Na stronę", tgShort: "W Telegramie", share: "Udostępnij", copied: "Link skopiowany", full: "Pełna wersja karty — w Telegramie ›", moreIn: n => `Więcej w kategorii „${n}”`,
     sectionLead: (n, r, name) => `${n} ${r} w kategorii „${name}” katalogu ATLAS — przydatne strony, serwisy i specjaliści do życia w Polsce.`,
     sectionTitle: name => `${name} — katalog ATLAS do życia w Polsce`, sectionDesc: (name, list) => `${name}: ${list} i inne zasoby katalogu ATLAS.`,
     cardDesc: t => `${t} w katalogu ATLAS Smart Library`, res: ["zasób", "zasoby", "zasobów"],
@@ -116,7 +116,7 @@ const L = {
   en: {code: "EN", export: "EN", locale: "en_US", sort: "en", catalog: "Catalog", openTg: "Open in Telegram", back: "Back", nav: "Navigation", language: "Language",
     barTitle: "More in Telegram", barText: "Favorites, reminders, AI", barOpen: "Open", updated: "updated daily", privacy: "Privacy policy",
     more: "Show more", go: "Open", details: "Details", section: "Section", city: "City", address: "Address", map: "Open on map", serviceLang: "Service language",
-    site: "Visit website", siteShort: "Website", tgShort: "Telegram", full: "Full card in Telegram ›", moreIn: n => `More in “${n}”`,
+    site: "Visit website", siteShort: "Website", tgShort: "Telegram", share: "Share", copied: "Link copied", full: "Full card in Telegram ›", moreIn: n => `More in “${n}”`,
     sectionLead: (n, r, name) => `${n} ${r} in “${name}” in the ATLAS catalog — useful websites, services and specialists for life in Poland.`,
     sectionTitle: name => `${name} — ATLAS catalog for life in Poland`, sectionDesc: (name, list) => `${name}: ${list} and other resources in the ATLAS catalog.`,
     cardDesc: t => `${t} in the ATLAS Smart Library catalog`, res: ["resource", "resources", "resources"],
@@ -186,7 +186,7 @@ a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .back{margin:14px 0 0;padding-left:12px}
 .langs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;font-size:14px;font-weight:600;letter-spacing:.04em}.langs a,.langs span{padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--muted)}.langs a:hover{color:#fff}.langs span{color:#fff;background:rgba(106,92,255,.35)}
 .link{display:inline-flex;align-items:center;gap:6px;color:var(--lilac);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.link:hover{color:#fff}.link svg{flex:none}
-.actions.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}.actions.two .tg{padding:0 10px}
+.actions.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin-bottom:10px}.actions.two .tg{padding:0 10px}.share{display:flex;width:100%;max-width:420px;margin:0 0 10px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
 h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .lead{color:var(--muted);font-size:17px;max-width:680px}
@@ -212,6 +212,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;paddin
 
 const PIN_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
 const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>`;
+const SHARE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
 const TG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`;
 
 function page({lang, path, alt, title, description, body, crumbs = [], ld = []}) {
@@ -225,7 +226,7 @@ function page({lang, path, alt, title, description, body, crumbs = [], ld = []})
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(clip(description, 160))}">
 <meta name="robots" content="index,follow"><link rel="canonical" href="${esc(url)}">${hreflang}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(clip(description, 200))}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(url)}"><meta property="og:site_name" content="ATLAS Smart Library"><meta property="og:locale" content="${t.locale}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(clip(description, 200))}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(url)}"><meta property="og:site_name" content="ATLAS Smart Library"><meta property="og:locale" content="${t.locale}"><meta property="og:image" content="${SITE}/atlas/catalog-og-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(item)}</script>`).join("\n")}
 <style>${CSS}</style></head>
 <body><div class="wrap">
@@ -240,6 +241,11 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 <script>
 // "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
 var back=document.querySelector("[data-back]");if(back)back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+// "Share" sends the link to this page: the phone's share menu, otherwise the link is copied.
+var share=document.querySelector("[data-share]");if(share)share.addEventListener("click",function(){var url=location.origin+location.pathname,label=share.querySelector("span"),text=label.textContent;
+  function done(){label.textContent=share.dataset.copied;setTimeout(function(){label.textContent=text;},2000);}
+  if(navigator.share){navigator.share({title:share.dataset.title,url:url}).catch(function(){});return;}
+  if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,function(){prompt("",url);});else prompt("",url);});
 // Every card list shows 3 cards and a "Show more" button (6 more per tap); search filters each list the same way.
 (function(){var FIRST=3,STEP=6,MORE=document.documentElement.dataset.more,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
   var btn=document.createElement("button");btn.type="button";btn.className="more";ul.parentNode.insertBefore(btn,ul.nextSibling);
@@ -289,6 +295,7 @@ function cardPage(item, section, lang) {
 <p class="lead"${langAttr(text, lang)}>${esc(text.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank" aria-label="${esc(t.site)}">${GLOBE_ICON}${esc(t.siteShort)}</a><a class="tg" href="${tgCard(item.id)}" rel="noopener" aria-label="${esc(t.openTg)}">${TG_ICON}${esc(t.tgShort)}</a></div>
+<button type="button" class="tg share" data-share data-title="${esc(text.title)}" data-copied="${esc(t.copied)}">${SHARE_ICON}<span>${esc(t.share)}</span></button>
 <p class="hint"><a href="${tgCard(item.id)}" rel="noopener">${esc(t.full)}</a></p>
 ${others.length ? `<h2>${esc(t.moreIn(name))}</h2><ul class="cards">${others.map(other => cardTile(other, lang)).join("")}</ul>` : ""}`;
   return page({
