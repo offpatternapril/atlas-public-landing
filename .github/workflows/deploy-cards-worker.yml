@@ -5,13 +5,15 @@ on:
   push:
     branches: [main]
     paths: ['cards-worker/**', 'cards/**', 'index.html', 'fonts/**', 'portfolio/**', 'phone-catalog-*.webp', 'poland-map*', '.github/workflows/deploy-cards-worker.yml']
-  workflow_dispatch:
+  workflow_dispatch:   # also sent by the catalog server (web_sync) right after cards change
   schedule:
     - cron: '23 * * * *'   # hourly: new catalog cards appear on /atlas/catalog/ within an hour
 permissions:
   contents: read
+# One queue for every deploy (push, hourly, rebuild request from the catalog): while one runs,
+# only the newest waiting run is kept, so a burst of card edits ends in a single fresh build.
 concurrency:
-  group: cards-worker-${{ github.event_name }}
+  group: cards-worker-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 jobs:
   build:
