@@ -60,7 +60,7 @@ const L = {
     lead: (n, r) => `${n} ${r}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь — открытая версия каталога для просмотра; в Telegram — поиск с ИИ, избранное, напоминания и ваш читательский билет.`,
     searchLabel: "Поиск по каталогу", placeholder: "Например: стоматолог, NFZ, курсы польского",
     ask: ["Нужен точный ответ?", "Спросите ATLAS в Telegram — ИИ подберёт ресурсы из каталога ›"],
-    none: ["Ничего не нашлось. Попробуйте другие слова или", "спросите ATLAS в Telegram"], sections: "Разделы", recent: "Новое за неделю",
+    none: ["Ничего не нашлось. Попробуйте другие слова или", "спросите ATLAS в Telegram"], sections: "Разделы", recent: "Новое за неделю", fresh: "Новое",
     title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше",
     desc: "Открытый каталог ATLAS Smart Library: полезные ресурсы для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.",
     langs: {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"},
@@ -76,7 +76,7 @@ const L = {
     lead: (n, r) => `${n} ${r}: медицина, документи, навчання, покупки, послуги та фахівці. Тут — відкрита версія каталогу для перегляду; у Telegram — пошук із ШІ, обране, нагадування та ваш читацький квиток.`,
     searchLabel: "Пошук у каталозі", placeholder: "Наприклад: стоматолог, NFZ, курси польської",
     ask: ["Потрібна точна відповідь?", "Запитайте ATLAS у Telegram — ШІ підбере ресурси з каталогу ›"],
-    none: ["Нічого не знайшлося. Спробуйте інші слова або", "запитайте ATLAS у Telegram"], sections: "Розділи", recent: "Нове за тиждень",
+    none: ["Нічого не знайшлося. Спробуйте інші слова або", "запитайте ATLAS у Telegram"], sections: "Розділи", recent: "Нове за тиждень", fresh: "Нове",
     title: "Каталог ATLAS — корисні ресурси та фахівці для життя в Польщі",
     desc: "Відкритий каталог ATLAS Smart Library: корисні ресурси для життя в Польщі — медицина, документи, навчання, покупки, послуги та фахівці.",
     langs: {ru: "російська", uk: "українська", be: "білоруська", pl: "польська", en: "англійська"},
@@ -92,7 +92,7 @@ const L = {
     lead: (n, r) => `${n} ${r}: медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты. Тут — адкрытая версія каталога для прагляду; у Telegram — пошук з ШІ, абранае, напаміны і ваш чытацкі білет.`,
     searchLabel: "Пошук па каталозе", placeholder: "Напрыклад: стаматолаг, NFZ, курсы польскай",
     ask: ["Патрэбны дакладны адказ?", "Спытайце ATLAS у Telegram — ШІ падбярэ рэсурсы з каталога ›"],
-    none: ["Нічога не знайшлося. Паспрабуйце іншыя словы або", "спытайце ATLAS у Telegram"], sections: "Раздзелы", recent: "Новае за тыдзень",
+    none: ["Нічога не знайшлося. Паспрабуйце іншыя словы або", "спытайце ATLAS у Telegram"], sections: "Раздзелы", recent: "Новае за тыдзень", fresh: "Новае",
     title: "Каталог ATLAS — карысныя рэсурсы і спецыялісты для жыцця ў Польшчы",
     desc: "Адкрыты каталог ATLAS Smart Library: карысныя рэсурсы для жыцця ў Польшчы — медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты.",
     langs: {ru: "руская", uk: "украінская", be: "беларуская", pl: "польская", en: "англійская"},
@@ -108,7 +108,7 @@ const L = {
     lead: (n, r) => `${n} ${r}: medycyna, dokumenty, nauka, zakupy, usługi i specjaliści. Tutaj — otwarta wersja katalogu do przeglądania; w Telegramie — wyszukiwanie z AI, ulubione, przypomnienia i Twoja karta czytelnika.`,
     searchLabel: "Szukaj w katalogu", placeholder: "Na przykład: dentysta, NFZ, kurs polskiego",
     ask: ["Potrzebujesz dokładnej odpowiedzi?", "Zapytaj ATLAS w Telegramie — AI dobierze zasoby z katalogu ›"],
-    none: ["Nic nie znaleziono. Spróbuj innych słów lub", "zapytaj ATLAS w Telegramie"], sections: "Kategorie", recent: "Nowe w tym tygodniu",
+    none: ["Nic nie znaleziono. Spróbuj innych słów lub", "zapytaj ATLAS w Telegramie"], sections: "Kategorie", recent: "Nowe w tym tygodniu", fresh: "Nowe",
     title: "Katalog ATLAS — przydatne zasoby i specjaliści do życia w Polsce",
     desc: "Otwarty katalog ATLAS Smart Library: przydatne zasoby do życia w Polsce — medycyna, dokumenty, nauka, zakupy, usługi i specjaliści.",
     langs: {ru: "rosyjski", uk: "ukraiński", be: "białoruski", pl: "polski", en: "angielski"},
@@ -124,7 +124,7 @@ const L = {
     lead: (n, r) => `${n} ${r}: healthcare, documents, education, shopping, services and specialists. This is the open version of the catalog for browsing; in Telegram you get AI search, favorites, reminders and your reader ticket.`,
     searchLabel: "Search the catalog", placeholder: "For example: dentist, NFZ, Polish course",
     ask: ["Need an exact answer?", "Ask ATLAS in Telegram — AI will pick resources from the catalog ›"],
-    none: ["Nothing found. Try other words or", "ask ATLAS in Telegram"], sections: "Sections", recent: "New this week",
+    none: ["Nothing found. Try other words or", "ask ATLAS in Telegram"], sections: "Sections", recent: "New this week", fresh: "New",
     title: "ATLAS catalog — useful resources and specialists for life in Poland",
     desc: "The open ATLAS Smart Library catalog: useful resources for life in Poland — healthcare, documents, education, shopping, services and specialists.",
     langs: {ru: "Russian", uk: "Ukrainian", be: "Belarusian", pl: "Polish", en: "English"},
@@ -195,7 +195,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none;max-width:720px}.sections a{display:flex;align-items:center;gap:10px;height:100%;min-height:64px;padding:10px 10px 10px 12px;border-radius:14px;border:1px solid rgba(196,188,255,.28);text-decoration:none;background:rgba(74,67,166,.22);font-size:14.5px;line-height:1.3}.sections a:hover{border-color:var(--lilac)}.sections .ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px}.sections .ico svg{width:20px;height:20px}.sections .name{flex:1;min-width:0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .card{position:relative;display:flex;flex-direction:column;height:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card)}.card:hover{border-color:var(--lilac)}.card>a{text-decoration:none}.card>a::after{content:"";position:absolute;inset:0;border-radius:16px}
-.card strong{display:block;font-size:17px;margin-bottom:6px}.card span{display:block;color:var(--muted);font-size:14px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}.card em{font-style:normal;font-size:13px;color:var(--mint)}.go{position:relative;z-index:1;flex:none;margin-left:auto}
+.card strong{display:block;font-size:17px;margin-bottom:6px}.card span{display:block;color:var(--muted);font-size:14px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}.card em{font-style:normal;font-size:13px;color:var(--mint)}.fresh{align-self:flex-start;margin:0 0 8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#1d1523;background:var(--mint)}.go{position:relative;z-index:1;flex:none;margin-left:auto}
 .panel{margin:18px 0;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
@@ -280,14 +280,17 @@ q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();
 `;
 }
 
+// City or region in the page language; the original when its translation is not ready yet.
+const cityOf = (item, lang) => lang === "ru" ? item.city : String(item.city_i18n?.[L[lang].export] || item.city);
+
 // lang="ru" on texts shown in the original while the page is in another language.
 const langAttr = (text, lang) => text.own ? "" : ` lang="ru"`;
 
-function cardTile(item, lang) {
-  const t = L[lang], text = textOf(item, lang), href = `${base(lang)}card/${item.id}/`;
+function cardTile(item, lang, {badge = true} = {}) {
+  const t = L[lang], text = textOf(item, lang), href = `${base(lang)}card/${item.id}/`, city = cityOf(item, lang);
   // Search finds a card by its translated and its original words.
-  const words = [text.title, text.description, sectionLabel(lang, item.category), item.city, ...(text.own && lang !== "ru" ? [item.title, item.description] : [])].join(" ").toLowerCase();
-  return `<li data-search="${esc(words)}"><div class="card"><a href="${href}"${langAttr(text, lang)}><strong>${esc(text.title)}</strong></a><span${langAttr(text, lang)}>${esc(clip(text.description, 140))}</span><div class="card-foot">${item.city ? `<em>${esc(item.city)}</em>` : ""}<a class="go" href="${href}" aria-label="${esc(t.details)}: ${esc(text.title)}">${esc(t.go)}</a></div></div></li>`;
+  const words = [text.title, text.description, sectionLabel(lang, item.category), city, item.city, ...(text.own && lang !== "ru" ? [item.title, item.description] : [])].join(" ").toLowerCase();
+  return `<li data-search="${esc(words)}"><div class="card">${badge && item.fresh ? `<b class="fresh">${esc(t.fresh)}</b>` : ""}<a href="${href}"${langAttr(text, lang)}><strong>${esc(text.title)}</strong></a><span${langAttr(text, lang)}>${esc(clip(text.description, 140))}</span><div class="card-foot">${city ? `<em>${esc(city)}</em>` : ""}<a class="go" href="${href}" aria-label="${esc(t.details)}: ${esc(text.title)}">${esc(t.go)}</a></div></div></li>`;
 }
 
 function cardPage(item, section, lang) {
@@ -295,7 +298,7 @@ function cardPage(item, section, lang) {
   const languages = (item.service_languages || []).map(code => t.langs[code]).filter(Boolean);
   const facts = [
     [t.section, `<a class="link" href="${base(lang)}${section.slug}/">${esc(name)}<span aria-hidden="true">›</span></a>`],
-    item.city && [t.city, esc(item.city)],
+    item.city && [t.city, esc(cityOf(item, lang))],
     item.address && [t.address, /^https?:\/\//i.test(item.address)
       ? `<a class="link" href="${esc(item.address)}" target="_blank" rel="noopener">${PIN_ICON}${esc(t.map)}<span aria-hidden="true">›</span></a>`
       : `<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent([item.address, item.city].filter(Boolean).join(", "))}" target="_blank" rel="noopener">${PIN_ICON}${esc(item.address)}<span aria-hidden="true">›</span></a>`],
@@ -320,8 +323,11 @@ ${others.length ? `<h2>${esc(t.moreIn(name))}</h2><ul class="cards">${others.map
   });
 }
 
+// Cards added this week first (newest first), then the rest alphabetically.
 function sortedFor(list, lang) {
-  return [...list].sort((a, b) => textOf(a, lang).title.localeCompare(textOf(b, lang).title, L[lang].sort));
+  return [...list].sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)
+    || (a.fresh && b.fresh ? b.added.localeCompare(a.added) || b.id - a.id : 0)
+    || textOf(a, lang).title.localeCompare(textOf(b, lang).title, L[lang].sort));
 }
 
 function sectionPage(section, lang) {
@@ -344,7 +350,7 @@ function indexPage(sections, total, recent, lang) {
 <p id="askhint" class="hint" hidden>${esc(t.ask[0])} <a href="${BOT}" rel="noopener">${esc(t.ask[1])}</a></p>
 <p id="none" class="lead" hidden>${esc(t.none[0])} <a href="${BOT}" rel="noopener">${esc(t.none[1])}</a>.</p>
 <ul class="sections" aria-label="${esc(t.sections)}">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${root}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(sectionLabel(lang, s.name))}</span><span class="visually-hidden">, ${s.items.length} ${plural(lang, s.items.length)}</span></a></li>`; }).join("")}</ul>
-${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang)).join("")}</ul></section>` : ""}
+${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang, {badge: false})).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}
 `;
   return page({lang, path: root, alt: base, title: t.title, description: t.desc, body,
@@ -358,11 +364,13 @@ export function buildCatalog(data, write, today = new Date()) {
     .filter(item => Number.isInteger(item?.id) && item.id > 0 && String(item.title || "").trim() && safeUrl(item.url))
     .map(item => ({...item, title: String(item.title).trim(), description: String(item.description || "").trim(),
       category: sectionName(item.category), city: String(item.city || "").trim(), address: String(item.address || "").trim(),
-      i18n: item.i18n && typeof item.i18n === "object" ? item.i18n : {}}));
+      i18n: item.i18n && typeof item.i18n === "object" ? item.i18n : {},
+      city_i18n: item.city_i18n && typeof item.city_i18n === "object" ? item.city_i18n : {}}));
   for (let i = items.length - 1; i >= 0; i--) if (HIDDEN_SECTIONS.has(items[i].category)) items.splice(i, 1);
   if (!items.length) throw new Error("The catalog export has no cards");
   const sections = sectionsOf(items);
   const weekAgo = new Date(today.getTime() - 7 * 864e5).toISOString().slice(0, 10);
+  for (const item of items) item.fresh = Boolean(item.added && item.added >= weekAgo);
   const recent = items.filter(item => item.added && item.added >= weekAgo).sort((a, b) => b.added.localeCompare(a.added) || b.id - a.id).slice(0, 9);
   const urls = [];
   for (const lang of LOCALES) {
