@@ -2,7 +2,7 @@
 #   /            — ATLAS Cards service page      /atlas/  — ATLAS Smart Library landing
 #   /demo/       — Katya's card                  /<имя>/  — client cards
 # The old address https://atlascards.atlascards.workers.dev keeps working.
-#   /api/visit, /api/stats — visit counter (src/index.js + D1 atlascards-stats)
+#   /api/readers — catalog readers total for the landing (src/index.js)
 # Built by build.mjs into dist/public; deployed by .github/workflows/deploy-cards-worker.yml.
 name = "atlascards"
 main = "src/index.js"
@@ -18,13 +18,8 @@ routes = [
 [assets]
 directory = "./dist/public"
 binding = "ASSETS"
-# Only the counter API goes through src/index.js first; pages are served straight from assets.
+# Only /api/* goes through src/index.js first; pages are served straight from assets.
 run_worker_first = ["/api/*"]
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
 
-# Visit counter (number of visits per page per day, nothing personal). See src/index.js.
-[[d1_databases]]
-binding = "STATS"
-database_name = "atlascards-stats"
-database_id = "a95a74d1-cd53-406d-bf36-10389582067f"
