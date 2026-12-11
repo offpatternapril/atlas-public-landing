@@ -152,8 +152,8 @@ document.title=c.title;const m=document.querySelector('meta[name="description"]'
 document.getElementById('howTitle').textContent=c.how;document.getElementById('insideTitle').textContent=c.inside;document.getElementById('insideText').textContent=c.insideText;document.getElementById('faqTitle').textContent=c.faq;
 document.getElementById('steps').replaceChildren(...c.steps.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
 document.getElementById('faq').replaceChildren(...c.q.map(([q,a])=>{const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');s.textContent=q;p.textContent=a;d.append(s,p);return d}));
-document.getElementById('hint').textContent=x.hint;document.getElementById('contactText').textContent=x.contact;document.getElementById('privacyLink').textContent=x.privacy;{const w=document.getElementById('webCatalogLink');w.textContent=x.web;w.href=l==='ru'?'./catalog/':'./catalog/'+l+'/';}{const ph=document.getElementById('phoneImg'),next='./phone-catalog-'+l+'.webp';if(!ph.getAttribute('src').endsWith('-'+l+'.webp')){ph.style.opacity='.35';const pre=new Image();pre.onload=pre.onerror=()=>{ph.src=next;ph.style.opacity='1'};pre.src=next}ph.alt=x.alt;}
-document.getElementById('chips').replaceChildren(...x.chips.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
+document.getElementById('hint').textContent=x.hint;document.getElementById('contactText').textContent=x.contact;document.getElementById('privacyLink').textContent=x.privacy;window.atlasLang=l;{const w=document.getElementById('webCatalogLink');w.textContent=x.web;w.href=l==='ru'?'./catalog/':'./catalog/'+l+'/';}{const ph=document.getElementById('phoneImg'),next='./phone-catalog-'+l+'.webp';if(!ph.getAttribute('src').endsWith('-'+l+'.webp')){ph.style.opacity='.35';const pre=new Image();pre.onload=pre.onerror=()=>{ph.src=next;ph.style.opacity='1'};pre.src=next}ph.alt=x.alt;}
+document.getElementById('chips').replaceChildren(...x.chips.map((s,i)=>{const li=document.createElement('li');li.textContent=s;if(i===2)li.id='readersChip';return li}));if(typeof showReaders==='function')showReaders();
 document.querySelectorAll('[data-cat]').forEach(e=>{e.textContent=x.cats[+e.dataset.cat]});
 const nav=document.querySelector('.language-tabs');if(nav)nav.setAttribute('aria-label',c.nav);
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));if(typeof fitHeading==='function')fitHeading();if(typeof fitDescription==='function')fitDescription()}
@@ -179,4 +179,12 @@ if(tilt&&stage){stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mou
 /* FAQ opens smoothly */
 document.addEventListener('click',e=>{const sum=e.target.closest('summary');if(!sum)return;const d=sum.parentElement;if(!d.animate)return;const from=d.getBoundingClientRect().height;requestAnimationFrame(()=>{const to=d.getBoundingClientRect().height;if(Math.abs(to-from)>2)d.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})})});
 })();
-</script></body></html>
+</script>
+<script>
+/* catalog readers: live total in the third chip (falls back to "250+ …" if unavailable) */
+const RW={ru:{one:'читатель',few:'читателя',many:'читателей'},uk:{one:'читач',few:'читачі',many:'читачів'},be:{one:'чытач',few:'чытачы',many:'чытачоў'},pl:{one:'czytelnik',few:'czytelników',many:'czytelników'},en:{one:'reader',other:'readers'}};let readersN=null;
+function showReaders(){const e=document.getElementById('readersChip');if(!e||readersN===null)return;const l=window.atlasLang||'ru',w=RW[l]||RW.ru;let f='many';try{f=new Intl.PluralRules(l).select(readersN)}catch(_){}
+const word=w[f]||w.many||w.other;e.textContent=readersN.toLocaleString(l)+' '+word}
+(function(){if(location.protocol==='file:'||!window.fetch)return;fetch('/api/readers').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(typeof d.total==='number'&&d.total>0){readersN=d.total;showReaders()}}).catch(()=>{})})();
+</script>
+</body></html>
