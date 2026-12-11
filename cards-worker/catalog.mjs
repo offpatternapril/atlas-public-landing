@@ -150,6 +150,32 @@ const textOf = (item, lang) => {
 };
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+// Links inside a card's description become clickable, as in the Telegram catalog (same rules):
+// http(s)://, www. and t.me/ addresses; trailing punctuation stays text; everything else is escaped.
+const URL_RE = /\b((?:https?:\/\/|www\.|t\.me\/)[^\s<>"]+)/gi;
+const TRAIL = /[.,;:!?)\]}»"'…]+$/;
+const shortLabel = raw => {
+  const clean = raw.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+  if (clean.length <= 42) return clean;
+  const slash = clean.indexOf("/");
+  return (slash > 0 ? clean.slice(0, slash) : clean.slice(0, 40)) + (slash > 0 ? "/…" : "…");
+};
+const linkify = value => {
+  const text = String(value ?? "");
+  let html = "", last = 0;
+  for (const m of text.matchAll(URL_RE)) {
+    let raw = m[1];
+    const trail = (raw.match(TRAIL) || [""])[0];
+    if (trail) raw = raw.slice(0, -trail.length);
+    if (!raw) continue;
+    const href = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    let ok = false; try { ok = /^https?:$/.test(new URL(href).protocol); } catch {}
+    if (!ok) continue;
+    html += esc(text.slice(last, m.index)) + `<a class="desc-link" href="${esc(href)}" target="_blank" rel="noopener nofollow ugc" title="${esc(href)}">${esc(shortLabel(raw))}</a>`;
+    last = m.index + raw.length;
+  }
+  return html + esc(text.slice(last));
+};
 const jsonLd = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const clip = (text, n) => { const t = String(text || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; };
 const safeUrl = url => /^https?:\/\//i.test(String(url || "")) ? String(url) : "";
@@ -192,6 +218,7 @@ a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
 h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .lead{color:var(--muted);font-size:17px;max-width:680px}
+.desc-link{color:var(--mint);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}.desc-link:hover{opacity:.8}
 .search{display:block;width:100%;max-width:560px;min-height:48px;margin:0 0 6px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font:inherit}
 .search-label{display:block;margin:20px 0 6px;color:var(--muted);font-size:15px}
 .sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none;max-width:720px}.sections a{display:flex;align-items:center;gap:10px;height:100%;min-height:64px;padding:10px 10px 10px 12px;border-radius:14px;border:1px solid rgba(196,188,255,.28);text-decoration:none;background:rgba(74,67,166,.22);font-size:14.5px;line-height:1.3}.sections a:hover{border-color:var(--lilac)}.sections .ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px}.sections .ico svg{width:20px;height:20px}.sections .name{flex:1;min-width:0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -313,7 +340,7 @@ function cardPage(item, section, lang) {
   const path = `${base(lang)}card/${item.id}/`;
   const others = section.items.filter(other => other.id !== item.id).slice(0, 6);
   const body = `<h1${langAttr(text, lang)}>${esc(text.title)}</h1>
-<p class="lead"${langAttr(text, lang)}>${esc(text.description)}</p>
+<p class="lead"${langAttr(text, lang)}>${linkify(text.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions two"><a class="tg" href="${esc(item.url)}" rel="noopener" target="_blank" aria-label="${esc(t.site)}">${GLOBE_ICON}${esc(t.siteShort)}</a><a class="tg" href="${tgCard(item.id)}" rel="noopener" aria-label="${esc(t.openTg)}">${TG_ICON}${esc(t.tgShort)}</a></div>
 <button type="button" class="tg share" data-share data-title="${esc(text.title)}" data-copied="${esc(t.copied)}">${SHARE_ICON}<span>${esc(t.share)}</span></button>
