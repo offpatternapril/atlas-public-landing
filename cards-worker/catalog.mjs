@@ -206,11 +206,11 @@ export function sectionsOf(items) {
 }
 
 const CSS = `@font-face{font-family:"Lora";src:url("/atlas/fonts/lora.woff") format("woff");font-weight:400 700;font-display:swap}
-:root{--ink:#f3e9da;--muted:#cdbfc6;--line:rgba(243,233,218,.15);--card:rgba(243,233,218,.06);--lilac:#c4bcff;--mint:#9EE6C8;--serif:"Lora",Georgia,serif;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#241a29;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 600px at 85% -10%,rgba(106,92,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 35%,rgba(138,90,142,.35),transparent 60%),linear-gradient(180deg,#3a2843 0%,#2e2135 40%,#271c2d 75%,#211825 100%);background-color:#241a29;line-height:1.55}
+:root{--ink:#f3e9da;--muted:#cdbfc6;--line:rgba(243,233,218,.15);--card:rgba(243,233,218,.06);--lilac:#c4bcff;--mint:#9EE6C8;--serif:"Lora",Georgia,serif;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#3a2c4a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 640px at 85% -10%,rgba(122,108,255,.34),transparent 62%),radial-gradient(760px 540px at -10% 35%,rgba(168,108,170,.40),transparent 62%),radial-gradient(820px 620px at 110% 80%,rgba(122,108,255,.24),transparent 62%),linear-gradient(170deg,#55406a 0%,#473659 30%,#3c2e4d 60%,#332741 100%);background-color:#3a2c4a;background-attachment:fixed;line-height:1.55}
 a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 8px}
-.wordmark{display:flex;flex-direction:column;line-height:1;text-decoration:none}.wm-a{font-family:var(--serif);font-size:30px;letter-spacing:.32em}.wm-s{font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:.24em;color:var(--lilac);margin-top:6px}
+.wordmark{display:flex;flex-direction:row;align-items:baseline;gap:.55em;line-height:1;white-space:nowrap;text-decoration:none}.wm-a{font-family:var(--serif);font-size:30px;letter-spacing:.32em}.wm-s{font-family:var(--serif);font-style:normal;font-size:14px;letter-spacing:.14em;color:var(--lilac)}
 /* One button style everywhere: same height, shape, colour and text size. */
 .tg,.back,.more,.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#6a5cff,#8a5cf0);color:#fff;font:inherit;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
 .tg:hover,.back:hover,.more:hover,.go:hover{filter:brightness(1.12)}
@@ -239,7 +239,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .tgbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:10px 10px 10px 16px;border-radius:18px;border:1px solid rgba(196,188,255,.4);background:rgba(36,26,54,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
 .tgbar p{flex:1;margin:0;font-size:14px;line-height:1.35}.tgbar p b{display:block;font-size:15px}.tgbar .tg,.tgbar .web{flex:none}
 .top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.choose{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:22px;border:1px solid rgba(196,188,255,.35);border-radius:24px;background:#2e2235;color:#f3e9da;box-sizing:border-box}.choose::backdrop{background:rgba(20,14,24,.78)}
+.choose{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:22px;border:1px solid rgba(196,188,255,.35);border-radius:24px;background:#3d2e4f;color:#f3e9da;box-sizing:border-box}.choose::backdrop{background:rgba(20,14,24,.78)}
 .choose-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.choose h2{margin:0;font-size:22px;line-height:1.25}
 .choose-x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(243,233,218,.08);color:#f3e9da;font-size:24px;line-height:1;cursor:pointer}
 .choose-card{margin:6px 0 16px;color:#cdbfc6;font-size:14px;line-height:1.4}
