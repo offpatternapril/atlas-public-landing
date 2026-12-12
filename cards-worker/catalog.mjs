@@ -54,80 +54,80 @@ const HIDDEN_SECTIONS = new Set(["Группы и сообщества"]);
 // Interface languages of the web catalog. "export" is the key of the translation in item.i18n.
 const LOCALES = ["ru", "uk", "be", "pl", "en"];
 const L = {
-  ru: {noneOnly: "Ничего не нашлось. Попробуйте другие слова.", chooseTitle: "Как открыть карточку?", chooseTgSub: "Полная версия каталога в Telegram", chooseApp: "Войти в полную версию", chooseAppSub: "Вход через Telegram или Google", chooseView: "Смотреть без входа", chooseViewSub: "Без входа и регистрации — просто посмотреть", close: "Закрыть", signIn: "Войти", saveWeb: "Сохранить в избранное на сайте ›", visitors: "Посетителей веб-каталога: ", code: "RU", export: "RU", locale: "ru_RU", sort: "ru", catalog: "Каталог", openTg: "Открыть в Telegram", back: "Назад", nav: "Навигация", language: "Язык",
+  ru: {noneOnly: "Ничего не нашлось. Попробуйте другие слова.", chooseTitle: "Как открыть карточку?", chooseTgSub: "Полная версия каталога в Telegram", chooseApp: "Войти в полную версию", chooseAppSub: "Вход через Telegram или Google", chooseView: "Продолжить без входа", chooseViewSub: "", close: "Закрыть", signIn: "Войти", saveWeb: "Сохранить в избранное на сайте ›", visitors: "Посетителей веб-каталога: ", code: "RU", export: "RU", locale: "ru_RU", sort: "ru", catalog: "Каталог", openTg: "Открыть в Telegram", back: "Назад", nav: "Навигация", language: "Язык",
     barTitle: "Больше — в Telegram", barText: "Избранное, напоминания, ИИ", barOpen: "Открыть", updated: "каталог обновляется ежедневно", privacy: "Политика конфиденциальности",
-    more: "Показать ещё", go: "Перейти", details: "Подробнее", section: "Раздел", city: "Город", address: "Адрес", map: "Открыть на карте", serviceLang: "Язык обслуживания",
-    site: "Перейти на сайт", siteShort: "На сайт", tgShort: "В Telegram", share: "Поделиться", copied: "Ссылка скопирована", full: "Полная версия карточки — в Telegram ›", moreIn: n => `Ещё в разделе «${n}»`,
+    more: "Показать ещё", go: "Подробнее ›", details: "Подробнее", section: "Раздел", city: "Город", address: "Адрес", map: "Открыть на карте", serviceLang: "Язык обслуживания",
+    site: "Открыть сайт ↗", siteShort: "На сайт", tgShort: "В Telegram", share: "Поделиться", copied: "Ссылка скопирована", full: "Полная версия карточки — в Telegram ›", moreIn: n => `Ещё в разделе «${n}»`,
     sectionLead: (n, r, name) => `${n} ${r} в разделе «${name}» каталога ATLAS — полезные сайты, сервисы и специалисты для жизни в Польше.`,
     sectionTitle: name => `${name} — каталог ATLAS для жизни в Польше`, sectionDesc: (name, list) => `${name}: ${list} и другие ресурсы каталога ATLAS.`,
     cardDesc: t => `${t} в каталоге ATLAS Smart Library`, res: ["ресурс", "ресурса", "ресурсов"],
     h1: "Каталог ATLAS: полезное для жизни в Польше",
-    lead: (n, r) => `${n} ${r}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь — открытая версия каталога для просмотра; в Telegram — поиск с ИИ, избранное, напоминания и ваш читательский билет.`,
-    searchLabel: "Поиск по каталогу", placeholder: "Например: стоматолог, NFZ, курсы польского",
+    lead: (n, r) => `${n} ${r}: медицина, документы, учёба, покупки, услуги и специалисты. Здесь можно смотреть без регистрации. Избранное, напоминания и читательский билет — в приложении ATLAS: в Telegram или в браузере.`,
+    searchLabel: "Поиск по каталогу", placeholder: "Например: стоматолог, NFZ",
     ask: ["Нужен точный ответ?", "Спросите ATLAS в Telegram — ИИ подберёт ресурсы из каталога ›"],
     none: ["Ничего не нашлось. Попробуйте другие слова или", "спросите ATLAS в Telegram"], sections: "Разделы", recent: "Новое за неделю", fresh: "Новое",
     title: "Каталог ATLAS — полезные ресурсы и специалисты для жизни в Польше",
     desc: "Открытый каталог ATLAS Smart Library: полезные ресурсы для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.",
     langs: {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"},
     names: null},
-  uk: {noneOnly: "Нічого не знайшлося. Спробуйте інші слова.", chooseTitle: "Як відкрити картку?", chooseTgSub: "Повна версія каталогу в Telegram", chooseApp: "Увійти в повну версію", chooseAppSub: "Вхід через Telegram або Google", chooseView: "Дивитися без входу", chooseViewSub: "Без входу та реєстрації — просто подивитися", close: "Закрити", signIn: "Увійти", saveWeb: "Зберегти в обране на сайті ›", visitors: "Відвідувачів веб-каталогу: ", code: "UA", export: "UK", locale: "uk_UA", sort: "uk", catalog: "Каталог", openTg: "Відкрити в Telegram", back: "Назад", nav: "Навігація", language: "Мова",
+  uk: {noneOnly: "Нічого не знайшлося. Спробуйте інші слова.", chooseTitle: "Як відкрити картку?", chooseTgSub: "Повна версія каталогу в Telegram", chooseApp: "Увійти в повну версію", chooseAppSub: "Вхід через Telegram або Google", chooseView: "Продовжити без входу", chooseViewSub: "", close: "Закрити", signIn: "Увійти", saveWeb: "Зберегти в обране на сайті ›", visitors: "Відвідувачів веб-каталогу: ", code: "UK", export: "UK", locale: "uk_UA", sort: "uk", catalog: "Каталог", openTg: "Відкрити в Telegram", back: "Назад", nav: "Навігація", language: "Мова",
     barTitle: "Більше — у Telegram", barText: "Обране, нагадування, ШІ", barOpen: "Відкрити", updated: "каталог оновлюється щодня", privacy: "Політика конфіденційності",
-    more: "Показати ще", go: "Перейти", details: "Детальніше", section: "Розділ", city: "Місто", address: "Адреса", map: "Відкрити на карті", serviceLang: "Мова обслуговування",
-    site: "Перейти на сайт", siteShort: "На сайт", tgShort: "У Telegram", share: "Поділитися", copied: "Посилання скопійовано", full: "Повна версія картки — у Telegram ›", moreIn: n => `Ще в розділі «${n}»`,
+    more: "Показати ще", go: "Детальніше ›", details: "Детальніше", section: "Розділ", city: "Місто", address: "Адреса", map: "Відкрити на карті", serviceLang: "Мова обслуговування",
+    site: "Відкрити сайт ↗", siteShort: "На сайт", tgShort: "У Telegram", share: "Поділитися", copied: "Посилання скопійовано", full: "Повна версія картки — у Telegram ›", moreIn: n => `Ще в розділі «${n}»`,
     sectionLead: (n, r, name) => `${n} ${r} у розділі «${name}» каталогу ATLAS — корисні сайти, сервіси та фахівці для життя в Польщі.`,
     sectionTitle: name => `${name} — каталог ATLAS для життя в Польщі`, sectionDesc: (name, list) => `${name}: ${list} та інші ресурси каталогу ATLAS.`,
     cardDesc: t => `${t} у каталозі ATLAS Smart Library`, res: ["ресурс", "ресурси", "ресурсів"],
     h1: "Каталог ATLAS: корисне для життя в Польщі",
-    lead: (n, r) => `${n} ${r}: медицина, документи, навчання, покупки, послуги та фахівці. Тут — відкрита версія каталогу для перегляду; у Telegram — пошук із ШІ, обране, нагадування та ваш читацький квиток.`,
-    searchLabel: "Пошук у каталозі", placeholder: "Наприклад: стоматолог, NFZ, курси польської",
+    lead: (n, r) => `${n} ${r}: медицина, документи, навчання, покупки, послуги та фахівці. Тут можна переглядати без реєстрації. Обране, нагадування та читацький квиток — у застосунку ATLAS: у Telegram або в браузері.`,
+    searchLabel: "Пошук у каталозі", placeholder: "Наприклад: стоматолог, NFZ",
     ask: ["Потрібна точна відповідь?", "Запитайте ATLAS у Telegram — ШІ підбере ресурси з каталогу ›"],
     none: ["Нічого не знайшлося. Спробуйте інші слова або", "запитайте ATLAS у Telegram"], sections: "Розділи", recent: "Нове за тиждень", fresh: "Нове",
     title: "Каталог ATLAS — корисні ресурси та фахівці для життя в Польщі",
     desc: "Відкритий каталог ATLAS Smart Library: корисні ресурси для життя в Польщі — медицина, документи, навчання, покупки, послуги та фахівці.",
     langs: {ru: "російська", uk: "українська", be: "білоруська", pl: "польська", en: "англійська"},
     names: ["Здоров’я та медицина", "Документи та процедури", "Освіта та курси", "Покупки та магазини", "Подорожі", "Послуги та фахівці", "ШІ та застосунки", "Інше"]},
-  be: {noneOnly: "Нічога не знайшлося. Паспрабуйце іншыя словы.", chooseTitle: "Як адкрыць картку?", chooseTgSub: "Поўная версія каталога ў Telegram", chooseApp: "Увайсці ў поўную версію", chooseAppSub: "Уваход праз Telegram або Google", chooseView: "Глядзець без уваходу", chooseViewSub: "Без уваходу і рэгістрацыі — проста паглядзець", close: "Закрыць", signIn: "Увайсці", saveWeb: "Захаваць у абранае на сайце ›", visitors: "Наведвальнікаў вэб-каталога: ", code: "BY", export: "BE", locale: "be_BY", sort: "be", catalog: "Каталог", openTg: "Адкрыць у Telegram", back: "Назад", nav: "Навігацыя", language: "Мова",
+  be: {noneOnly: "Нічога не знайшлося. Паспрабуйце іншыя словы.", chooseTitle: "Як адкрыць картку?", chooseTgSub: "Поўная версія каталога ў Telegram", chooseApp: "Увайсці ў поўную версію", chooseAppSub: "Уваход праз Telegram або Google", chooseView: "Працягнуць без уваходу", chooseViewSub: "", close: "Закрыць", signIn: "Увайсці", saveWeb: "Захаваць у абранае на сайце ›", visitors: "Наведвальнікаў вэб-каталога: ", code: "BE", export: "BE", locale: "be_BY", sort: "be", catalog: "Каталог", openTg: "Адкрыць у Telegram", back: "Назад", nav: "Навігацыя", language: "Мова",
     barTitle: "Больш — у Telegram", barText: "Абранае, напаміны, ШІ", barOpen: "Адкрыць", updated: "каталог абнаўляецца штодня", privacy: "Палітыка прыватнасці",
-    more: "Паказаць яшчэ", go: "Перайсці", details: "Падрабязней", section: "Раздзел", city: "Горад", address: "Адрас", map: "Адкрыць на карце", serviceLang: "Мова абслугоўвання",
-    site: "Перайсці на сайт", siteShort: "На сайт", tgShort: "У Telegram", share: "Падзяліцца", copied: "Спасылка скапіявана", full: "Поўная версія карткі — у Telegram ›", moreIn: n => `Яшчэ ў раздзеле «${n}»`,
+    more: "Паказаць яшчэ", go: "Падрабязней ›", details: "Падрабязней", section: "Раздзел", city: "Горад", address: "Адрас", map: "Адкрыць на карце", serviceLang: "Мова абслугоўвання",
+    site: "Адкрыць сайт ↗", siteShort: "На сайт", tgShort: "У Telegram", share: "Падзяліцца", copied: "Спасылка скапіявана", full: "Поўная версія карткі — у Telegram ›", moreIn: n => `Яшчэ ў раздзеле «${n}»`,
     sectionLead: (n, r, name) => `${n} ${r} у раздзеле «${name}» каталога ATLAS — карысныя сайты, сэрвісы і спецыялісты для жыцця ў Польшчы.`,
     sectionTitle: name => `${name} — каталог ATLAS для жыцця ў Польшчы`, sectionDesc: (name, list) => `${name}: ${list} і іншыя рэсурсы каталога ATLAS.`,
     cardDesc: t => `${t} у каталозе ATLAS Smart Library`, res: ["рэсурс", "рэсурсы", "рэсурсаў"],
     h1: "Каталог ATLAS: карыснае для жыцця ў Польшчы",
-    lead: (n, r) => `${n} ${r}: медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты. Тут — адкрытая версія каталога для прагляду; у Telegram — пошук з ШІ, абранае, напаміны і ваш чытацкі білет.`,
-    searchLabel: "Пошук па каталозе", placeholder: "Напрыклад: стаматолаг, NFZ, курсы польскай",
+    lead: (n, r) => `${n} ${r}: медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты. Тут можна глядзець без рэгістрацыі. Абранае, напаміны і чытацкі білет — у праграме ATLAS: у Telegram або ў браўзеры.`,
+    searchLabel: "Пошук па каталозе", placeholder: "Напрыклад: стаматолаг, NFZ",
     ask: ["Патрэбны дакладны адказ?", "Спытайце ATLAS у Telegram — ШІ падбярэ рэсурсы з каталога ›"],
     none: ["Нічога не знайшлося. Паспрабуйце іншыя словы або", "спытайце ATLAS у Telegram"], sections: "Раздзелы", recent: "Новае за тыдзень", fresh: "Новае",
     title: "Каталог ATLAS — карысныя рэсурсы і спецыялісты для жыцця ў Польшчы",
     desc: "Адкрыты каталог ATLAS Smart Library: карысныя рэсурсы для жыцця ў Польшчы — медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты.",
     langs: {ru: "руская", uk: "украінская", be: "беларуская", pl: "польская", en: "англійская"},
     names: ["Здароўе і медыцына", "Дакументы і працэдуры", "Адукацыя і курсы", "Пакупкі і крамы", "Падарожжы", "Паслугі і спецыялісты", "ШІ і праграмы", "Іншае"]},
-  pl: {noneOnly: "Nic nie znaleziono. Spróbuj innych słów.", chooseTitle: "Jak otworzyć kartę?", chooseTgSub: "Pełna wersja katalogu w Telegramie", chooseApp: "Zaloguj się do pełnej wersji", chooseAppSub: "Logowanie przez Telegram lub Google", chooseView: "Przeglądaj bez logowania", chooseViewSub: "Bez logowania i rejestracji — po prostu przeglądaj", close: "Zamknij", signIn: "Zaloguj się", saveWeb: "Zapisz w ulubionych na stronie ›", visitors: "Odwiedzających katalog w przeglądarce: ", code: "PL", export: "PL", locale: "pl_PL", sort: "pl", catalog: "Katalog", openTg: "Otwórz w Telegramie", back: "Wstecz", nav: "Nawigacja", language: "Język",
+  pl: {noneOnly: "Nic nie znaleziono. Spróbuj innych słów.", chooseTitle: "Jak otworzyć kartę?", chooseTgSub: "Pełna wersja katalogu w Telegramie", chooseApp: "Zaloguj się do pełnej wersji", chooseAppSub: "Logowanie przez Telegram lub Google", chooseView: "Kontynuuj bez logowania", chooseViewSub: "", close: "Zamknij", signIn: "Zaloguj się", saveWeb: "Zapisz w ulubionych na stronie ›", visitors: "Odwiedzających katalog w przeglądarce: ", code: "PL", export: "PL", locale: "pl_PL", sort: "pl", catalog: "Katalog", openTg: "Otwórz w Telegramie", back: "Wstecz", nav: "Nawigacja", language: "Język",
     barTitle: "Więcej — w Telegramie", barText: "Ulubione, przypomnienia, AI", barOpen: "Otwórz", updated: "katalog aktualizowany codziennie", privacy: "Polityka prywatności",
-    more: "Pokaż więcej", go: "Przejdź", details: "Szczegóły", section: "Kategoria", city: "Miasto", address: "Adres", map: "Otwórz na mapie", serviceLang: "Język obsługi",
-    site: "Przejdź na stronę", siteShort: "Na stronę", tgShort: "W Telegramie", share: "Udostępnij", copied: "Link skopiowany", full: "Pełna wersja karty — w Telegramie ›", moreIn: n => `Więcej w kategorii „${n}”`,
+    more: "Pokaż więcej", go: "Szczegóły ›", details: "Szczegóły", section: "Kategoria", city: "Miasto", address: "Adres", map: "Otwórz na mapie", serviceLang: "Język obsługi",
+    site: "Otwórz stronę ↗", siteShort: "Na stronę", tgShort: "W Telegramie", share: "Udostępnij", copied: "Link skopiowany", full: "Pełna wersja karty — w Telegramie ›", moreIn: n => `Więcej w kategorii „${n}”`,
     sectionLead: (n, r, name) => `${n} ${r} w kategorii „${name}” katalogu ATLAS — przydatne strony, serwisy i specjaliści do życia w Polsce.`,
     sectionTitle: name => `${name} — katalog ATLAS do życia w Polsce`, sectionDesc: (name, list) => `${name}: ${list} i inne zasoby katalogu ATLAS.`,
     cardDesc: t => `${t} w katalogu ATLAS Smart Library`, res: ["zasób", "zasoby", "zasobów"],
     h1: "Katalog ATLAS: przydatne do życia w Polsce",
-    lead: (n, r) => `${n} ${r}: medycyna, dokumenty, nauka, zakupy, usługi i specjaliści. Tutaj — otwarta wersja katalogu do przeglądania; w Telegramie — wyszukiwanie z AI, ulubione, przypomnienia i Twoja karta czytelnika.`,
-    searchLabel: "Szukaj w katalogu", placeholder: "Na przykład: dentysta, NFZ, kurs polskiego",
+    lead: (n, r) => `${n} ${r}: medycyna, dokumenty, nauka, zakupy, usługi i specjaliści. Tutaj możesz przeglądać bez rejestracji. Ulubione, przypomnienia i karta czytelnika — w aplikacji ATLAS: w Telegramie lub w przeglądarce.`,
+    searchLabel: "Szukaj w katalogu", placeholder: "Na przykład: dentysta, NFZ",
     ask: ["Potrzebujesz dokładnej odpowiedzi?", "Zapytaj ATLAS w Telegramie — AI dobierze zasoby z katalogu ›"],
     none: ["Nic nie znaleziono. Spróbuj innych słów lub", "zapytaj ATLAS w Telegramie"], sections: "Kategorie", recent: "Nowe w tym tygodniu", fresh: "Nowe",
     title: "Katalog ATLAS — przydatne zasoby i specjaliści do życia w Polsce",
     desc: "Otwarty katalog ATLAS Smart Library: przydatne zasoby do życia w Polsce — medycyna, dokumenty, nauka, zakupy, usługi i specjaliści.",
     langs: {ru: "rosyjski", uk: "ukraiński", be: "białoruski", pl: "polski", en: "angielski"},
     names: ["Zdrowie i medycyna", "Dokumenty i procedury", "Edukacja i kursy", "Zakupy i sklepy", "Podróże", "Usługi i specjaliści", "AI i aplikacje", "Inne"]},
-  en: {noneOnly: "Nothing found. Try other words.", chooseTitle: "How would you like to open this card?", chooseTgSub: "The full catalog in Telegram", chooseApp: "Sign in to the full version", chooseAppSub: "Sign in with Telegram or Google", chooseView: "Browse without signing in", chooseViewSub: "No sign-in, no sign-up — just browse", close: "Close", signIn: "Sign in", saveWeb: "Save to favorites on the website ›", visitors: "Web catalog visitors: ", code: "EN", export: "EN", locale: "en_US", sort: "en", catalog: "Catalog", openTg: "Open in Telegram", back: "Back", nav: "Navigation", language: "Language",
+  en: {noneOnly: "Nothing found. Try other words.", chooseTitle: "How would you like to open this card?", chooseTgSub: "The full catalog in Telegram", chooseApp: "Sign in to the full version", chooseAppSub: "Sign in with Telegram or Google", chooseView: "Continue without signing in", chooseViewSub: "", close: "Close", signIn: "Sign in", saveWeb: "Save to favorites on the website ›", visitors: "Web catalog visitors: ", code: "EN", export: "EN", locale: "en_US", sort: "en", catalog: "Catalog", openTg: "Open in Telegram", back: "Back", nav: "Navigation", language: "Language",
     barTitle: "More in Telegram", barText: "Favorites, reminders, AI", barOpen: "Open", updated: "updated daily", privacy: "Privacy policy",
-    more: "Show more", go: "Open", details: "Details", section: "Section", city: "City", address: "Address", map: "Open on map", serviceLang: "Service language",
-    site: "Visit website", siteShort: "Website", tgShort: "Telegram", share: "Share", copied: "Link copied", full: "Full card in Telegram ›", moreIn: n => `More in “${n}”`,
+    more: "Show more", go: "Details ›", details: "Details", section: "Section", city: "City", address: "Address", map: "Open on map", serviceLang: "Service language",
+    site: "Open website ↗", siteShort: "Website", tgShort: "Telegram", share: "Share", copied: "Link copied", full: "Full card in Telegram ›", moreIn: n => `More in “${n}”`,
     sectionLead: (n, r, name) => `${n} ${r} in “${name}” in the ATLAS catalog — useful websites, services and specialists for life in Poland.`,
     sectionTitle: name => `${name} — ATLAS catalog for life in Poland`, sectionDesc: (name, list) => `${name}: ${list} and other resources in the ATLAS catalog.`,
     cardDesc: t => `${t} in the ATLAS Smart Library catalog`, res: ["resource", "resources", "resources"],
     h1: "ATLAS catalog: useful resources for life in Poland",
-    lead: (n, r) => `${n} ${r}: healthcare, documents, education, shopping, services and specialists. This is the open version of the catalog for browsing; in Telegram you get AI search, favorites, reminders and your reader ticket.`,
-    searchLabel: "Search the catalog", placeholder: "For example: dentist, NFZ, Polish course",
+    lead: (n, r) => `${n} ${r}: healthcare, documents, education, shopping, services and specialists. You can browse here without signing up. Favorites, reminders and your reader ticket are in the ATLAS app — in Telegram or in your browser.`,
+    searchLabel: "Search the catalog", placeholder: "For example: dentist, NFZ",
     ask: ["Need an exact answer?", "Ask ATLAS in Telegram — AI will pick resources from the catalog ›"],
     none: ["Nothing found. Try other words or", "ask ATLAS in Telegram"], sections: "Sections", recent: "New this week", fresh: "New",
     title: "ATLAS catalog — useful resources and specialists for life in Poland",
@@ -233,7 +233,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 12px}
 .panel{margin:18px 0;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.actions .wide{width:100%;max-width:420px}
-.lead,.card span{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.lead,.card span{text-align:left;overflow-wrap:break-word}
 @media(min-width:700px){.card span{text-align:left}}
 .more{display:flex;width:fit-content;margin:14px auto 0}
 .tgbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:10px 10px 10px 16px;border-radius:18px;border:1px solid rgba(196,188,255,.4);background:rgba(36,26,54,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
@@ -281,7 +281,7 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 <body><div class="wrap">
 <header class="top"><a class="wordmark" href="/atlas/" aria-label="ATLAS Smart Library"><span class="wm-a">ATLAS</span><span class="wm-s">smart library</span></a></header>
 <nav class="langs" aria-label="${esc(t.language)}">${switcher}</nav>
-<a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${esc(t.back)}</a>
+${crumbs.length ? `<a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${esc(t.back)}</a>` : ""}
 <nav aria-label="${esc(t.nav)}"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
 <main>${body}</main>
 <footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · ${esc(t.updated)}</span><span id="webVisitors" data-label="${esc(t.visitors)}" data-locale="${esc(t.sort)}" hidden></span><a href="${PRIVACY}" rel="noopener">${esc(t.privacy)}</a></footer>
@@ -320,9 +320,9 @@ var share=document.querySelector("[data-share]");if(share)share.addEventListener
   btn.addEventListener("click",function(){list.limit+=STEP;render(list);});return list;});
 function matches(li){return words.every(function(w){return (li.dataset.search||"").indexOf(w)>=0;});}
 function render(list){var found=list.items.filter(matches);list.items.forEach(function(li){li.hidden=true;});
-  found.slice(0,list.limit).forEach(function(li){li.hidden=false;});var rest=found.length-list.limit;
+  if(found.length-list.limit<3)list.limit=found.length;found.slice(0,list.limit).forEach(function(li){li.hidden=false;});var rest=found.length-list.limit;
   list.btn.hidden=rest<=0;list.btn.textContent=MORE+" ("+Math.max(rest,0)+")";
-  var block=list.ul.closest("[data-block]");if(block)block.hidden=!found.length;return found.length;}
+  var block=list.ul.closest("[data-block]");if(block)block.hidden=!found.length||(block.hasAttribute("data-searchonly")&&!words.length);return found.length;}
 lists.forEach(render);
 var q=document.getElementById("q");if(!q)return;var none=document.getElementById("none"),timer;
 function jump(){var first=document.querySelector("[data-block]:not([hidden]) ul.cards > li:not([hidden])");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
@@ -370,7 +370,7 @@ function cardPage(item, section, lang) {
 <p class="choose-card"${langAttr(text, lang)}>${esc(text.title)}</p>
 <a class="choice primary" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}<span><b>${esc(t.openTg)}</b><small>${esc(t.chooseTgSub)}</small></span></a>
 <a class="choice" href="${APP}?startapp=resource_${item.id}" rel="noopener">${USER_ICON}<span><b>${esc(t.chooseApp)}</b><small>${esc(t.chooseAppSub)}</small></span></a>
-<button type="button" class="choice" data-choose-close>${EYE_ICON}<span><b>${esc(t.chooseView)}</b><small>${esc(t.chooseViewSub)}</small></span></button></dialog>
+<button type="button" class="choice" data-choose-close>${EYE_ICON}<span><b>${esc(t.chooseView)}</b>${t.chooseViewSub ? `<small>${esc(t.chooseViewSub)}</small>` : ""}</span></button></dialog>
 ${others.length ? `<h2>${esc(t.moreIn(name))}</h2><ul class="cards">${others.map(other => cardTile(other, lang)).join("")}</ul>` : ""}`;
   return page({
     lang, path, alt: l => `${base(l)}card/${item.id}/`, title: `${text.title} — ${name} | ATLAS`, description: text.description || t.cardDesc(text.title), body,
@@ -409,7 +409,7 @@ function indexPage(sections, total, recent, lang) {
 <p id="none" class="lead" hidden>${esc(t.noneOnly)}</p>
 <ul class="sections" aria-label="${esc(t.sections)}">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${root}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(sectionLabel(lang, s.name))}</span><span class="visually-hidden">, ${s.items.length} ${plural(lang, s.items.length)}</span></a></li>`; }).join("")}</ul>
 ${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang, {badge: false})).join("")}</ul></section>` : ""}
-${sections.map(s => `<section data-block><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}
+${sections.map(s => `<section data-block data-searchonly hidden><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}
 `;
   return page({lang, path: root, alt: base, title: t.title, description: t.desc, body,
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: `${t.catalog} ATLAS`, url: SITE + root, inLanguage: lang,
