@@ -141,10 +141,10 @@ const L = {
 };
 // Under the language switch: the card texts are written in Russian and translated by Google.
 const byGoogle = {
-  uk: "Картки автоматично перекладає Google Translate, а не ATLAS. Можливі неточності.",
-  be: "Карткі аўтаматычна перакладае Google Translate, а не ATLAS. Магчымыя недакладнасці.",
-  pl: "Karty tłumaczy automatycznie Google Translate, nie ATLAS. Mogą pojawić się błędy.",
-  en: "Cards are translated automatically by Google Translate, not by ATLAS. Mistakes are possible.",
+  uk: "Автоматичний переклад Google Translate",
+  be: "Аўтаматычны пераклад Google Translate",
+  pl: "Automatyczne tłumaczenie Google Translate",
+  en: "Automatic translation by Google Translate",
 };
 // Russian lives at the catalog root; the other languages in a folder with their code.
 const base = lang => lang === "ru" ? ROOT : `${ROOT}${lang}/`;
