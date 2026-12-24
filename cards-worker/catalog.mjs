@@ -139,6 +139,13 @@ const L = {
     langs: {ru: "Russian", uk: "Ukrainian", be: "Belarusian", pl: "Polish", en: "English"},
     names: ["Health & medicine", "Documents & procedures", "Education & courses", "Shopping & stores", "Travel", "Services & specialists", "Own business", "Pets", "AI & apps", "Other"]},
 };
+// Under the language switch: the card texts are written in Russian and translated by Google.
+const byGoogle = {
+  uk: "Картки автоматично перекладає Google Translate, а не ATLAS. Можливі неточності.",
+  be: "Карткі аўтаматычна перакладае Google Translate, а не ATLAS. Магчымыя недакладнасці.",
+  pl: "Karty tłumaczy automatycznie Google Translate, nie ATLAS. Mogą pojawić się błędy.",
+  en: "Cards are translated automatically by Google Translate, not by ATLAS. Mistakes are possible.",
+};
 // Russian lives at the catalog root; the other languages in a folder with their code.
 const base = lang => lang === "ru" ? ROOT : `${ROOT}${lang}/`;
 const sectionLabel = (lang, name) => { const i = SECTIONS.findIndex(([n]) => n === name); return i >= 0 && L[lang].names ? L[lang].names[i] : name; };
@@ -222,6 +229,7 @@ a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .crumbs{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}.crumbs li+li::before{content:"›";margin-right:6px}.crumbs a{color:var(--lilac);text-decoration:none}.crumbs a:hover{color:#fff}
 .back{margin:14px 0 0;padding-left:12px}
 .langs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;font-size:14px;font-weight:600;letter-spacing:.04em}.langs a,.langs span{padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--muted)}.langs a:hover{color:#fff}.langs span{color:#fff;background:rgba(106,92,255,.35)}
+.by-google{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
 .link{display:inline-flex;align-items:center;gap:6px;color:var(--lilac);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.link:hover{color:#fff}.link svg{flex:none}
 .actions.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin-bottom:10px}.actions.two .tg{padding:0 10px}.share{display:flex;width:100%;max-width:420px;margin:0 0 10px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:14px 0 10px}
@@ -291,7 +299,8 @@ ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(i
 <style>${CSS}</style></head>
 <body><div class="wrap">
 <header class="top"><a class="wordmark" href="/atlas/" aria-label="ATLAS Smart Library"><span class="wm-a">ATLAS</span><span class="wm-s">smart library</span></a></header>
-<nav class="langs" aria-label="${esc(t.language)}">${switcher}</nav>
+<nav class="langs" aria-label="${esc(t.language)}">${switcher}</nav>${byGoogle[lang] ? `
+<p class="by-google">${esc(byGoogle[lang])}</p>` : ""}
 ${crumbs.length ? `<a class="back" href="${esc(trail[trail.length - 2].path)}" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${esc(t.back)}</a>` : ""}
 <nav aria-label="${esc(t.nav)}"><ol class="crumbs">${trail.map((c, i) => `<li>${i === trail.length - 1 ? esc(c.name) : `<a href="${esc(c.path)}">${esc(c.name)}</a>`}</li>`).join("")}</ol></nav>
 <main>${body}</main>
