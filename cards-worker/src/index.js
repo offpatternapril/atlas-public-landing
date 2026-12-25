@@ -1,9 +1,9 @@
 // atlascards Worker: serves the static site (dist/public) plus one small API route, and keeps a page
 // collector out of /atlas/ (landing and catalog).
 //
-//   GET /api/readers → {total}: how many readers the ATLAS catalog has (the same running total
-//                      as «N читательских билетов выдано» in the Telegram catalog). Taken from the
-//                      catalog server's public aggregate and cached for 10 minutes. Nothing personal.
+//   GET /api/readers → {over}: "more than this many readers", a whole hundred, the same as in the Telegram
+//                      catalog. Taken from the catalog server's public aggregate ("people": without page
+//                      collectors) and cached for 10 minutes. Nothing personal.
 
 // See atlas-smart-library miniapp/server.py, /public/readers.json.
 const READERS_URL = "https://natural-trust-production-c416.up.railway.app/public/readers.json";
@@ -18,8 +18,8 @@ async function readers(env) {
   const r = await fetch(env.READERS_URL || READERS_URL, {cf: {cacheTtl: 600, cacheEverything: true}});
   if (!r.ok) return json({error: "readers unavailable"}, 503);
   const data = await r.json();
-  if (typeof data.total !== "number") return json({error: "readers unavailable"}, 503);
-  return json({total: data.total}, 200, "public, max-age=600");
+  if (!Number.isSafeInteger(data.people)) return json({error: "readers unavailable"}, 503);
+  return json({over: Math.floor(Math.max(0, data.people - 1) / 100) * 100}, 200, "public, max-age=600");
 }
 
 // A page collector that does not name itself: every visit from a new address, always with this one outdated
