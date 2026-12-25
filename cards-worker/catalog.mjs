@@ -33,6 +33,8 @@ const usageScript = usage => !usage || !usageOn() ? "" : `<script>
 
 // Opt-out for one browser: /atlas/catalog/?stats=off keeps its openings out of the totals above,
 // ?stats=on brings them back. The mark is written only by opening such a link and is never sent.
+// "off" stays in the address: a Home Screen icon made from it has storage of its own on iPhone, so each
+// start has to write the mark again.
 const OPT_OUT = {
   ru: ["Этот браузер больше не учитывается в статистике сайта.", "Этот браузер снова учитывается в статистике сайта.", "Не удалось сохранить выбор: браузер запрещает хранить данные."],
   uk: ["Цей браузер більше не враховується у статистиці сайту.", "Цей браузер знову враховується у статистиці сайту.", "Не вдалося зберегти вибір: браузер забороняє зберігати дані."],
@@ -44,7 +46,7 @@ const optOutScript = lang => `<script>
 (function(){var m=/[?&]stats=(off|on)(?:&|$)/.exec(location.search);if(!m)return;var texts=${jsonLd(OPT_OUT[lang])},text;
   try{if(m[1]==="off")localStorage.setItem("atlas_stats_off","1");else localStorage.removeItem("atlas_stats_off");text=texts[m[1]==="off"?0:1];}catch(_){text=texts[2];}
   var p=document.createElement("p");p.className="hint";p.setAttribute("role","status");p.textContent=text;var main=document.querySelector("main");main.insertBefore(p,main.firstChild);
-  try{history.replaceState(null,"",location.pathname);}catch(_){}})();
+  if(m[1]==="on")try{history.replaceState(null,"",location.pathname);}catch(_){}})();
 </script>
 `;
 
