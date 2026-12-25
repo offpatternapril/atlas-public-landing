@@ -5,7 +5,7 @@
 //   /<client>/                        ← client cards, added later the same way
 // The landing and the cards page stay editable in their usual places; GitHub Pages keeps serving them too.
 import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync} from "node:fs";
-import {buildCatalog} from "./catalog.mjs";
+import {buildCatalog, landingScript} from "./catalog.mjs";
 const here = new URL(".", import.meta.url);
 const repo = new URL("../", here);
 const out = new URL("dist/public/", here);
@@ -34,7 +34,9 @@ write("portfolio/index.html", readFileSync(new URL("portfolio/index.html", repo)
 for (const f of ["sign-katya.webp", "sign-daniil.webp"]) copy("portfolio/" + f, "portfolio/" + f);
 
 // ATLAS Smart Library landing at /atlas/
-write("atlas/index.html", readFileSync(new URL("index.html", repo), "utf8"));
+const landing = readFileSync(new URL("index.html", repo), "utf8");
+if (!landing.includes("</body>")) throw new Error("The landing has no </body>");
+write("atlas/index.html", landing.replace("</body>", () => landingScript() + "</body>"));
 for (const l of ["ru", "uk", "be", "pl", "en"]) copy(`phone-catalog-${l}.webp`, `atlas/phone-catalog-${l}.webp`);
 for (const f of ["poland-map.svg", "poland-map-LICENSE.txt"]) copy(f, "atlas/" + f);
 copy("fonts/", "atlas/fonts/");

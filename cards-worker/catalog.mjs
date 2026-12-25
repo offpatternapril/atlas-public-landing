@@ -22,12 +22,36 @@ const VISITS = "https://natural-trust-production-c416.up.railway.app/public/web-
 // switch it on after the privacy policy describes these counts.
 const USAGE = "https://natural-trust-production-c416.up.railway.app/public/usage";
 const usageOn = () => process.env.ATLAS_USAGE_COUNTS === "1";
+// Counting starts with the first sign of a living person on the page: a touch, a mouse move, the wheel or a key.
+// Page collectors only load a page. Somebody who came from another page of this site has shown it there already.
+// Nothing about the action is kept or sent.
+export const LIVING = `function living(go){var types=["pointerdown","pointermove","touchstart","wheel","keydown"],done=false;
+  function first(e){if(done||e&&!e.isTrusted)return;done=true;types.forEach(function(type){removeEventListener(type,first,true);});go();}
+  var inside=false;try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(_){}
+  if(inside)first();else types.forEach(function(type){addEventListener(type,first,{capture:true,passive:true});});}`;
 const usageScript = usage => !usage || !usageOn() ? "" : `<script>
 // Adds 1 to a daily total on the catalog server (see its privacy policy); no cookies, no visitor data.
 (function(){try{if(localStorage.getItem("atlas_stats_off")==="1")return;}catch(_){}
   if(!window.fetch)return;function count(event,key){fetch("${USAGE}",{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true,body:JSON.stringify({event:event,key:key})}).catch(function(){});}
-  var page=${jsonLd(usage)};count(page.event,page.key);
+  ${LIVING}
+  var page=${jsonLd(usage)};living(function(){count(page.event,page.key);});
   if(page.event==="card"){var site=document.querySelector("[data-site]");if(site)site.addEventListener("click",function(){count("link",page.key);});}})();
+</script>
+`;
+
+// The landing (/atlas/): how many visits it had and how many went on to the catalog (Telegram, the open web
+// catalog or the web version with sign-in). One visit and at most one step per opened page; a return with
+// "back", a reload and a visitor who comes from the catalog are not a new visit. Same rules as above.
+export const landingScript = () => !usageOn() ? "" : `<script>
+(function(){try{if(localStorage.getItem("atlas_stats_off")==="1")return;}catch(_){}
+  if(!window.fetch||location.hostname.slice(-9)==="github.io")return;
+  try{if(performance.getEntriesByType("navigation")[0].type!=="navigate")return;}catch(_){}
+  try{if(document.referrer.indexOf(location.origin+"${ROOT}")===0)return;}catch(_){}
+  function count(key){fetch("${USAGE}",{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true,body:JSON.stringify({event:"landing",key:key})}).catch(function(){});}
+  ${LIVING}
+  var visited=false,left=false;function visit(){if(!visited){visited=true;count("visit");}}living(visit);
+  [["cta","telegram"],["webCatalogLink","catalog"],["webAppLink","app"]].forEach(function(step){var link=document.getElementById(step[0]);
+    if(link)link.addEventListener("click",function(e){if(left||!e.isTrusted)return;left=true;visit();count(step[1]);});});})();
 </script>
 `;
 
@@ -348,9 +372,12 @@ ${crumbs.length ? `<a class="back" href="${esc(trail[trail.length - 2].path)}" d
   [].forEach.call(d.querySelectorAll("[data-choose-close]"),function(b){b.addEventListener("click",function(){d.close();});});
   d.addEventListener("click",function(e){if(e.target===d)d.close();});
   if(!inside&&!seen)d.showModal();})();
-// Visit counter: the server counts each visitor once and returns the total, shown in the footer.
-(function(){var el=document.getElementById("webVisitors");if(!el||!window.fetch)return;
-  fetch("${VISITS}",{method:"POST",mode:"cors",credentials:"omit",cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){if(typeof d.total!=="number"||d.total<1)return;
+// Visit counter: the footer shows the total; the visit itself is reported after the first sign of a living
+// person and not at all from a browser with the opt-out mark. The server counts each visitor once.
+(function(){var el=document.getElementById("webVisitors");if(!el||!window.fetch)return;${LIVING}
+  function ask(query){return fetch("${VISITS}"+query,{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true});}
+  living(function(){if(/[?&]stats=off(?:&|$)/.test(location.search))return;try{if(localStorage.getItem("atlas_stats_off")==="1")return;}catch(_){}ask("").catch(function(){});});
+  ask("?count=0").then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){if(typeof d.total!=="number"||d.total<1)return;
     el.textContent=el.dataset.label+d.total.toLocaleString(el.dataset.locale);el.hidden=false;}).catch(function(){});})();
 // "Back" returns to the previous page of this site; opened from elsewhere it goes one level up.
 var back=document.querySelector("[data-back]");if(back)back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
