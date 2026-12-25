@@ -24,9 +24,27 @@ const USAGE = "https://natural-trust-production-c416.up.railway.app/public/usage
 const usageOn = () => process.env.ATLAS_USAGE_COUNTS === "1";
 const usageScript = usage => !usage || !usageOn() ? "" : `<script>
 // Adds 1 to a daily total on the catalog server (see its privacy policy); no cookies, no visitor data.
-(function(){if(!window.fetch)return;function count(event,key){fetch("${USAGE}",{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true,body:JSON.stringify({event:event,key:key})}).catch(function(){});}
+(function(){try{if(localStorage.getItem("atlas_stats_off")==="1")return;}catch(_){}
+  if(!window.fetch)return;function count(event,key){fetch("${USAGE}",{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true,body:JSON.stringify({event:event,key:key})}).catch(function(){});}
   var page=${jsonLd(usage)};count(page.event,page.key);
   if(page.event==="card"){var site=document.querySelector("[data-site]");if(site)site.addEventListener("click",function(){count("link",page.key);});}})();
+</script>
+`;
+
+// Opt-out for one browser: /atlas/catalog/?stats=off keeps its openings out of the totals above,
+// ?stats=on brings them back. The mark is written only by opening such a link and is never sent.
+const OPT_OUT = {
+  ru: ["Этот браузер больше не учитывается в статистике сайта.", "Этот браузер снова учитывается в статистике сайта.", "Не удалось сохранить выбор: браузер запрещает хранить данные."],
+  uk: ["Цей браузер більше не враховується у статистиці сайту.", "Цей браузер знову враховується у статистиці сайту.", "Не вдалося зберегти вибір: браузер забороняє зберігати дані."],
+  be: ["Гэты браўзер больш не ўлічваецца ў статыстыцы сайта.", "Гэты браўзер зноў улічваецца ў статыстыцы сайта.", "Не ўдалося захаваць выбар: браўзер забараняе захоўваць даныя."],
+  pl: ["Ta przeglądarka nie jest już uwzględniana w statystykach strony.", "Ta przeglądarka jest znów uwzględniana w statystykach strony.", "Nie udało się zapisać wyboru: przeglądarka blokuje zapis danych."],
+  en: ["This browser is no longer counted in the site statistics.", "This browser is counted in the site statistics again.", "The choice could not be saved: the browser blocks storage."],
+};
+const optOutScript = lang => `<script>
+(function(){var m=/[?&]stats=(off|on)(?:&|$)/.exec(location.search);if(!m)return;var texts=${jsonLd(OPT_OUT[lang])},text;
+  try{if(m[1]==="off")localStorage.setItem("atlas_stats_off","1");else localStorage.removeItem("atlas_stats_off");text=texts[m[1]==="off"?0:1];}catch(_){text=texts[2];}
+  var p=document.createElement("p");p.className="hint";p.setAttribute("role","status");p.textContent=text;var main=document.querySelector("main");main.insertBefore(p,main.firstChild);
+  try{history.replaceState(null,"",location.pathname);}catch(_){}})();
 </script>
 `;
 
@@ -296,7 +314,7 @@ const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
 const SHARE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
 const TG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`;
 
-function page({lang, path, alt, title, description, body, crumbs = [], ld = [], usage = null}) {
+function page({lang, path, alt, title, description, body, crumbs = [], ld = [], usage = null, optOut = false}) {
   const t = L[lang], url = SITE + path;
   const trail = [{name: "ATLAS", path: "/atlas/"}, {name: t.catalog, path: base(lang)}, ...crumbs];
   const breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((c, i) => ({"@type": "ListItem", position: i + 1, name: c.name, item: SITE + c.path}))};
@@ -364,7 +382,7 @@ q.addEventListener("input",function(){words=q.value.toLowerCase().trim().split(/
   clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
 q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
 </script>
-${usageScript(usage)}</body></html>
+${usageScript(usage)}${optOut ? optOutScript(lang) : ""}</body></html>
 `;
 }
 
@@ -446,7 +464,7 @@ function indexPage(sections, total, recent, lang) {
 ${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang, {badge: false})).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block data-searchonly hidden><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}
 `;
-  return page({lang, path: root, alt: base, title: t.title, description: t.desc, body,
+  return page({lang, path: root, alt: base, title: t.title, description: t.desc, body, optOut: true,
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: `${t.catalog} ATLAS`, url: SITE + root, inLanguage: lang,
       hasPart: sections.map(s => ({"@type": "CollectionPage", name: sectionLabel(lang, s.name), url: `${SITE}${root}${s.slug}/`}))}]});
 }
