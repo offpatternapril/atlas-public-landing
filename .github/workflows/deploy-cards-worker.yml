@@ -38,6 +38,8 @@ jobs:
             exit 1
           fi
       - run: node cards-worker/build.mjs && test -f cards-worker/dist/public/atlas/catalog/index.html && test -f cards-worker/dist/public/index.html && test -f cards-worker/dist/public/atlas/index.html && test -f cards-worker/dist/public/demo/index.html && test -f cards-worker/dist/public/portfolio/index.html
+        env:
+          ATLAS_USAGE_COUNTS: ${{ vars.ATLAS_USAGE_COUNTS }}   # 1 = pages report opened sections/cards/links (numbers only)
       - if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
         with:

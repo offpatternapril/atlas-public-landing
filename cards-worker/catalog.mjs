@@ -17,6 +17,19 @@ const PRIVACY = "https://natural-trust-production-c416.up.railway.app/privacy";
 // New-visitor counter of the catalog server (each visitor counted once, no cookies; see its privacy policy).
 const VISITS = "https://natural-trust-production-c416.up.railway.app/public/web-visit";
 
+// Anonymous daily totals "section / card / link opened": only the section name or card number is sent,
+// no cookies and nothing about the visitor. Built in only with ATLAS_USAGE_COUNTS=1 (repository variable);
+// switch it on after the privacy policy describes these counts.
+const USAGE = "https://natural-trust-production-c416.up.railway.app/public/usage";
+const usageOn = () => process.env.ATLAS_USAGE_COUNTS === "1";
+const usageScript = usage => !usage || !usageOn() ? "" : `<script>
+// Adds 1 to a daily total on the catalog server (see its privacy policy); no cookies, no visitor data.
+(function(){if(!window.fetch)return;function count(event,key){fetch("${USAGE}",{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true,body:JSON.stringify({event:event,key:key})}).catch(function(){});}
+  var page=${jsonLd(usage)};count(page.event,page.key);
+  if(page.event==="card"){var site=document.querySelector("[data-site]");if(site)site.addEventListener("click",function(){count("link",page.key);});}})();
+</script>
+`;
+
 // Section order and short Latin addresses (the catalog stores the Russian names).
 const SECTIONS = [
   ["Здоровье и медицина", "zdorove"],
@@ -283,7 +296,7 @@ const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
 const SHARE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
 const TG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`;
 
-function page({lang, path, alt, title, description, body, crumbs = [], ld = []}) {
+function page({lang, path, alt, title, description, body, crumbs = [], ld = [], usage = null}) {
   const t = L[lang], url = SITE + path;
   const trail = [{name: "ATLAS", path: "/atlas/"}, {name: t.catalog, path: base(lang)}, ...crumbs];
   const breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((c, i) => ({"@type": "ListItem", position: i + 1, name: c.name, item: SITE + c.path}))};
@@ -351,7 +364,7 @@ q.addEventListener("input",function(){words=q.value.toLowerCase().trim().split(/
   clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
 q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
 </script>
-</body></html>
+${usageScript(usage)}</body></html>
 `;
 }
 
@@ -384,7 +397,7 @@ function cardPage(item, section, lang) {
   const body = `<h1${langAttr(text, lang)}>${esc(text.title)}</h1>
 <p class="lead"${langAttr(text, lang)}>${linkify(text.description)}</p>
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
-<div class="actions"><a class="tg wide" href="${esc(item.url)}" rel="noopener" target="_blank">${GLOBE_ICON}${esc(t.site)}</a></div>
+<div class="actions"><a class="tg wide" href="${esc(item.url)}" rel="noopener" target="_blank"${usageOn() ? " data-site" : ""}>${GLOBE_ICON}${esc(t.site)}</a></div>
 <button type="button" class="tg share" data-share data-title="${esc(text.title)}" data-copied="${esc(t.copied)}">${SHARE_ICON}<span>${esc(t.share)}</span></button>
 <dialog class="choose" id="choose" aria-labelledby="chooseTitle"><div class="choose-head"><h2 id="chooseTitle" tabindex="-1" autofocus>${esc(t.chooseTitle)}</h2><button type="button" class="choose-x" data-choose-close aria-label="${esc(t.close)}">×</button></div>
 <p class="choose-card"${langAttr(text, lang)}>${esc(text.title)}</p>
@@ -395,6 +408,7 @@ ${others.length ? `<h2>${esc(t.moreIn(name))}</h2><ul class="cards">${others.map
   return page({
     lang, path, alt: l => `${base(l)}card/${item.id}/`, title: `${text.title} — ${name} | ATLAS`, description: text.description || t.cardDesc(text.title), body,
     crumbs: [{name, path: `${base(lang)}${section.slug}/`}, {name: text.title, path}],
+    usage: {event: "card", key: String(item.id)},
     ld: [{"@context": "https://schema.org", "@type": "WebPage", name: text.title, url: SITE + path, inLanguage: lang,
       isPartOf: {"@type": "WebSite", name: "ATLAS Smart Library", url: SITE + "/atlas/"},
       mainEntity: {"@type": "Thing", name: text.title, description: clip(text.description, 500), url: item.url,
@@ -416,6 +430,7 @@ function sectionPage(section, lang) {
 <ul class="cards">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
   return page({lang, path, alt: l => `${base(l)}${section.slug}/`, title: t.sectionTitle(name), description: t.sectionDesc(name, items.slice(0, 5).map(i => textOf(i, lang).title).join(", ")), body,
     crumbs: [{name, path}],
+    usage: {event: "section", key: section.name},
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name, url: SITE + path, inLanguage: lang,
       mainEntity: {"@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((item, i) => ({"@type": "ListItem", position: i + 1, url: `${SITE}${base(lang)}card/${item.id}/`, name: textOf(item, lang).title}))}}]});
 }
