@@ -24,8 +24,8 @@ async function selfCards(request, path, env) {
   const html = (status, body) => new Response(body, {status, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store"}});
   if (path === "/api/cards") {
     if (request.method !== "GET") return json({error: "method not allowed"}, 405);
-    const r = await fetch(base + ".json", {cf: {cacheTtlByStatus: {"200-299": 60, "300-599": 0}, cacheEverything: true}});
-    return r.ok ? json(await r.json(), 200, "public, max-age=60") : json({error: "unavailable"}, r.status === 404 ? 404 : 503);
+    const r = await fetch(base + ".json", {cf: {cacheTtlByStatus: {"200-299": 10, "300-599": 0}, cacheEverything: true}});
+    return r.ok ? json(await r.json()) : json({error: "unavailable"}, r.status === 404 ? 404 : 503);
   }
   const match = CARD_PATH.exec(path);
   if (!match) return html(404, GONE);
