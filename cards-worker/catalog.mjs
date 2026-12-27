@@ -8,6 +8,7 @@
 // Card texts come translated in the export (item.i18n, from the bot's translation cache);
 // a card without a ready translation is shown in the original language.
 
+import {mastersBlock} from "./masters.mjs";
 const SITE = "https://atlascards.org";
 const ROOT = "/atlas/catalog/";
 const BOT = "https://t.me/atlas_smart_library_bot";
@@ -476,6 +477,7 @@ function sectionPage(section, lang) {
   const t = L[lang], name = sectionLabel(lang, section.name), path = `${base(lang)}${section.slug}/`, items = sortedFor(section.items, lang);
   const body = `<h1>${esc(name)}</h1>
 <p class="lead">${esc(t.sectionLead(items.length, plural(lang, items.length), name))}</p>
+${section.slug === "uslugi" ? mastersBlock(lang, "list") : section.slug === "svoe-delo" ? mastersBlock(lang, "link") : ""}
 <ul class="cards">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
   return page({lang, path, alt: l => `${base(l)}${section.slug}/`, title: t.sectionTitle(name), description: t.sectionDesc(name, items.slice(0, 5).map(i => textOf(i, lang).title).join(", ")), body,
     crumbs: [{name, path}],
@@ -491,6 +493,7 @@ function indexPage(sections, total, recent, lang) {
 <label for="q" class="search-label">${esc(t.searchLabel)}</label>
 <input id="q" class="search" type="search" enterkeyhint="search" placeholder="${esc(t.placeholder)}" autocomplete="off">
 <p id="found" class="found" hidden aria-live="polite" data-label="${esc(t.found)}"></p><p id="none" class="lead" hidden>${esc(t.noneOnly)}</p>
+${mastersBlock(lang, "search")}
 <ul class="sections" aria-label="${esc(t.sections)}">${sections.map(s => { const icon = ICONS[s.name] || ICONS["Другое"]; return `<li><a href="${root}${s.slug}/"><i class="ico" aria-hidden="true" style="background:${icon.bg};color:${icon.fg}">${icon.svg}</i><span class="name">${esc(sectionLabel(lang, s.name))}</span><span class="visually-hidden">, ${s.items.length} ${plural(lang, s.items.length)}</span></a></li>`; }).join("")}</ul>
 ${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang, {badge: false})).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block data-searchonly hidden><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}

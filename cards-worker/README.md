@@ -4,6 +4,7 @@
 - `https://atlascards.org/` — страница услуги ATLAS Cards (исходник: `cards/index.html`)
 - `https://atlascards.org/atlas/` — лендинг ATLAS Smart Library (исходник: `index.html` в корне)
 - `https://atlascards.org/demo/` — визитка Кати (`pages/demo.html`, контакт `pages/katya.vcf`)
+- `https://atlascards.org/v/<адрес>` — бесплатные визитки, которые мастера собирают сами (данные и страница с сервера каталога, `src/index.js`; блок в каталоге — `masters.mjs`). Пока на сервере не включено `ATLAS_SELF_CARDS=1`, адреса отвечают 404, а блок и кнопки скрыты
 - `https://atlascards.org/<имя>/` — визитки клиентов (добавляются в `pages/` и `build.mjs`)
 
 Старый адрес https://atlascards.atlascards.workers.dev работает так же. Копии на GitHub Pages перенаправляют на новый домен.
