@@ -1,15 +1,15 @@
-// «Визитки мастеров»: cards that masters build themselves (atlas-smart-library, miniapp/self_cards.py).
+// «Визитки специалистов и компаний»: free cards that people build themselves (atlas-smart-library, miniapp/self_cards.py).
 // The block is filled in the browser from /api/cards, so an approved card appears and a deleted one
 // disappears within minutes, without a rebuild. While the feature is off (/api/cards answers 404),
 // nothing is shown: not the block, not the links to the constructor.
 export const BUILDER = "https://app.atlascards.org/self-card";
 
 const TEXT = {
-  ru: {title: "Визитки мастеров", create: "Создать свою визитку бесплатно", go: "Визитка ›", more: "Показать ещё"},
-  uk: {title: "Візитки майстрів", create: "Створити свою візитку безкоштовно", go: "Візитка ›", more: "Показати ще"},
-  be: {title: "Візіткі майстроў", create: "Стварыць сваю візітку бясплатна", go: "Візітка ›", more: "Паказаць яшчэ"},
-  pl: {title: "Wizytówki fachowców", create: "Zrób swoją wizytówkę za darmo", go: "Wizytówka ›", more: "Pokaż więcej"},
-  en: {title: "Cards of local pros", create: "Create your own card for free", go: "Card ›", more: "Show more"},
+  ru: {title: "Визитки специалистов и компаний", create: "Создать свою визитку бесплатно", go: "Визитка ›", more: "Показать ещё"},
+  uk: {title: "Візитки фахівців і компаній", create: "Створити свою візитку безкоштовно", go: "Візитка ›", more: "Показати ще"},
+  be: {title: "Візіткі спецыялістаў і кампаній", create: "Стварыць сваю візітку бясплатна", go: "Візітка ›", more: "Паказаць яшчэ"},
+  pl: {title: "Wizytówki specjalistów i firm", create: "Zrób swoją wizytówkę za darmo", go: "Wizytówka ›", more: "Pokaż więcej"},
+  en: {title: "Specialists and businesses", create: "Create your own card for free", go: "Card ›", more: "Show more"},
 };
 
 /** mode: "list" shows the cards, "search" only those that match the catalog search, "link" only the link. */
