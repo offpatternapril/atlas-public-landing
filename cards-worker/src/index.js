@@ -8,6 +8,46 @@
 // See atlas-smart-library miniapp/server.py, /public/readers.json.
 const READERS_URL = "https://natural-trust-production-c416.up.railway.app/public/readers.json";
 
+// Cards that masters build themselves. The catalog server stores them, renders the pages and answers 404
+// for everything until the owner switches the feature on (ATLAS_SELF_CARDS) and approves a card.
+//   GET /v/<slug>, /v/<slug>.vcf → the page and the contact file; POST /v/<slug>/report → a complaint
+//   GET /api/cards → cards for the catalog block
+const CARDS_URL = "https://natural-trust-production-c416.up.railway.app/public/self-cards";
+const CARD_PATH = /^\/v\/([a-z0-9]{1,24}-[a-z0-9]{5})(\.vcf|\/report)?\/?$/;
+const GONE = `<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ATLAS</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34em;margin:12vh auto;padding:0 20px;background:#3b2b48;color:#f6eadf}a{color:#c3b6ff}</style>
+<p lang="pl">Tej wizytówki nie ma lub została usunięta.</p><p lang="uk">Цієї візитки немає або її видалено.</p><p lang="ru">Такой визитки нет или её удалили.</p>
+<p lang="be">Такой візіткі няма або яе выдалілі.</p><p lang="en">This card does not exist or was deleted.</p><p><a href="/atlas/">ATLAS</a></p></html>`;
+
+async function selfCards(request, path, env) {
+  const base = env.CARDS_URL || CARDS_URL;
+  const html = (status, body) => new Response(body, {status, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store"}});
+  if (path === "/api/cards") {
+    if (request.method !== "GET") return json({error: "method not allowed"}, 405);
+    const r = await fetch(base + ".json", {cf: {cacheTtlByStatus: {"200-299": 60, "300-599": 0}, cacheEverything: true}});
+    return r.ok ? json(await r.json(), 200, "public, max-age=60") : json({error: "unavailable"}, r.status === 404 ? 404 : 503);
+  }
+  const match = CARD_PATH.exec(path);
+  if (!match) return html(404, GONE);
+  const [, slug, kind] = match;
+  if (kind === "/report") {
+    if (request.method !== "POST") return json({error: "method not allowed"}, 405);
+    const body = await request.text();
+    if (body.length > 4000) return json({error: "too large"}, 413);
+    // Only the text goes on: no address, cookies or browser details.
+    const r = await fetch(`${base}/${slug}/report`, {method: "POST", headers: {"content-type": "application/json"}, body});
+    return json({ok: r.ok}, r.status);
+  }
+  if (request.method !== "GET" && request.method !== "HEAD") return json({error: "method not allowed"}, 405);
+  const r = await fetch(`${base}/${slug}${kind || ""}`, {cf: {cacheTtl: 0}});
+  if (r.status === 404) return html(404, GONE);
+  if (!r.ok) return html(503, "<!doctype html><meta charset=utf-8><p>ATLAS: 503");
+  const headers = new Headers();
+  for (const name of ["content-type", "content-disposition", "content-security-policy", "x-content-type-options", "referrer-policy", "cache-control"])
+    if (r.headers.has(name)) headers.set(name, r.headers.get(name));
+  return new Response(r.body, {status: 200, headers});
+}
+
 const json = (data, status = 200, cache = "no-store") =>
   new Response(JSON.stringify(data), {
     status,
@@ -43,6 +83,9 @@ export default {
     if (url.pathname === "/api/readers") {
       if (request.method !== "GET") return json({error: "method not allowed"}, 405);
       try { return await readers(env); } catch (e) { return json({error: "readers unavailable"}, 503); }
+    }
+    if (url.pathname === "/api/cards" || url.pathname === "/v" || url.pathname.startsWith("/v/")) {
+      try { return await selfCards(request, url.pathname, env); } catch (e) { return json({error: "unavailable"}, 503); }
     }
     if (refused(url.pathname, request.headers.get("user-agent")))
       return new Response(REFUSAL, {status: 403, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store"}});
