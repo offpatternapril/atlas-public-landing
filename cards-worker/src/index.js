@@ -34,9 +34,10 @@ async function selfCards(request, path, env) {
     if (request.method !== "POST") return json({error: "method not allowed"}, 405);
     const body = await request.text();
     if (body.length > 4000) return json({error: "too large"}, 413);
-    // Only the text goes on: no address, cookies or browser details.
+    // Only what the person typed goes on: no address, cookies or browser details.
     const r = await fetch(`${base}/${slug}/report`, {method: "POST", headers: {"content-type": "application/json"}, body});
-    return json({ok: r.ok}, r.status);
+    // The number of the complaint is the receipt that the person sees.
+    return r.ok ? json({ok: true, number: String((await r.json()).number || "")}) : json({ok: false}, r.status);
   }
   if (request.method !== "GET" && request.method !== "HEAD") return json({error: "method not allowed"}, 405);
   const r = await fetch(`${base}/${slug}${kind || ""}`, {cf: {cacheTtl: 0}});
