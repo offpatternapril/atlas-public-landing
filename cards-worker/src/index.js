@@ -49,6 +49,39 @@ async function selfCards(request, path, env) {
   return new Response(r.body, {status: 200, headers});
 }
 
+// Advertising banners of the catalog (the owner edits them in Telegram; see banners.mjs).
+//   GET /api/banners?lang=uk → {banners: [{place, title, image}]}; GET /api/banner-image/<place> → the picture
+// The picture is fetched here, so the visitor's browser does not contact the outside image host.
+const BANNERS_URL = "https://natural-trust-production-c416.up.railway.app/api/banner";
+const BANNER_LANGS = ["ru", "uk", "be", "pl", "en"];
+const PICTURES = /^image\/(jpeg|png|webp|gif|avif)\b/i;
+const MAX_PICTURE = 10 * 1024 * 1024;
+
+// A short mark of the address: a replaced picture gets a new link, so browsers may keep the old one for a day.
+const mark = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+
+async function bannerList(env, lang) {
+  const r = await fetch(`${env.BANNERS_URL || BANNERS_URL}?lang=${lang}`, {cf: {cacheTtlByStatus: {"200-299": 60, "300-599": 0}, cacheEverything: true}});
+  if (!r.ok) throw new Error("banners " + r.status);
+  const list = (await r.json()).banners;
+  return (Array.isArray(list) ? list : []).filter(b => Number.isInteger(b?.place) && typeof b.title === "string" && /^https:\/\//.test(b.image_url));
+}
+
+async function banners(url, env) {
+  if (url.pathname === "/api/banners") {
+    const asked = url.searchParams.get("lang"), list = await bannerList(env, BANNER_LANGS.includes(asked) ? asked : "ru");
+    return json({banners: list.map(b => ({place: b.place, title: b.title, image: `/api/banner-image/${b.place}?v=${mark(b.image_url)}`}))}, 200, "public, max-age=60");
+  }
+  const place = Number(/^\/api\/banner-image\/(\d{1,2})$/.exec(url.pathname)?.[1]);
+  const banner = place && (await bannerList(env, "ru")).find(b => b.place === place);
+  if (!banner) return json({error: "not found"}, 404);
+  const r = await fetch(banner.image_url, {headers: {accept: "image/avif,image/webp,image/*"}, cf: {cacheTtlByStatus: {"200-299": 86400, "300-599": 0}, cacheEverything: true}});
+  const type = r.headers.get("content-type") || "";
+  if (!r.ok || !PICTURES.test(type) || Number(r.headers.get("content-length")) > MAX_PICTURE) return json({error: "picture unavailable"}, 502);
+  return new Response(r.body, {headers: {"content-type": type, "cache-control": url.searchParams.get("v") === mark(banner.image_url) ? "public, max-age=86400" : "no-store",
+    "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'", "x-robots-tag": "noindex"}});
+}
+
 const json = (data, status = 200, cache = "no-store") =>
   new Response(JSON.stringify(data), {
     status,
@@ -84,6 +117,10 @@ export default {
     if (url.pathname === "/api/readers") {
       if (request.method !== "GET") return json({error: "method not allowed"}, 405);
       try { return await readers(env); } catch (e) { return json({error: "readers unavailable"}, 503); }
+    }
+    if (url.pathname === "/api/banners" || url.pathname.startsWith("/api/banner-image/")) {
+      if (request.method !== "GET") return json({error: "method not allowed"}, 405);
+      try { return await banners(url, env); } catch (e) { return json({error: "unavailable"}, 503); }
     }
     if (url.pathname === "/api/cards" || url.pathname === "/v" || url.pathname.startsWith("/v/")) {
       try { return await selfCards(request, url.pathname, env); } catch (e) { return json({error: "unavailable"}, 503); }

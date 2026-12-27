@@ -3,6 +3,7 @@
 #   /demo/       — Katya's card                  /<имя>/  — client cards
 # The old address https://atlascards.atlascards.workers.dev keeps working.
 #   /v/<slug>    — cards that masters build themselves (src/index.js, data from the catalog server)
+#   /api/banners, /api/banner-image/<n> — advertising banners of the open catalog (src/index.js, banners.mjs)
 #   /api/readers — catalog readers total for the landing (src/index.js)
 # Built by build.mjs into dist/public; deployed by .github/workflows/deploy-cards-worker.yml.
 name = "atlascards"

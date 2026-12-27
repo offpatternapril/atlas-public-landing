@@ -9,6 +9,7 @@
 // a card without a ready translation is shown in the original language.
 
 import {mastersBlock} from "./masters.mjs";
+import {bannersBlock, BANNER_CSS} from "./banners.mjs";
 const SITE = "https://atlascards.org";
 const ROOT = "/atlas/catalog/";
 const BOT = "https://t.me/atlas_smart_library_bot";
@@ -341,7 +342,7 @@ const GLOBE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
 const SHARE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
 const TG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`;
 
-function page({lang, path, alt, title, description, body, crumbs = [], ld = [], usage = null, optOut = false}) {
+function page({lang, path, alt, title, description, body, crumbs = [], ld = [], usage = null, optOut = false, banners = false}) {
   const t = L[lang], url = SITE + path;
   const trail = [{name: "ATLAS", path: "/atlas/"}, {name: t.catalog, path: base(lang)}, ...crumbs];
   const breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((c, i) => ({"@type": "ListItem", position: i + 1, name: c.name, item: SITE + c.path}))};
@@ -354,7 +355,7 @@ function page({lang, path, alt, title, description, body, crumbs = [], ld = [], 
 <meta name="robots" content="index,follow"><link rel="canonical" href="${esc(url)}">${hreflang}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(clip(description, 200))}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(url)}"><meta property="og:site_name" content="ATLAS Smart Library"><meta property="og:locale" content="${t.locale}"><meta property="og:image" content="${SITE}/atlas/catalog-og-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${[breadcrumb, ...ld].map(item => `<script type="application/ld+json">${jsonLd(item)}</script>`).join("\n")}
-<style>${CSS}</style></head>
+<style>${CSS}${banners ? BANNER_CSS : ""}</style></head>
 <body><div class="wrap">
 <header class="top"><a class="wordmark" href="/atlas/" aria-label="ATLAS Smart Library"><span class="wm-a">ATLAS</span><span class="wm-s">smart library</span></a></header>
 <nav class="langs" aria-label="${esc(t.language)}">${switcher}</nav>${byGoogle[lang] ? `
@@ -490,6 +491,7 @@ function indexPage(sections, total, recent, lang) {
   const t = L[lang], root = base(lang);
   const body = `<h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.lead(total, plural(lang, total)))}</p>
+${bannersBlock(lang)}
 <label for="q" class="search-label">${esc(t.searchLabel)}</label>
 <input id="q" class="search" type="search" enterkeyhint="search" placeholder="${esc(t.placeholder)}" autocomplete="off">
 <p id="found" class="found" hidden aria-live="polite" data-label="${esc(t.found)}"></p><p id="none" class="lead" hidden>${esc(t.noneOnly)}</p>
@@ -498,7 +500,7 @@ ${mastersBlock(lang, "search")}
 ${recent.length ? `<section data-block><h2>${esc(t.recent)}</h2><ul class="cards">${recent.map(item => cardTile(item, lang, {badge: false})).join("")}</ul></section>` : ""}
 ${sections.map(s => `<section data-block data-searchonly hidden><h2><a href="${root}${s.slug}/" style="text-decoration:none">${esc(sectionLabel(lang, s.name))}</a></h2><ul class="cards">${sortedFor(s.items, lang).map(item => cardTile(item, lang)).join("")}</ul></section>`).join("\n")}
 `;
-  return page({lang, path: root, alt: base, title: t.title, description: t.desc, body, optOut: true,
+  return page({lang, path: root, alt: base, title: t.title, description: t.desc, body, optOut: true, banners: true,
     ld: [{"@context": "https://schema.org", "@type": "CollectionPage", name: `${t.catalog} ATLAS`, url: SITE + root, inLanguage: lang,
       hasPart: sections.map(s => ({"@type": "CollectionPage", name: sectionLabel(lang, s.name), url: `${SITE}${root}${s.slug}/`}))}]});
 }
