@@ -478,7 +478,7 @@ function sectionPage(section, lang) {
   const t = L[lang], name = sectionLabel(lang, section.name), path = `${base(lang)}${section.slug}/`, items = sortedFor(section.items, lang);
   const body = `<h1>${esc(name)}</h1>
 <p class="lead">${esc(t.sectionLead(items.length, plural(lang, items.length), name))}</p>
-${section.slug === "uslugi" ? mastersBlock(lang, "list") : section.slug === "svoe-delo" ? mastersBlock(lang, "link") : ""}
+${section.slug === "svoe-delo" ? mastersBlock(lang, "list") : ""}
 <ul class="cards">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
   return page({lang, path, alt: l => `${base(l)}${section.slug}/`, title: t.sectionTitle(name), description: t.sectionDesc(name, items.slice(0, 5).map(i => textOf(i, lang).title).join(", ")), body,
     crumbs: [{name, path}],
