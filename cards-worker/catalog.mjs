@@ -8,7 +8,7 @@
 // Card texts come translated in the export (item.i18n, from the bot's translation cache);
 // a card without a ready translation is shown in the original language.
 
-import {mastersBlock} from "./masters.mjs";
+import {mastersBlock, placeOffer} from "./masters.mjs";
 import {bannersBlock, BANNER_CSS} from "./banners.mjs";
 const SITE = "https://atlascards.org";
 const ROOT = "/atlas/catalog/";
@@ -450,7 +450,7 @@ function cardPage(item, section, lang) {
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions"><a class="tg wide" href="${esc(item.url)}" rel="noopener" target="_blank"${usageOn() ? " data-site" : ""}>${GLOBE_ICON}${esc(t.site)}</a></div>
 <button type="button" class="tg share" data-share data-title="${esc(text.title)}" data-copied="${esc(t.copied)}">${SHARE_ICON}<span>${esc(t.share)}</span></button>
-<dialog class="choose" id="choose" aria-labelledby="chooseTitle"><div class="choose-head"><h2 id="chooseTitle" tabindex="-1" autofocus>${esc(t.chooseTitle)}</h2><button type="button" class="choose-x" data-choose-close aria-label="${esc(t.close)}">×</button></div>
+${section.slug === "svoe-delo" ? placeOffer(lang) + "\n" : ""}<dialog class="choose" id="choose" aria-labelledby="chooseTitle"><div class="choose-head"><h2 id="chooseTitle" tabindex="-1" autofocus>${esc(t.chooseTitle)}</h2><button type="button" class="choose-x" data-choose-close aria-label="${esc(t.close)}">×</button></div>
 <p class="choose-card"${langAttr(text, lang)}>${esc(text.title)}</p>
 <a class="choice primary" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}<span><b>${esc(t.openTg)}</b><small>${esc(t.chooseTgSub)}</small></span></a>
 <a class="choice" href="${APP}?startapp=resource_${item.id}" rel="noopener">${USER_ICON}<span><b>${esc(t.chooseApp)}</b><small>${esc(t.chooseAppSub)}</small></span></a>
@@ -478,7 +478,7 @@ function sectionPage(section, lang) {
   const t = L[lang], name = sectionLabel(lang, section.name), path = `${base(lang)}${section.slug}/`, items = sortedFor(section.items, lang);
   const body = `<h1>${esc(name)}</h1>
 <p class="lead">${esc(t.sectionLead(items.length, plural(lang, items.length), name))}</p>
-${section.slug === "svoe-delo" ? mastersBlock(lang, "list") : ""}
+${section.slug === "svoe-delo" ? mastersBlock(lang, "list") + placeOffer(lang) : ""}
 <ul class="cards">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
   return page({lang, path, alt: l => `${base(l)}${section.slug}/`, title: t.sectionTitle(name), description: t.sectionDesc(name, items.slice(0, 5).map(i => textOf(i, lang).title).join(", ")), body,
     crumbs: [{name, path}],
