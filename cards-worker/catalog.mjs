@@ -87,10 +87,12 @@ const SECTIONS = [
   ["Своё дело", "svoe-delo"],
   ["Животные", "zhivotnye"],
   ["ИИ и приложения", "ii-i-prilozheniya"],
+  ["Безопасность", "bezopasnost"],
+  ["Еда и досуг", "eda-i-dosug"],
   ["Другое", "drugoe"],
 ];
 // Section icons and colours, the same as in the Telegram catalog.
-const ICONS = {"Здоровье и медицина": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3H5v5a4 4 0 0 0 8 0V3h-1\"/><path d=\"M9 12v2a5 5 0 0 0 10 0v-1.5\"/><circle cx=\"19\" cy=\"10.5\" r=\"2\"/></svg>", "bg": "rgba(242,154,154,.18)", "fg": "#F29A9A"}, "Документы и процедуры": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg>", "bg": "rgba(237,194,117,.18)", "fg": "#EDC275"}, "Образование и курсы": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-5 9 5-9 5z\"/><path d=\"M7 11v5c3 2 7 2 10 0v-5\"/></svg>", "bg": "rgba(134,190,240,.18)", "fg": "#86BEF0"}, "Покупки и магазины": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8h12l-1 12H7z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/></svg>", "bg": "rgba(238,150,184,.18)", "fg": "#EE96B8"}, "Путешествия": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 20l1.5-6-5-1-2 2-2-1 2-3-1-3 2-1 2 2 5-1-1-6 2-1 3 7 4-1a1.5 1.5 0 0 1 .5 3l-4 1-1 8z\"/></svg>", "bg": "rgba(116,214,182,.18)", "fg": "#74D6B6"}, "Услуги и специалисты": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", "bg": "rgba(176,170,247,.18)", "fg": "#B0AAF7"}, "ИИ и приложения": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg>", "bg": "rgba(170,216,130,.18)", "fg": "#AAD882"}, "Другое": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"12\" r=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\"/></svg>", "bg": "rgba(211,207,196,.18)", "fg": "#D3CFC4"}, "Своё дело": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10v10h16V10\"/><path d=\"M3 10l2-6h14l2 6\"/><path d=\"M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0\"/><path d=\"M10 20v-5h4v5\"/></svg>", "bg": "rgba(245,170,120,.18)", "fg": "#F5AA78"}, "Животные": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5.5\" cy=\"10\" r=\"2\"/><circle cx=\"9.5\" cy=\"5.5\" r=\"2\"/><circle cx=\"14.5\" cy=\"5.5\" r=\"2\"/><circle cx=\"18.5\" cy=\"10\" r=\"2\"/><path d=\"M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.2c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z\"/></svg>", "bg": "rgba(143,211,232,.18)", "fg": "#8FD3E8"}};
+const ICONS = {"Здоровье и медицина": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3H5v5a4 4 0 0 0 8 0V3h-1\"/><path d=\"M9 12v2a5 5 0 0 0 10 0v-1.5\"/><circle cx=\"19\" cy=\"10.5\" r=\"2\"/></svg>", "bg": "rgba(242,154,154,.18)", "fg": "#F29A9A"}, "Документы и процедуры": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg>", "bg": "rgba(237,194,117,.18)", "fg": "#EDC275"}, "Образование и курсы": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-5 9 5-9 5z\"/><path d=\"M7 11v5c3 2 7 2 10 0v-5\"/></svg>", "bg": "rgba(134,190,240,.18)", "fg": "#86BEF0"}, "Покупки и магазины": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8h12l-1 12H7z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/></svg>", "bg": "rgba(238,150,184,.18)", "fg": "#EE96B8"}, "Путешествия": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 20l1.5-6-5-1-2 2-2-1 2-3-1-3 2-1 2 2 5-1-1-6 2-1 3 7 4-1a1.5 1.5 0 0 1 .5 3l-4 1-1 8z\"/></svg>", "bg": "rgba(116,214,182,.18)", "fg": "#74D6B6"}, "Услуги и специалисты": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", "bg": "rgba(176,170,247,.18)", "fg": "#B0AAF7"}, "ИИ и приложения": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg>", "bg": "rgba(170,216,130,.18)", "fg": "#AAD882"}, "Своё дело": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10v10h16V10\"/><path d=\"M3 10l2-6h14l2 6\"/><path d=\"M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0\"/><path d=\"M10 20v-5h4v5\"/></svg>", "bg": "rgba(245,170,120,.18)", "fg": "#F5AA78"}, "Животные": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5.5\" cy=\"10\" r=\"2\"/><circle cx=\"9.5\" cy=\"5.5\" r=\"2\"/><circle cx=\"14.5\" cy=\"5.5\" r=\"2\"/><circle cx=\"18.5\" cy=\"10\" r=\"2\"/><path d=\"M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.2c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z\"/></svg>", "bg": "rgba(143,211,232,.18)", "fg": "#8FD3E8"}, "Безопасность": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6z\"/><path d=\"m9 12 2 2 4-4\"/></svg>", "bg": "rgba(126,214,223,.18)", "fg": "#7ED6DF"}, "Еда и досуг": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z\"/><path d=\"M16 10h1.5a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M8.5 3v3M12.5 3v3\"/></svg>", "bg": "rgba(244,176,132,.18)", "fg": "#F4B084"}, "Другое": {"svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"12\" r=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\"/></svg>", "bg": "rgba(211,207,196,.18)", "fg": "#D3CFC4"}};
 
 // A few cards carry the section name in another interface language; they belong to the same section.
 const ALIASES = (() => {
@@ -104,6 +106,8 @@ const ALIASES = (() => {
     ["Своя справа", "Сваё дзела", "Własny biznes", "Own business", "Свое дело"],
     ["Тварини", "Жывёлы", "Zwierzęta", "Pets", "Animals"],
     ["ШІ та застосунки", "ШІ і праграмы", "AI i aplikacje", "AI and apps", "AI & apps"],
+    ["Безпека", "Бяспека", "Bezpieczeństwo", "Safety"],
+    ["Їжа та дозвілля", "Ежа і адпачынак", "Jedzenie i rozrywka", "Food and leisure", "Food & leisure"],
     ["Інше", "Іншае", "Inne", "Other"],
   ];
   const map = new Map();
@@ -117,7 +121,7 @@ const HIDDEN_SECTIONS = new Set(["Группы и сообщества"]);
 // Interface languages of the web catalog. "export" is the key of the translation in item.i18n.
 const LOCALES = ["ru", "uk", "be", "pl", "en"];
 const L = {
-  ru: {found: "Найдено: ", noneOnly: "Ничего не нашлось. Попробуйте другие слова.", chooseTitle: "Как открыть карточку?", chooseTgSub: "Полная версия каталога в Telegram", chooseApp: "Войти в полную версию", chooseAppSub: "Вход через Telegram или Google", chooseView: "Продолжить без входа", chooseViewSub: "", close: "Закрыть", signIn: "Войти", saveWeb: "Сохранить в избранное на сайте ›", visitors: "Более {n} читателей", code: "RU", export: "RU", locale: "ru_RU", sort: "ru", catalog: "Каталог", openTg: "Открыть в Telegram", back: "Назад", nav: "Навигация", language: "Язык",
+  ru: {found: "Найдено: ", noneOnly: "Ничего не нашлось. Попробуйте другие слова.", moreLine: ["Избранное и напоминания есть", "в Telegram", "или", "в полной версии на сайте"], signIn: "Войти", saveWeb: "Сохранить в избранное на сайте ›", visitors: "Более {n} читателей", code: "RU", export: "RU", locale: "ru_RU", sort: "ru", catalog: "Каталог", openTg: "Открыть в Telegram", back: "Назад", nav: "Навигация", language: "Язык",
     barTitle: "Больше — в Telegram", barText: "Избранное, напоминания, ИИ", barOpen: "Открыть", updated: "каталог обновляется ежедневно", privacy: "Политика конфиденциальности",
     more: "Показать ещё", go: "Подробнее ›", details: "Подробнее", section: "Раздел", city: "Город", address: "Адрес", map: "Открыть на карте", serviceLang: "Язык обслуживания",
     site: "Открыть сайт ↗", siteShort: "На сайт", tgShort: "В Telegram", share: "Поделиться", copied: "Ссылка скопирована", full: "Полная версия карточки — в Telegram ›", moreIn: n => `Ещё в разделе «${n}»`,
@@ -133,7 +137,7 @@ const L = {
     desc: "Открытый каталог ATLAS Smart Library: полезные ресурсы для жизни в Польше — медицина, документы, учёба, покупки, услуги и специалисты.",
     langs: {ru: "русский", uk: "украинский", be: "белорусский", pl: "польский", en: "английский"},
     names: null},
-  uk: {found: "Знайдено: ", noneOnly: "Нічого не знайшлося. Спробуйте інші слова.", chooseTitle: "Як відкрити картку?", chooseTgSub: "Повна версія каталогу в Telegram", chooseApp: "Увійти в повну версію", chooseAppSub: "Вхід через Telegram або Google", chooseView: "Продовжити без входу", chooseViewSub: "", close: "Закрити", signIn: "Увійти", saveWeb: "Зберегти в обране на сайті ›", visitors: "Понад {n} читачів", code: "UK", export: "UK", locale: "uk_UA", sort: "uk", catalog: "Каталог", openTg: "Відкрити в Telegram", back: "Назад", nav: "Навігація", language: "Мова",
+  uk: {found: "Знайдено: ", noneOnly: "Нічого не знайшлося. Спробуйте інші слова.", moreLine: ["Обране й нагадування є", "у Telegram", "або", "у повній версії на сайті"], signIn: "Увійти", saveWeb: "Зберегти в обране на сайті ›", visitors: "Понад {n} читачів", code: "UK", export: "UK", locale: "uk_UA", sort: "uk", catalog: "Каталог", openTg: "Відкрити в Telegram", back: "Назад", nav: "Навігація", language: "Мова",
     barTitle: "Більше — у Telegram", barText: "Обране, нагадування, ШІ", barOpen: "Відкрити", updated: "каталог оновлюється щодня", privacy: "Політика конфіденційності",
     more: "Показати ще", go: "Детальніше ›", details: "Детальніше", section: "Розділ", city: "Місто", address: "Адреса", map: "Відкрити на карті", serviceLang: "Мова обслуговування",
     site: "Відкрити сайт ↗", siteShort: "На сайт", tgShort: "У Telegram", share: "Поділитися", copied: "Посилання скопійовано", full: "Повна версія картки — у Telegram ›", moreIn: n => `Ще в розділі «${n}»`,
@@ -148,8 +152,8 @@ const L = {
     title: "Каталог ATLAS — корисні ресурси та фахівці для життя в Польщі",
     desc: "Відкритий каталог ATLAS Smart Library: корисні ресурси для життя в Польщі — медицина, документи, навчання, покупки, послуги та фахівці.",
     langs: {ru: "російська", uk: "українська", be: "білоруська", pl: "польська", en: "англійська"},
-    names: ["Здоров’я та медицина", "Документи та процедури", "Освіта та курси", "Покупки та магазини", "Подорожі", "Послуги та фахівці", "Своя справа", "Тварини", "ШІ та застосунки", "Інше"]},
-  be: {found: "Знойдзена: ", noneOnly: "Нічога не знайшлося. Паспрабуйце іншыя словы.", chooseTitle: "Як адкрыць картку?", chooseTgSub: "Поўная версія каталога ў Telegram", chooseApp: "Увайсці ў поўную версію", chooseAppSub: "Уваход праз Telegram або Google", chooseView: "Працягнуць без уваходу", chooseViewSub: "", close: "Закрыць", signIn: "Увайсці", saveWeb: "Захаваць у абранае на сайце ›", visitors: "Больш за {n} чытачоў", code: "BE", export: "BE", locale: "be_BY", sort: "be", catalog: "Каталог", openTg: "Адкрыць у Telegram", back: "Назад", nav: "Навігацыя", language: "Мова",
+    names: ["Здоров’я та медицина", "Документи та процедури", "Освіта та курси", "Покупки та магазини", "Подорожі", "Послуги та фахівці", "Своя справа", "Тварини", "ШІ та застосунки", "Безпека", "Їжа та дозвілля", "Інше"]},
+  be: {found: "Знойдзена: ", noneOnly: "Нічога не знайшлося. Паспрабуйце іншыя словы.", moreLine: ["Абранае і напаміны ёсць", "у Telegram", "або", "у поўнай версіі на сайце"], signIn: "Увайсці", saveWeb: "Захаваць у абранае на сайце ›", visitors: "Больш за {n} чытачоў", code: "BE", export: "BE", locale: "be_BY", sort: "be", catalog: "Каталог", openTg: "Адкрыць у Telegram", back: "Назад", nav: "Навігацыя", language: "Мова",
     barTitle: "Больш — у Telegram", barText: "Абранае, напаміны, ШІ", barOpen: "Адкрыць", updated: "каталог абнаўляецца штодня", privacy: "Палітыка прыватнасці",
     more: "Паказаць яшчэ", go: "Падрабязней ›", details: "Падрабязней", section: "Раздзел", city: "Горад", address: "Адрас", map: "Адкрыць на карце", serviceLang: "Мова абслугоўвання",
     site: "Адкрыць сайт ↗", siteShort: "На сайт", tgShort: "У Telegram", share: "Падзяліцца", copied: "Спасылка скапіявана", full: "Поўная версія карткі — у Telegram ›", moreIn: n => `Яшчэ ў раздзеле «${n}»`,
@@ -164,8 +168,8 @@ const L = {
     title: "Каталог ATLAS — карысныя рэсурсы і спецыялісты для жыцця ў Польшчы",
     desc: "Адкрыты каталог ATLAS Smart Library: карысныя рэсурсы для жыцця ў Польшчы — медыцына, дакументы, вучоба, пакупкі, паслугі і спецыялісты.",
     langs: {ru: "руская", uk: "украінская", be: "беларуская", pl: "польская", en: "англійская"},
-    names: ["Здароўе і медыцына", "Дакументы і працэдуры", "Адукацыя і курсы", "Пакупкі і крамы", "Падарожжы", "Паслугі і спецыялісты", "Сваё дзела", "Жывёлы", "ШІ і праграмы", "Іншае"]},
-  pl: {found: "Znaleziono: ", noneOnly: "Nic nie znaleziono. Spróbuj innych słów.", chooseTitle: "Jak otworzyć kartę?", chooseTgSub: "Pełna wersja katalogu w Telegramie", chooseApp: "Zaloguj się do pełnej wersji", chooseAppSub: "Logowanie przez Telegram lub Google", chooseView: "Kontynuuj bez logowania", chooseViewSub: "", close: "Zamknij", signIn: "Zaloguj się", saveWeb: "Zapisz w ulubionych na stronie ›", visitors: "Ponad {n} czytelników", code: "PL", export: "PL", locale: "pl_PL", sort: "pl", catalog: "Katalog", openTg: "Otwórz w Telegramie", back: "Wstecz", nav: "Nawigacja", language: "Język",
+    names: ["Здароўе і медыцына", "Дакументы і працэдуры", "Адукацыя і курсы", "Пакупкі і крамы", "Падарожжы", "Паслугі і спецыялісты", "Сваё дзела", "Жывёлы", "ШІ і праграмы", "Бяспека", "Ежа і адпачынак", "Іншае"]},
+  pl: {found: "Znaleziono: ", noneOnly: "Nic nie znaleziono. Spróbuj innych słów.", moreLine: ["Ulubione i przypomnienia znajdziesz", "w Telegramie", "lub", "w pełnej wersji na stronie"], signIn: "Zaloguj się", saveWeb: "Zapisz w ulubionych na stronie ›", visitors: "Ponad {n} czytelników", code: "PL", export: "PL", locale: "pl_PL", sort: "pl", catalog: "Katalog", openTg: "Otwórz w Telegramie", back: "Wstecz", nav: "Nawigacja", language: "Język",
     barTitle: "Więcej — w Telegramie", barText: "Ulubione, przypomnienia, AI", barOpen: "Otwórz", updated: "katalog aktualizowany codziennie", privacy: "Polityka prywatności",
     more: "Pokaż więcej", go: "Szczegóły ›", details: "Szczegóły", section: "Kategoria", city: "Miasto", address: "Adres", map: "Otwórz na mapie", serviceLang: "Język obsługi",
     site: "Otwórz stronę ↗", siteShort: "Na stronę", tgShort: "W Telegramie", share: "Udostępnij", copied: "Link skopiowany", full: "Pełna wersja karty — w Telegramie ›", moreIn: n => `Więcej w kategorii „${n}”`,
@@ -180,8 +184,8 @@ const L = {
     title: "Katalog ATLAS — przydatne zasoby i specjaliści do życia w Polsce",
     desc: "Otwarty katalog ATLAS Smart Library: przydatne zasoby do życia w Polsce — medycyna, dokumenty, nauka, zakupy, usługi i specjaliści.",
     langs: {ru: "rosyjski", uk: "ukraiński", be: "białoruski", pl: "polski", en: "angielski"},
-    names: ["Zdrowie i medycyna", "Dokumenty i procedury", "Edukacja i kursy", "Zakupy i sklepy", "Podróże", "Usługi i specjaliści", "Własny biznes", "Zwierzęta", "AI i aplikacje", "Inne"]},
-  en: {found: "Found: ", noneOnly: "Nothing found. Try other words.", chooseTitle: "How would you like to open this card?", chooseTgSub: "The full catalog in Telegram", chooseApp: "Sign in to the full version", chooseAppSub: "Sign in with Telegram or Google", chooseView: "Continue without signing in", chooseViewSub: "", close: "Close", signIn: "Sign in", saveWeb: "Save to favorites on the website ›", visitors: "Over {n} readers", code: "EN", export: "EN", locale: "en_US", sort: "en", catalog: "Catalog", openTg: "Open in Telegram", back: "Back", nav: "Navigation", language: "Language",
+    names: ["Zdrowie i medycyna", "Dokumenty i procedury", "Edukacja i kursy", "Zakupy i sklepy", "Podróże", "Usługi i specjaliści", "Własny biznes", "Zwierzęta", "AI i aplikacje", "Bezpieczeństwo", "Jedzenie i rozrywka", "Inne"]},
+  en: {found: "Found: ", noneOnly: "Nothing found. Try other words.", moreLine: ["Favorites and reminders are available", "in Telegram", "or", "in the full web version"], signIn: "Sign in", saveWeb: "Save to favorites on the website ›", visitors: "Over {n} readers", code: "EN", export: "EN", locale: "en_US", sort: "en", catalog: "Catalog", openTg: "Open in Telegram", back: "Back", nav: "Navigation", language: "Language",
     barTitle: "More in Telegram", barText: "Favorites, reminders, AI", barOpen: "Open", updated: "updated daily", privacy: "Privacy policy",
     more: "Show more", go: "Details ›", details: "Details", section: "Section", city: "City", address: "Address", map: "Open on map", serviceLang: "Service language",
     site: "Open website ↗", siteShort: "Website", tgShort: "Telegram", share: "Share", copied: "Link copied", full: "Full card in Telegram ›", moreIn: n => `More in “${n}”`,
@@ -196,7 +200,7 @@ const L = {
     title: "ATLAS catalog — useful resources and specialists for life in Poland",
     desc: "The open ATLAS Smart Library catalog: useful resources for life in Poland — healthcare, documents, education, shopping, services and specialists.",
     langs: {ru: "Russian", uk: "Ukrainian", be: "Belarusian", pl: "Polish", en: "English"},
-    names: ["Health & medicine", "Documents & procedures", "Education & courses", "Shopping & stores", "Travel", "Services & specialists", "Own business", "Pets", "AI & apps", "Other"]},
+    names: ["Health & medicine", "Documents & procedures", "Education & courses", "Shopping & stores", "Travel", "Services & specialists", "Own business", "Pets", "AI & apps", "Safety", "Food & leisure", "Other"]},
 };
 // Under the language switch: the card texts are written in Russian and translated by Google.
 const byGoogle = {
@@ -254,8 +258,6 @@ const clip = (text, n) => { const t = String(text || "").replace(/\s+/g, " ").tr
 const safeUrl = url => /^https?:\/\//i.test(String(url || "")) ? String(url) : "";
 const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const tgCard = id => `${BOT}?startapp=resource_${id}`;
-const USER_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
-const EYE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const translit = text => {
   const map = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"};
   return String(text).toLowerCase().split("").map(c => map[c] ?? c).join("").normalize("NFKD").replace(/[^\w]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "razdel";
@@ -334,7 +336,6 @@ html.motion .top,html.motion .langs,html.motion .back,html.motion .crumbs{animat
 /* Г-5: a magnifier in the search field and the number of found cards under it. */
 .search{padding-left:44px;background:rgba(0,0,0,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4bcff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px 50%/18px}
 .found{margin:2px 0 8px;color:var(--muted);font-size:14px}
-#chooseTitle:focus{outline:none}
 html.motion .reveal.in{animation:lpUp .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*110ms)}`;
 
 const PIN_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
@@ -366,14 +367,6 @@ ${crumbs.length ? `<a class="back" href="${esc(trail[trail.length - 2].path)}" d
 <footer><span>© ${new Date().getUTCFullYear()} ATLAS Smart Library · ${esc(t.updated)}</span><span id="webVisitors" data-label="${esc(t.visitors)}" data-locale="${esc(t.sort)}" hidden></span><a href="${PRIVACY}" rel="noopener">${esc(t.privacy)}</a></footer>
 </div>
 <script>
-// A card opened from outside this site (a shared link, a search result) first asks how to open it:
-// Telegram, the full web version (sign-in, then this card) or right here. Once per browser session.
-(function(){var d=document.getElementById("choose");if(!d||typeof d.showModal!=="function")return;
-  var inside=false;try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(_){}
-  var seen=false;try{seen=sessionStorage.getItem("atlas_choose_seen")==="1";sessionStorage.setItem("atlas_choose_seen","1");}catch(_){}
-  [].forEach.call(d.querySelectorAll("[data-choose-close]"),function(b){b.addEventListener("click",function(){d.close();});});
-  d.addEventListener("click",function(e){if(e.target===d)d.close();});
-  if(!inside&&!seen)d.showModal();})();
 // The footer shows "more than 900 readers", the same as the landing and the Telegram catalog.
 (function(){var el=document.getElementById("webVisitors");if(!el||!window.fetch)return;
   fetch("/api/readers").then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){if(typeof d.over!=="number"||d.over<1)return;
@@ -397,21 +390,23 @@ var share=document.querySelector("[data-share]");if(share)share.addEventListener
   function done(){label.textContent=share.dataset.copied;setTimeout(function(){label.textContent=text;},2000);}
   if(navigator.share){navigator.share({title:share.dataset.title,url:url}).catch(function(){});return;}
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,function(){prompt("",url);});else prompt("",url);});
-// Every card list shows 3 cards and a "Show more" button (6 more per tap); search filters each list the same way.
-(function(){var FIRST=3,STEP=6,MORE=document.documentElement.dataset.more,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
+// A section shows 20 cards and 20 more per tap; the short lists of the first page 3 and 6. The number is rounded up
+// to a full row of the grid. Search filters each list the same way.
+(function(){var MORE=document.documentElement.dataset.more,words=[],lists=[].slice.call(document.querySelectorAll("ul.cards")).map(function(ul){
   var btn=document.createElement("button");btn.type="button";btn.className="more";ul.parentNode.insertBefore(btn,ul.nextSibling);
-  var list={ul:ul,btn:btn,limit:FIRST,items:[].slice.call(ul.querySelectorAll(":scope > li"))};
-  btn.addEventListener("click",function(){list.limit+=STEP;render(list);});return list;});
+  var list={ul:ul,btn:btn,first:+ul.dataset.first||3,step:+ul.dataset.step||6,limit:0,items:[].slice.call(ul.querySelectorAll(":scope > li"))};
+  btn.addEventListener("click",function(){list.limit+=list.step;render(list);});return list;});
+function row(list){var n=getComputedStyle(list.ul).gridTemplateColumns.split(" ").length;return function(c){return Math.ceil(c/n)*n;};}
 function matches(li){return words.every(function(w){return (li.dataset.search||"").indexOf(w)>=0;});}
 function render(list){var found=list.items.filter(matches);list.items.forEach(function(li){li.hidden=true;});
-  if(found.length-list.limit<3)list.limit=found.length;found.slice(0,list.limit).forEach(function(li){li.hidden=false;});var rest=found.length-list.limit;
+  list.limit=row(list)(list.limit||list.first);if(found.length-list.limit<3)list.limit=Math.max(list.limit,found.length);found.slice(0,list.limit).forEach(function(li){li.hidden=false;});var rest=found.length-list.limit;
   list.btn.hidden=rest<=0;list.btn.textContent=MORE+" ("+Math.max(rest,0)+")";
   var block=list.ul.closest("[data-block]");if(block)block.hidden=!found.length||(block.hasAttribute("data-searchonly")&&!words.length);return found.length;}
 lists.forEach(render);
 var q=document.getElementById("q");if(!q)return;var none=document.getElementById("none"),timer;
 function jump(){var first=document.querySelector("[data-block]:not([hidden]) ul.cards > li:not([hidden])");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
 q.addEventListener("input",function(){words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);var any=0;
-  lists.forEach(function(list){list.limit=FIRST;any+=render(list);});none.hidden=!!any||!words.length;var found=document.getElementById("found");if(found){found.hidden=!words.length||!any;found.textContent=found.dataset.label+any;}var ask=document.getElementById("askhint");if(ask)ask.hidden=!words.length||!any;
+  lists.forEach(function(list){list.limit=0;any+=render(list);});none.hidden=!!any||!words.length;var found=document.getElementById("found");if(found){found.hidden=!words.length||!any;found.textContent=found.dataset.label+any;}var ask=document.getElementById("askhint");if(ask)ask.hidden=!words.length||!any;
   clearTimeout(timer);if(words.length&&any)timer=setTimeout(jump,900);});
 q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);q.blur();jump();}});})();
 </script>
@@ -450,11 +445,7 @@ function cardPage(item, section, lang) {
 <div class="panel"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
 <div class="actions"><a class="tg wide" href="${esc(item.url)}" rel="noopener" target="_blank"${usageOn() ? " data-site" : ""}>${GLOBE_ICON}${esc(t.site)}</a></div>
 <button type="button" class="tg share" data-share data-title="${esc(text.title)}" data-copied="${esc(t.copied)}">${SHARE_ICON}<span>${esc(t.share)}</span></button>
-${section.slug === "svoe-delo" ? placeOffer(lang) + "\n" : ""}<dialog class="choose" id="choose" aria-labelledby="chooseTitle"><div class="choose-head"><h2 id="chooseTitle" tabindex="-1" autofocus>${esc(t.chooseTitle)}</h2><button type="button" class="choose-x" data-choose-close aria-label="${esc(t.close)}">×</button></div>
-<p class="choose-card"${langAttr(text, lang)}>${esc(text.title)}</p>
-<a class="choice primary" href="${tgCard(item.id)}" rel="noopener">${TG_ICON}<span><b>${esc(t.openTg)}</b><small>${esc(t.chooseTgSub)}</small></span></a>
-<a class="choice" href="${APP}?startapp=resource_${item.id}" rel="noopener">${USER_ICON}<span><b>${esc(t.chooseApp)}</b><small>${esc(t.chooseAppSub)}</small></span></a>
-<button type="button" class="choice" data-choose-close>${EYE_ICON}<span><b>${esc(t.chooseView)}</b>${t.chooseViewSub ? `<small>${esc(t.chooseViewSub)}</small>` : ""}</span></button></dialog>
+${section.slug === "svoe-delo" ? placeOffer(lang) + "\n" : ""}<p class="hint">${esc(t.moreLine[0])} <a href="${tgCard(item.id)}" rel="noopener">${esc(t.moreLine[1])}</a> ${esc(t.moreLine[2])} <a href="${APP}?startapp=resource_${item.id}" rel="noopener">${esc(t.moreLine[3])}</a></p>
 ${others.length ? `<h2>${esc(t.moreIn(name))}</h2><ul class="cards">${others.map(other => cardTile(other, lang)).join("")}</ul>` : ""}`;
   return page({
     lang, path, alt: l => `${base(l)}card/${item.id}/`, title: `${text.title} — ${name} | ATLAS`, description: text.description || t.cardDesc(text.title), body,
@@ -479,7 +470,7 @@ function sectionPage(section, lang) {
   const body = `<h1>${esc(name)}</h1>
 <p class="lead">${esc(t.sectionLead(items.length, plural(lang, items.length), name))}</p>
 ${section.slug === "svoe-delo" ? mastersBlock(lang, "list") + placeOffer(lang) : ""}
-<ul class="cards">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
+<ul class="cards" data-first="20" data-step="20">${items.map(item => cardTile(item, lang)).join("")}</ul>`;
   return page({lang, path, alt: l => `${base(l)}${section.slug}/`, title: t.sectionTitle(name), description: t.sectionDesc(name, items.slice(0, 5).map(i => textOf(i, lang).title).join(", ")), body,
     crumbs: [{name, path}],
     usage: {event: "section", key: section.name},
