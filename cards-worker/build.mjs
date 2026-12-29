@@ -1,7 +1,7 @@
 // Builds the static site for the atlascards Cloudflare Worker (Workers Static Assets) into dist/public/.
 //   /            ← ../cards/          (ATLAS Cards service page)
 //   /atlas/      ← ../ (repo root)    (ATLAS Smart Library landing)
-//   /demo/, /bip-boltalka/            ← pages/*.html with assets/* inlined as data: URIs
+//   /demo/                            ← pages/*.html with assets/* inlined as data: URIs
 //   /<client>/                        ← client cards, added later the same way
 // The landing and the cards page stay editable in their usual places; GitHub Pages keeps serving them too.
 import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync} from "node:fs";
@@ -21,7 +21,6 @@ rmSync(new URL("dist/", here), {recursive: true, force: true});
 
 // Card pages
 write("demo/index.html", inline(readFileSync(new URL("pages/demo.html", here), "utf8")));
-write("bip-boltalka/index.html", inline(readFileSync(new URL("pages/bip-boltalka.html", here), "utf8")));
 write("demo/katya.vcf", readFileSync(new URL("pages/katya.vcf", here), "utf8"));
 
 // ATLAS Cards service page at the root (its fonts are referenced as ../fonts/ → /fonts/)
